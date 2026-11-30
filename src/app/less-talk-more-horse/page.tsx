@@ -43,7 +43,7 @@ function BookButton({ className = "" }: { className?: string }) {
       rel="noopener noreferrer"
       className={`inline-block bg-[#c8102e] text-white font-extrabold tracking-wide uppercase px-8 py-4 rounded text-[15px] ${className}`}
     >
-      Book your free session — {siteConfig.contact.phone}
+      Book your free session
     </a>
   );
 }
