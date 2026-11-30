@@ -32,10 +32,15 @@ export const metadata: Metadata = {
 
 const CRIMSON = "#c8102e";
 
+const BOOKING_URL =
+  "https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101023339";
+
 function BookButton({ className = "" }: { className?: string }) {
   return (
     <a
-      href={siteConfig.contact.phoneHref}
+      href={BOOKING_URL}
+      target="_blank"
+      rel="noopener noreferrer"
       className={`inline-block bg-[#c8102e] text-white font-extrabold tracking-wide uppercase px-8 py-4 rounded text-[15px] ${className}`}
     >
       Book your free session — {siteConfig.contact.phone}
