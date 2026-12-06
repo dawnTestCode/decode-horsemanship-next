@@ -29,6 +29,18 @@ const herd = [
     photo: '/images/redesign/dub-round-pen.jpg',
     objectPosition: 'center 30%',
   },
+  {
+    name: 'Glitch',
+    line: 'Mustang; works in Mustang Immersion and the workshops — and makes the whole arena laugh.',
+    photo: '/images/redesign/glitch-two-women.jpg',
+    objectPosition: 'center',
+  },
+  {
+    name: 'Misty',
+    line: 'Gypsy Vanner/Paint mare who works in lessons and programs.',
+    photo: '/horses/misty.jpeg',
+    objectPosition: 'center',
+  },
 ];
 
 export default function WhyDecode() {
@@ -119,7 +131,7 @@ export default function WhyDecode() {
               <p className="text-sm text-stone-500 text-center mt-3">Ace — Cali&apos;s foal, born August 2026</p>
             </div>
             <p className="text-sm text-stone-500 mt-6 pt-4 border-t border-stone-800">
-              Also at home at Decode: Bazooka, Ethan, Glitch, and MECa.
+              Also at home at Decode: Bazooka, Ethan, and MECa.
             </p>
           </div>
         </div>
