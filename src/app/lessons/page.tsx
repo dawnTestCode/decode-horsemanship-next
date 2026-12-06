@@ -169,7 +169,7 @@ export default function LessonsPage() {
           <div className="mb-16">
             <h4 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-6">WHAT IT IS</h4>
             <p className="text-lg text-stone-700 max-w-3xl">
-              Low-stakes, one-on-one time with a horse and someone who can answer your actual questions. Not a lesson in the school sense. Not a retreat. Whether you&apos;re starting from zero or picking up something you set down years ago, it&apos;s a real, unhurried look at where you actually are right now.
+              Low-stakes, one-on-one time with a horse and someone who can answer your actual questions. Not a lesson in the school sense. Not a retreat. And it isn&apos;t the usual lesson program — no teenagers, no show circuit, no scene to keep up with. Just adults, one-on-one, learning for their own reasons. Whether you&apos;re starting from zero or picking up something you set down years ago, it&apos;s a real, unhurried look at where you actually are right now.
             </p>
           </div>
 
