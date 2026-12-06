@@ -8,11 +8,11 @@ export default function OrganizationCTA() {
       <div className="max-w-4xl mx-auto text-center">
         <div className="mb-10 rounded-xl overflow-hidden aspect-[16/9] bg-stone-900">
           <img
-            src="/images/redesign/dawn-presenting.jpg"
-            alt="Dawn Code presenting to a group"
+            src="/images/redesign/dawn-portrait.jpg"
+            alt="Dawn Code, founder of Decode Horsemanship"
             loading="lazy"
             className="w-full h-full object-cover"
-            style={{ objectPosition: 'center 22%' }}
+            style={{ objectPosition: '53% 15%' }}
           />
         </div>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-800 mb-3">For teams and organizations</p>

@@ -56,6 +56,15 @@ export default function LessonsCTA() {
           </div>
 
           <div className="bg-stone-900/50 p-8 rounded-xl border border-stone-800 flex flex-col">
+            <div className="mb-6 rounded-lg overflow-hidden aspect-[16/10] bg-stone-900">
+              <img
+                src="/images/redesign/lessons-onyx-willow.jpg"
+                alt="Dawn coaching from the arena rail while a student rides Willow"
+                loading="lazy"
+                className="w-full h-full object-cover"
+                style={{ objectPosition: 'center 30%' }}
+              />
+            </div>
             <h3 className="font-headline text-2xl font-semibold text-stone-100 mb-3">Private lessons</h3>
             <p className="text-stone-400 mb-4 flex-1">
               One-on-one natural horsemanship for people who want an ongoing relationship with horses — or who

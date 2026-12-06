@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { useProgramImages } from '@/hooks/useProgramImages';
 
 const herd = [
   {
@@ -44,9 +43,6 @@ const herd = [
 ];
 
 export default function WhyDecode() {
-  const { getImageUrl, getImageStyle } = useProgramImages();
-  const dawnUrl = getImageUrl('dawn_portrait');
-
   return (
     <section id="why-decode" className="py-20 px-4 bg-stone-900/30 border-b border-stone-800 scroll-mt-20">
       <div className="max-w-6xl mx-auto">
@@ -64,27 +60,47 @@ export default function WhyDecode() {
         <div className="grid md:grid-cols-2 gap-6 mb-10">
           {/* Dawn — credibility */}
           <div className="bg-cream-100 text-stone-900 rounded-xl overflow-hidden border border-cream-300">
-            {dawnUrl && (
-              <div className="aspect-[16/8] bg-stone-900 overflow-hidden">
-                <img
-                  src={dawnUrl}
-                  alt="Dawn Code, founder of Decode Horsemanship"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                  style={getImageStyle('dawn_portrait')}
-                />
-              </div>
-            )}
+            <div className="aspect-[16/8] bg-stone-900 overflow-hidden">
+              <img
+                src="/images/redesign/dawn-presenting.jpg"
+                alt="Dawn Code presenting to a group"
+                loading="lazy"
+                className="w-full h-full object-cover"
+                style={{ objectPosition: 'center 22%' }}
+              />
+            </div>
             <div className="p-8">
               <h3 className="font-headline text-2xl font-semibold mb-3">Real leadership experience</h3>
               <p className="text-stone-600 mb-4">
                 Dawn brings more than two decades of corporate leadership across tech, healthcare, and
                 finance — alongside over a decade training, rehabilitating, and partnering with horses.
               </p>
-              <p className="text-stone-600">
+              <p className="text-stone-600 mb-4">
                 Small groups leave room to notice what is actually happening and connect it to the person,
                 team, or change in front of us. Small by design — that is the whole method.
               </p>
+              <p className="text-stone-600 mb-4">
+                The pattern work is the same one she did in boardrooms — only the feedback is faster. In a
+                conference room, a pattern can hide behind good talk for months. A horse shows it in minutes:
+                where your pressure lands, whether your ask is clear, what happens when you back off. Her
+                method is the one she used with teams — relationship-based, pressure and release, leading
+                through influence rather than force — and the horse gives you the honest read.
+              </p>
+              <ul className="mt-6 space-y-2.5">
+                {[
+                  '25+ years in corporate leadership and organizational change',
+                  'Founded, scaled, and sold a software startup',
+                  'Conference speaker — national and international — on team dynamics and organizational change',
+                  'Left corporate in 2017; horses full-time since 2020',
+                  'Founder of Decode Horsemanship, Chapel Hill',
+                  '15+ horses rescued, rehabilitated, and rehomed through Decode’s own program',
+                ].map((fact) => (
+                  <li key={fact} className="flex gap-3 text-stone-600">
+                    <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-red-800" aria-hidden="true" />
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
