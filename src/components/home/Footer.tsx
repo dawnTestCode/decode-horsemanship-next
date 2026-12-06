@@ -52,7 +52,7 @@ export default function Footer({ onSectionClick }: FooterProps) {
                   onClick={() => onSectionClick('mission')}
                   className="text-stone-500 hover:text-red-500 transition-colors text-sm"
                 >
-                  Horses &amp; Rescue
+                  Horses for Sale
                 </button>
               </li>
               <li>
