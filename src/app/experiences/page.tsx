@@ -3,9 +3,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getPublishedExperiences } from '@/config/experiences';
-import ExperienceGrid from '@/components/home/ExperienceGrid';
+import DetailCatalog from '@/components/experiences/DetailCatalog';
 import UpcomingDates from '@/components/experiences/UpcomingDates';
-import WhyDecode from '@/components/home/WhyDecode';
 
 const expectations = [
   {
@@ -30,6 +29,10 @@ const faqs = [
   {
     q: 'What should I wear?',
     a: 'Closed-toe shoes or boots, long pants, and layers for the weather. Everything else is provided.',
+  },
+  {
+    q: 'Where are you located — and what about weather?',
+    a: 'Decode is in Chapel Hill, NC. Sessions run in almost everything — rain, cold, heat — and in truly extreme weather, Dawn will contact you to reschedule.',
   },
   {
     q: 'Can I come alone?',
@@ -81,60 +84,40 @@ export default function ExperiencesPage() {
       {/* Upcoming dates - next 60 days of program dates plus one-off events */}
       <UpcomingDates />
 
-      {/* Personal experiences */}
+      {/* The catalog — decision-grade detail for every program */}
       <section id="personal-experiences" className="py-16 px-4 scroll-mt-20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12 max-w-3xl mx-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500 mb-3">Workshops and experiences</p>
-            <h2 className="font-headline text-3xl md:text-4xl font-semibold mb-4">Come for a day. Leave with something real.</h2>
+            <h2 className="font-headline text-3xl md:text-4xl font-semibold mb-4">Every program, with the details.</h2>
             <p className="text-lg text-stone-400">
-              These are not riding lessons dressed up as retreats. They are small, hands-on experiences built
-              around honest attention, useful work, and what a horse notices before people say a word.
+              The working catalog: what each program is, when it runs, how long it lasts, what it costs, and
+              what is included — so you can choose without guessing.
             </p>
           </div>
-          <ExperienceGrid cards={cards} />
+          <DetailCatalog cards={cards} />
         </div>
       </section>
 
-      {/* Leadership and organizational experiences */}
-      <section id="organizations" className="py-16 px-4 bg-stone-900/30 scroll-mt-20">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500 mb-3">For teams and organizations</p>
-          <h2 className="font-headline text-3xl md:text-4xl font-semibold mb-6">
-            When the pattern is hard to name, let the horse make it visible.
-          </h2>
-          <p className="text-lg text-stone-400 mb-8">
-            Leadership gaps, mixed signals, stalled trust, and change fatigue do not disappear because a team has
-            discussed them. A ground-based experience with horses gives the group something real to respond
-            to—then a skilled facilitator helps turn what happened into useful language and next steps.
-          </p>
-          <ul className="flex flex-wrap justify-center gap-3 mb-10">
-            {['Leadership presence', 'Trust and communication', 'Team dynamics', 'Organizational change'].map((label) => (
-              <li
-                key={label}
-                className="px-4 py-2 text-sm text-stone-200 bg-stone-900/60 border border-stone-700 rounded-full"
-              >
-                {label}
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/corporate#inquiry"
-              className="px-8 py-4 bg-red-700 hover:bg-red-600 text-white font-semibold rounded-lg transition-colors"
-            >
-              Plan a team experience
-            </Link>
-            <Link
-              href="/corporate"
-              className="px-8 py-4 border-2 border-stone-600 hover:border-red-500 text-stone-200 hover:text-red-500 font-semibold rounded-lg transition-colors"
-            >
-              See how the work happens
-            </Link>
+      {/* Teams strip */}
+      <section id="organizations" className="pb-16 px-4 scroll-mt-20">
+        <div className="max-w-6xl mx-auto rounded-xl border border-stone-800 bg-stone-900/30 px-6 py-8 md:px-10 md:flex md:items-center md:gap-8 md:justify-between">
+          <div className="mb-6 md:mb-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500 mb-3">For teams</p>
+            <h2 className="font-headline text-2xl md:text-3xl font-semibold mb-3">Custom programs for leadership teams</h2>
+            <p className="text-stone-400 max-w-2xl">
+              Ground-based team experiences shaped around the organization&rsquo;s actual goals — leadership
+              presence, trust and communication, team dynamics, organizational change. No riding, no horse
+              experience required.
+            </p>
           </div>
-          <p className="mt-6 text-sm text-stone-500">
-            No riding. No horse experience required. Programs are shaped around the organization&rsquo;s actual goals.
-          </p>
+          <Link
+            href="/corporate"
+            className="inline-flex shrink-0 items-center gap-2 px-6 py-3 bg-red-800 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors"
+          >
+            See team programs
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -152,9 +135,6 @@ export default function ExperiencesPage() {
           </div>
         </div>
       </section>
-
-      {/* Dawn and herd credibility */}
-      <WhyDecode />
 
       {/* The Mustang Story */}
       <section className="py-16 px-4 bg-stone-900/30">

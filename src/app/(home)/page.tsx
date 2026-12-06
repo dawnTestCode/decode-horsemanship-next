@@ -123,8 +123,8 @@ export default function HomePage() {
         <UpcomingDates />
         <WorkshopsSection />
         <WhyDecode />
-        <OrganizationCTA />
         <LessonsCTA />
+        <OrganizationCTA />
         <RescueProof />
         <HorsesSection
           horses={horses}
