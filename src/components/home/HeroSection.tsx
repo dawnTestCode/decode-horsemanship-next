@@ -10,7 +10,7 @@ export default function HeroSection() {
         className="absolute inset-0 bg-cover"
         style={{
           backgroundImage: 'url(/images/redesign/dawn-hero-leading.jpg)',
-          backgroundPosition: 'center 22%',
+          backgroundPosition: 'center 10%',
         }}
         aria-hidden="true"
       >
