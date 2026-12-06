@@ -15,7 +15,7 @@ export default function Footer({ onSectionClick }: FooterProps) {
           <div>
             <img src={siteConfig.branding.logoUrl} alt="Decode Horsemanship" className="h-16 mb-4" />
             <p className="text-stone-500 text-sm">
-              {siteConfig.branding.tagline}. Giving horses a second chance at life.
+              {siteConfig.branding.tagline}. Experiences · leadership · growth.
             </p>
           </div>
           <div>
@@ -33,40 +33,11 @@ export default function Footer({ onSectionClick }: FooterProps) {
               </li>
               <li>
                 <button
-                  onClick={() => onSectionClick('home')}
-                  className="text-stone-500 hover:text-red-500 transition-colors text-sm"
-                >
-                  Home
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onSectionClick('horses')}
-                  className="text-stone-500 hover:text-red-500 transition-colors text-sm"
-                >
-                  Horses
-                </button>
-              </li>
-              <li>
-                <button
                   onClick={() => onSectionClick('mission')}
                   className="text-stone-500 hover:text-red-500 transition-colors text-sm"
                 >
                   Horses for Sale
                 </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onSectionClick('gallery')}
-                  className="text-stone-500 hover:text-red-500 transition-colors text-sm"
-                >
-                  Gallery
-                </button>
-              </li>
-              <li>
-                <Link href="/contact" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
-                  Contact
-                </Link>
               </li>
               <li>
                 <a
@@ -94,23 +65,33 @@ export default function Footer({ onSectionClick }: FooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/dust-and-leather" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
-                  Dust and Leather
-                </Link>
-              </li>
-              <li>
                 <Link href="/no-reins" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
                   No Reins
                 </Link>
               </li>
               <li>
-                <Link href="/corporate" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
-                  Teams &amp; Organizations
+                <Link href="/copper-and-lace" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                  Copper &amp; Lace
+                </Link>
+              </li>
+              <li>
+                <Link href="/less-talk-more-horse" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                  Less Talk, More Horse
+                </Link>
+              </li>
+              <li>
+                <Link href="/dust-and-leather" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                  Dust and Leather
                 </Link>
               </li>
               <li>
                 <Link href="/mustang" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
                   Mustang Immersion
+                </Link>
+              </li>
+              <li>
+                <Link href="/corporate" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                  Teams &amp; Organizations
                 </Link>
               </li>
             </ul>

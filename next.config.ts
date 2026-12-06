@@ -66,7 +66,19 @@ const nextConfig: NextConfig = {
       // Redirect old lesson URL to new
       {
         source: '/lessons/new-to-horses',
-        destination: '/lessons/decode-the-desire',
+        destination: '/lessons/at-decode',
+        permanent: true,
+      },
+      // Dec 2026: "Decode the Desire" / "Decode the Noise" names retired in
+      // favor of plain service names (Dawn, Dec 6, 2026).
+      {
+        source: '/lessons/decode-the-desire',
+        destination: '/lessons/at-decode',
+        permanent: true,
+      },
+      {
+        source: '/lessons/decode-the-noise',
+        destination: '/lessons/at-your-barn',
         permanent: true,
       },
     ];

@@ -478,6 +478,15 @@ export default function KidsLessonsPage() {
                 Schedule a Farm Tour
               </a>
             </div>
+            <p className="mt-10">
+              <Link
+                href="/lessons"
+                className="inline-flex items-center gap-2 text-[#f5f0eb] hover:text-[#dc143c] font-medium transition-colors"
+              >
+                Lessons for grown-ups
+                <ArrowRight size={18} />
+              </Link>
+            </p>
           </div>
         </section>
 

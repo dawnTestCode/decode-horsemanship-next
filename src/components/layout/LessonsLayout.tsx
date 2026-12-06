@@ -23,13 +23,13 @@ const LessonsLayout: React.FC<LessonsLayoutProps> = ({ children }) => {
 
   const navLinks = [
     { href: '/lessons', label: 'Lessons' },
-    { href: '/lessons/decode-the-desire', label: 'Decode the Desire' },
-    { href: '/lessons/decode-the-noise', label: 'Decode the Noise' },
+    { href: '/lessons/at-decode', label: 'At Decode' },
+    { href: '/lessons/at-your-barn', label: 'At Your Barn' },
     { href: '/lessons/book', label: 'Book' },
   ];
 
   return (
-    <div className="min-h-screen bg-black text-stone-100">
+    <div className="min-h-screen bg-cream-50 text-stone-900">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-stone-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -133,13 +133,13 @@ const LessonsLayout: React.FC<LessonsLayoutProps> = ({ children }) => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/lessons/decode-the-noise" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
-                    Decode the Noise
+                  <Link href="/lessons/at-decode" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                    Lessons at Decode
                   </Link>
                 </li>
                 <li>
-                  <Link href="/lessons/decode-the-desire" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
-                    Decode the Desire
+                  <Link href="/lessons/at-your-barn" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                    Lessons &amp; Training at Your Barn
                   </Link>
                 </li>
                 <li>

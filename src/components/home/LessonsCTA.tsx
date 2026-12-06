@@ -11,8 +11,9 @@ export default function LessonsCTA() {
             Want to keep going with horses?
           </h2>
           <p className="text-lg text-stone-400">
-            Workshops are one way in. Lessons are how it becomes an ongoing relationship — for adults with
-            their own horse or one of ours, and for kids just starting out.
+            Workshops are one way in. Lessons are how it becomes an ongoing relationship — for adults
+            learning on our horses, adults working with their own horse at their barn, and for kids just
+            starting out.
           </p>
         </div>
 
@@ -56,8 +57,8 @@ export default function LessonsCTA() {
             </div>
             <h3 className="font-headline text-2xl font-semibold text-stone-100 mb-3">Private lessons</h3>
             <p className="text-stone-400 mb-4 flex-1">
-              One-on-one natural horsemanship for people who want an ongoing relationship with horses — or who
-              already own one and are tired of guessing. At your barn, within two hours of Chapel Hill.
+              One-on-one natural horsemanship. Learn on our horses here at Decode — or, if you already own
+              one and are tired of guessing, Dawn comes to your barn, within two hours of Chapel Hill.
             </p>
             <p className="text-sm font-medium text-stone-300 mb-6">
               $75 private lesson at Decode · At your barn: $250 initial consult · $125 follow-ups
