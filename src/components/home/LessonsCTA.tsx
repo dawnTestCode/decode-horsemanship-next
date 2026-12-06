@@ -30,11 +30,11 @@ export default function LessonsCTA() {
             </div>
             <h3 className="font-headline text-2xl font-semibold text-stone-100 mb-3">Kids & family lessons</h3>
             <p className="text-stone-400 mb-4 flex-1">
-              Ages 5–15, ground-first and confidence-led, in groups for ages 5–9 and 10–15 — plus a
+              Ages 5–15, ground-first and confidence-led — plus a
               homeschool class Thursday mornings.
             </p>
             <p className="text-sm font-medium text-stone-300 mb-6">
-              $75 private · $50 group · Homeschool Thursdays 11 AM · Camp $375/week
+              $75 private · $50 group · Homeschool Thursdays 11 AM
             </p>
             <Link
               href="/kids-lessons"
