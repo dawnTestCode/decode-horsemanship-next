@@ -127,7 +127,7 @@ export default function KidsLessonsPage() {
         <section className="py-16 border-b border-[#3a2020]">
           <h2 className="text-xs font-semibold tracking-[0.2em] text-[#dc143c] mb-10">TWO TRACKS, BY AGE</h2>
           <div className="grid md:grid-cols-2 gap-6">
-            {/* Little Hooves Card - with corner/edge bleed background */}
+            {/* Ages 5–9 Card - with corner/edge bleed background */}
             <div className="relative p-8 bg-[#150c0c] rounded-xl border border-[#2a1818] overflow-hidden">
               {/* Background image - IMG_4784.jpeg (built-in blur, ideal for this treatment) */}
               <div
@@ -142,16 +142,13 @@ export default function KidsLessonsPage() {
                 }}
               />
               <div className="relative z-10">
-                <span className="text-[10px] font-semibold tracking-[0.2em] text-[#dc143c] uppercase mb-4 block">
-                  Ages 5–9
-                </span>
-                <h3 className="text-2xl font-serif text-[#f5f0eb] mb-4">Little Hooves</h3>
+                <h3 className="text-2xl font-serif text-[#f5f0eb] mb-4">Ages 5–9</h3>
                 <p className="text-[#b8a8a0] leading-relaxed">
                   Ground work, leading, grooming, and basic safety. Short, hands-on sessions matched to a patient, kid-tested horse. No riding pressure — most kids aren&apos;t ready for that yet, and that&apos;s the point.
                 </p>
               </div>
             </div>
-            {/* Junior Horsemanship Card - distinct crop from Little Hooves */}
+            {/* Ages 10–15 Card - distinct crop from Ages 5–9 */}
             <div className="relative p-8 bg-[#150c0c] rounded-xl border border-[#2a1818] overflow-hidden">
               {/* Background image - IMG_4861.jpeg (bare trees, clean, low green) */}
               <div
@@ -166,10 +163,7 @@ export default function KidsLessonsPage() {
                 }}
               />
               <div className="relative z-10">
-                <span className="text-[10px] font-semibold tracking-[0.2em] text-[#dc143c] uppercase mb-4 block">
-                  Ages 10–15
-                </span>
-                <h3 className="text-2xl font-serif text-[#f5f0eb] mb-4">Junior Horsemanship</h3>
+                <h3 className="text-2xl font-serif text-[#f5f0eb] mb-4">Ages 10–15</h3>
                 <p className="text-[#b8a8a0] leading-relaxed">
                   More independence on the ground, and a riding progression for kids who are ready. Ties into our milestone system — Foundation through Mastery — so progress is visible.
                 </p>
@@ -431,7 +425,7 @@ export default function KidsLessonsPage() {
             <div className="border-b border-[#2a1818] pb-6">
               <h3 className="text-lg font-serif text-[#f5f0eb] mb-2">What ages do you accept?</h3>
               <p className="text-[#b8a8a0]">
-                Our Little Hooves track is for ages 5–9, and Junior Horsemanship is for ages 10–15. Younger or older? Reach out — we can sometimes make exceptions.
+                Our younger track is for ages 5–9, and our older track is for ages 10–15. Younger or older? Reach out — we can sometimes make exceptions.
               </p>
             </div>
             <div className="pb-2">

@@ -30,8 +30,8 @@ export default function LessonsCTA() {
             </div>
             <h3 className="font-headline text-2xl font-semibold text-stone-100 mb-3">Kids & family lessons</h3>
             <p className="text-stone-400 mb-4 flex-1">
-              Ages 5–15, ground-first and confidence-led. Little Hooves for ages 5–9, Junior Horsemanship for
-              ages 10–15 — plus a homeschool class Thursday mornings and summer camp for ages 6–14.
+              Ages 5–15, ground-first and confidence-led, in groups for ages 5–9 and 10–15 — plus a
+              homeschool class Thursday mornings and summer camp for ages 6–14.
             </p>
             <p className="text-sm font-medium text-stone-300 mb-6">
               $75 private · $50 group · Homeschool Thursdays 11 AM · Camp $375/week

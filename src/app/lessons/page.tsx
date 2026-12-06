@@ -166,7 +166,7 @@ export default function LessonsPage() {
                 Kids &amp; Family Lessons
               </h3>
               <p className="text-stone-600 mb-8 leading-relaxed flex-1">
-                Got a kid? Ground-first, confidence-led lessons for ages 5–15 — Little Hooves, Junior Horsemanship, and a homeschool class on Thursday mornings.
+                Got a kid? Ground-first, confidence-led lessons for ages 5–15, plus a homeschool class on Thursday mornings.
               </p>
               <span className="inline-flex items-center gap-2 self-start px-5 py-2.5 bg-red-800 group-hover:bg-red-900 text-white font-medium rounded-lg transition-colors">
                 $75 private · $50 group
