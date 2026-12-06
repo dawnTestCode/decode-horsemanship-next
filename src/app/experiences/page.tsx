@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { useProgramImages } from '@/hooks/useProgramImages';
 import { getPublishedExperiences } from '@/config/experiences';
 import ExperienceGrid from '@/components/home/ExperienceGrid';
 import UpcomingDates from '@/components/experiences/UpcomingDates';
@@ -43,7 +42,6 @@ const faqs = [
 ];
 
 export default function ExperiencesPage() {
-  const { getImageUrl, getImageStyle } = useProgramImages();
   const cards = getPublishedExperiences({ page: 'experiences' });
 
   return (
@@ -194,18 +192,12 @@ export default function ExperiencesPage() {
             </div>
             <div className="bg-stone-900/50 rounded-2xl overflow-hidden border border-stone-800">
               <div className="aspect-[4/3] bg-stone-800">
-                {getImageUrl("dub") ? (
-                  <img
-                    src={getImageUrl("dub")!}
-                    alt="Dub"
-                    className="w-full h-full object-cover"
-                    style={getImageStyle("dub")}
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-stone-600">
-                    <span className="text-sm">Dub Photo</span>
-                  </div>
-                )}
+                <img
+                  src="/images/redesign/dub-portrait.jpg"
+                  alt="Dub, a grey mustang mare, in a rope halter."
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 20%' }}
+                />
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-bold text-stone-100 mb-2">Dub</h3>

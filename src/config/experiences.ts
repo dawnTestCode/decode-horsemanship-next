@@ -114,6 +114,11 @@ export const experienceCards: ExperienceCard[] = [
     badge: 'In development',
     status: 'published',
     group: 'women',
+    image: {
+      src: '/images/redesign/no-words.jpg',
+      objectPosition: 'center 25%',
+      alt: "A woman resting her head against a horse's neck, hand in its mane.",
+    },
   },
   // ——— For men: the ladder ———
   {
