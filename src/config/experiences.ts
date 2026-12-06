@@ -116,7 +116,7 @@ export const experienceCards: ExperienceCard[] = [
     group: 'women',
     image: {
       src: '/images/redesign/no-words.jpg',
-      objectPosition: 'center 25%',
+      objectPosition: 'center 45%',
       alt: "A woman resting her head against a horse's neck, hand in its mane.",
     },
   },
