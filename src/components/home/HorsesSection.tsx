@@ -79,12 +79,12 @@ export default function HorsesSection({
       <section id="horses" className="py-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            <h2 className="font-headline text-4xl md:text-5xl font-semibold mb-4">
               <span className="text-red-500">Available</span> Horses
             </h2>
             <p className="text-stone-400 max-w-2xl mx-auto">
-              Each of these horses has been rescued, rehabilitated, and is ready to find their forever home.
-              Click on any horse to learn more about their story.
+              Each of these horses was taken in by Decode, rehabilitated and trained, and is now offered for
+              sale to the right home. Click on any horse to learn more about their story.
             </p>
           </div>
 
