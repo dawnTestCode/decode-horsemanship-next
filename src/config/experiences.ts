@@ -20,7 +20,7 @@ export type ExperienceCard = {
   // Key into the program-images store (eal_images) for the card photo, when one exists.
   imageKey?: string;
   // Static photo (public/) that takes precedence over the program-images store.
-  image?: { src: string; objectPosition?: string };
+  image?: { src: string; objectPosition?: string; alt?: string };
   // Shown instead of a CTA for offers that are not bookable yet.
   badge?: string;
   // Cards tied to a dated event drop off automatically once it ends.
@@ -140,6 +140,11 @@ export const experienceCards: ExperienceCard[] = [
     ctaLabel: 'See the follow-up packs',
     status: 'published',
     group: 'men',
+    image: {
+      src: '/images/redesign/cali-braids.jpg',
+      objectPosition: 'center 20%',
+      alt: 'Alex with Cali, a Gypsy Vanner mare',
+    },
   },
   {
     slug: 'dust-and-leather',
@@ -167,7 +172,11 @@ export const experienceCards: ExperienceCard[] = [
     status: 'published',
     group: 'everyone',
     imageKey: 'dub',
-    image: { src: '/images/redesign/glitch-two-women.jpg', objectPosition: 'center 25%' },
+    image: {
+      src: '/images/redesign/mustang-round-pen.jpg',
+      objectPosition: 'center 40%',
+      alt: 'Alexis sitting in the round pen with Dub and Phantom, two mustangs',
+    },
   },
 ];
 

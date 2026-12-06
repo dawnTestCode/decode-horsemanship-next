@@ -28,7 +28,7 @@ function CardMedia({ card }: { card: ExperienceCard }) {
       {url ? (
         <img
           src={url}
-          alt=""
+          alt={card.image?.alt ?? ''}
           loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
           style={
