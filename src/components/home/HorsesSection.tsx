@@ -45,9 +45,6 @@ export default function HorsesSection({
   // Filter for sold horses
   const soldHorses = horses.filter((horse) => horse.status === 'sold');
 
-  // Filter for our horses (only not_for_sale)
-  const ourHorses = horses.filter((horse) => horse.status === 'not_for_sale');
-
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
@@ -316,68 +313,6 @@ export default function HorsesSection({
         </section>
       )}
 
-      {/* Our Horses Section (Not For Sale) */}
-      {ourHorses.length > 0 && (
-        <section id="our-horses" className="py-20 px-4">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                <span className="text-blue-500">Our</span> Horses
-              </h2>
-              <p className="text-stone-400 max-w-2xl mx-auto">
-                These horses are part of our family and not available for sale. They help us with training,
-                demonstrations, and remind us every day why we do what we do.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {ourHorses.map((horse) => (
-                <Link
-                  key={horse.id}
-                  href={`/horses/${horse.id}`}
-                  className="group bg-stone-900/50 rounded-xl overflow-hidden border border-blue-800/30 hover:border-blue-600 transition-all duration-300 cursor-pointer"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    {horse.photos && horse.photos.length > 0 ? (
-                      <img
-                        src={horse.photos[0]}
-                        alt={horse.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-stone-800 flex items-center justify-center text-stone-600">
-                        No Photo
-                      </div>
-                    )}
-                    <button
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        onToggleFavorite(horse.id);
-                      }}
-                      className="absolute top-3 right-3 p-2 bg-black/50 rounded-full hover:bg-blue-700 transition-colors"
-                    >
-                      <Heart
-                        size={20}
-                        className={favorites.includes(horse.id) ? 'fill-blue-500 text-blue-500' : 'text-white'}
-                      />
-                    </button>
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                      <span className="text-xs bg-blue-700/80 px-2 py-1 rounded">{horse.temperament}</span>
-                    </div>
-                  </div>
-                  <div className="p-4">
-                    <h3 className="text-xl font-bold text-stone-100 mb-2">{horse.name}</h3>
-                    <p className="text-stone-400 text-sm">
-                      {horse.age} yr old {horse.gender} &bull; {horse.breed}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

@@ -146,8 +146,8 @@ export default function UpcomingDates() {
             <ul className="divide-y divide-cream-300 border border-cream-300 rounded-xl bg-cream-50 overflow-hidden">
               <li className="flex flex-col sm:flex-row sm:items-center gap-3 p-5">
                 <div className="flex-1">
-                  <p className="font-condensed uppercase tracking-wide text-xl text-stone-900">
-                    Less Talk, More Horse <span className="text-red-800 text-base align-middle">· UNtherapy</span>
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-red-800 mb-1">
+                    Less Talk, More Horse — UNtherapy
                   </p>
                   <p className="text-sm text-stone-600">Free first session · 30 minutes · Sessions bookable weekly</p>
                 </div>

@@ -41,14 +41,7 @@ function CardMedia({ card }: { card: ExperienceCard }) {
         />
       ) : (
         <div className="absolute inset-0 flex items-end p-5 bg-gradient-to-br from-stone-900 via-stone-950 to-red-950">
-          <span
-            aria-hidden="true"
-            className={
-              card.slug === 'less-talk-more-horse'
-                ? 'font-condensed uppercase tracking-wide text-2xl text-cream-100'
-                : 'font-headline text-2xl text-cream-100'
-            }
-          >
+          <span aria-hidden="true" className="font-headline text-2xl text-cream-100">
             {card.title}
           </span>
         </div>
@@ -86,16 +79,12 @@ export default function ExperienceGrid({ cards }: ExperienceGridProps) {
                     <p className="text-xs font-semibold uppercase tracking-[0.15em] text-red-800 mb-2">
                       {card.audience}
                     </p>
-                    <h4
-                      className={
-                        card.slug === 'less-talk-more-horse'
-                          ? 'font-condensed uppercase tracking-wide text-3xl text-stone-900 mb-3'
-                          : 'font-headline text-2xl font-semibold text-stone-900 mb-3'
-                      }
-                    >
+                    <h4 className="font-headline text-2xl font-semibold text-stone-900 mb-3">
                       {card.title}
                       {card.slug === 'less-talk-more-horse' && (
-                        <span className="block text-base text-red-800 mt-1">UNtherapy</span>
+                        <span className="block text-xs font-semibold uppercase tracking-[0.15em] text-red-800 mt-2">
+                          UNtherapy
+                        </span>
                       )}
                     </h4>
                     <p className="text-stone-600 mb-4 flex-1">{card.description}</p>

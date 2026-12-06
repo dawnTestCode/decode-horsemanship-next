@@ -78,10 +78,10 @@ export default function WhyDecode() {
 
           {/* The herd — named partners */}
           <div className="bg-stone-900/50 rounded-xl border border-stone-800 p-8">
-            <h3 className="font-headline text-2xl font-semibold text-stone-100 mb-3">Horses with real histories</h3>
+            <h3 className="font-headline text-2xl font-semibold text-stone-100 mb-3">The herd you&apos;ll work with</h3>
             <p className="text-stone-400 mb-6">
-              The Decode herd includes rescued horses and mustangs. They are not props. Their boundaries,
-              attention, and choices are part of the work.
+              These are the teaching partners — rescued horses and mustangs with real histories. They are not
+              props. Their boundaries, attention, and choices are part of the work.
             </p>
             <ul className="divide-y divide-stone-800">
               {herd.map((horse) => (
@@ -100,21 +100,27 @@ export default function WhyDecode() {
                 </li>
               ))}
             </ul>
-            <div className="grid grid-cols-2 gap-3 mt-6">
-              <img
-                src="/images/redesign/ace-newborn.jpg"
-                alt="Ace, Cali's foal, as a newborn"
-                loading="lazy"
-                className="w-full aspect-[4/3] rounded-lg object-cover"
-                style={{ objectPosition: 'center 30%' }}
-              />
-              <img
-                src="/images/redesign/ace-first-halter.jpg"
-                alt="Ace in his first halter, beside Cali"
-                loading="lazy"
-                className="w-full aspect-[4/3] rounded-lg object-cover"
-              />
+            <div className="mt-6">
+              <div className="grid grid-cols-2 gap-3">
+                <img
+                  src="/images/redesign/ace-newborn.jpg"
+                  alt="Ace, Cali's foal, as a newborn"
+                  loading="lazy"
+                  className="w-full aspect-[4/3] rounded-lg object-cover"
+                  style={{ objectPosition: 'center 30%' }}
+                />
+                <img
+                  src="/images/redesign/ace-first-halter.jpg"
+                  alt="Ace in his first halter, beside Cali"
+                  loading="lazy"
+                  className="w-full aspect-[4/3] rounded-lg object-cover"
+                />
+              </div>
+              <p className="text-sm text-stone-500 text-center mt-3">Ace — Cali&apos;s foal, born August 2026</p>
             </div>
+            <p className="text-sm text-stone-500 mt-6 pt-4 border-t border-stone-800">
+              Also at home at Decode: Bazooka, Ethan, Glitch, and MECa.
+            </p>
           </div>
         </div>
 
