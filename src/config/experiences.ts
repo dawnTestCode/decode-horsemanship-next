@@ -102,7 +102,7 @@ export const experienceCards: ExperienceCard[] = [
     ctaLabel: 'See Copper & Lace',
     status: 'published',
     group: 'women',
-    image: { src: '/images/redesign/copper-barn-door.jpg' },
+    image: { src: '/images/redesign/copper-braiding.jpg', objectPosition: 'center 30%' },
   },
   {
     slug: 'no-words',
@@ -152,7 +152,7 @@ export const experienceCards: ExperienceCard[] = [
     ctaLabel: 'See Dust & Leather',
     status: 'published',
     group: 'men',
-    image: { src: '/images/redesign/dust-fence-work.jpg', objectPosition: 'center 40%' },
+    image: { src: '/images/redesign/dust-fence-tractor.jpg', objectPosition: 'center 40%' },
   },
   // ——— For everyone ———
   {

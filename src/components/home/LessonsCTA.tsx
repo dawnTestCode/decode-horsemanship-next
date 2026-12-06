@@ -18,14 +18,25 @@ export default function LessonsCTA() {
 
         <div className="grid md:grid-cols-2 gap-6">
           <div className="bg-stone-900/50 p-8 rounded-xl border border-stone-800 flex flex-col">
-            <div className="mb-6 rounded-lg overflow-hidden aspect-[16/10] bg-stone-900">
-              <img
-                src="/images/redesign/kids-carrots.jpg"
-                alt=""
-                loading="lazy"
-                className="w-full h-full object-cover"
-                style={{ objectPosition: 'center 25%' }}
-              />
+            <div className="mb-6 grid grid-cols-2 gap-3">
+              <div className="rounded-lg overflow-hidden aspect-[16/10] bg-stone-900">
+                <img
+                  src="/images/redesign/kids-carrots.jpg"
+                  alt=""
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 25%' }}
+                />
+              </div>
+              <div className="rounded-lg overflow-hidden aspect-[16/10] bg-stone-900">
+                <img
+                  src="/images/redesign/kids-grooming.jpg"
+                  alt="Two kids grooming a grey pony in the wash rack"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 40%' }}
+                />
+              </div>
             </div>
             <h3 className="font-headline text-2xl font-semibold text-stone-100 mb-3">Kids & family lessons</h3>
             <p className="text-stone-400 mb-4 flex-1">
