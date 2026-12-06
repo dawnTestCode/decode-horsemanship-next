@@ -7,20 +7,16 @@ const herd: { name: string; line: string; photo: string; objectPosition: string;
   {
     name: 'Willow',
     line: 'Patient and intuitive — the mare first-timers meet.',
-    photo: '/images/redesign/willow-lying-down.jpg',
-    objectPosition: 'center',
+    photo: '/images/redesign/willow-water.jpg',
+    objectPosition: 'center 5%',
+    alt: 'Willow looking at the camera, water droplets in the air.',
   },
   {
     name: 'Cali',
     line: 'Gypsy Vanner mare, raising her foal Ace at Decode.',
-    photo: '/images/redesign/cali-braids.jpg',
-    objectPosition: 'center 65%',
-  },
-  {
-    name: 'Phantom',
-    line: 'Mustang mare, learning people on her own terms.',
-    photo: '/images/redesign/phantom-red-bucket.jpg',
-    objectPosition: 'center',
+    photo: '/images/redesign/cali-profile.jpg',
+    objectPosition: 'left center',
+    alt: 'Cali standing in the paddock.',
   },
   {
     name: 'Dub',
@@ -41,6 +37,13 @@ const herd: { name: string; line: string; photo: string; objectPosition: string;
     line: 'Gypsy Vanner/Paint mare who works in lessons and programs.',
     photo: '/horses/misty.jpeg',
     objectPosition: 'center',
+  },
+  {
+    name: 'Ethan',
+    line: "Steady and forgiving. He was born quiet and doesn't spook easy.",
+    photo: '/images/redesign/ethan-dawn.jpg',
+    objectPosition: 'center 25%',
+    alt: 'Dawn riding Ethan.',
   },
 ];
 
@@ -152,7 +155,7 @@ export default function WhyDecode() {
               <p className="text-sm text-stone-500 text-center mt-3">Ace — Cali&apos;s foal, born August 2026</p>
             </div>
             <p className="text-sm text-stone-500 mt-6 pt-4 border-t border-stone-800">
-              Also at home at Decode: Bazooka, Ethan, and MECa.
+              Also at home at Decode: Bazooka and MECa.
             </p>
           </div>
         </div>

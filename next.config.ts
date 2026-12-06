@@ -66,7 +66,47 @@ const nextConfig: NextConfig = {
       // Redirect old lesson URL to new
       {
         source: '/lessons/new-to-horses',
-        destination: '/lessons/decode-the-desire',
+        destination: '/lessons#at-decode',
+        permanent: true,
+      },
+      // Dec 2026: "Decode the Desire" / "Decode the Noise" names retired in
+      // favor of plain service names (Dawn, Dec 6, 2026). The at-decode /
+      // at-your-barn pages later merged into the single /lessons page, so
+      // all of these now land on the matching section anchor.
+      {
+        source: '/lessons/decode-the-desire',
+        destination: '/lessons#at-decode',
+        permanent: true,
+      },
+      {
+        source: '/lessons/decode-the-noise',
+        destination: '/lessons#at-your-barn',
+        permanent: true,
+      },
+      {
+        source: '/lessons/at-decode',
+        destination: '/lessons#at-decode',
+        permanent: true,
+      },
+      {
+        source: '/lessons/at-your-barn',
+        destination: '/lessons#at-your-barn',
+        permanent: true,
+      },
+      // Dec 2026: kids booking consolidated into the single /kids-lessons/book hub.
+      {
+        source: '/kids-lessons/book/private',
+        destination: '/kids-lessons/book',
+        permanent: true,
+      },
+      {
+        source: '/kids-lessons/book/small-group',
+        destination: '/kids-lessons/book',
+        permanent: true,
+      },
+      {
+        source: '/kids-lessons/book/homeschool',
+        destination: '/kids-lessons/book',
         permanent: true,
       },
     ];

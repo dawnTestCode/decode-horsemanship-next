@@ -34,7 +34,7 @@ const doors = [
   },
   {
     title: 'I’m a parent looking for my kid.',
-    body: 'Lessons for ages 5–15, built on trust on the ground before anyone rides. Little Hooves for 5–9, Junior Horsemanship for 10–15, plus a homeschool class on Thursdays.',
+    body: 'Lessons for ages 5–15, built on trust on the ground before anyone rides — in groups for ages 5–9 and 10–15, plus a homeschool class on Thursdays.',
     cta: 'See kids & family lessons',
     href: '/kids-lessons',
   },
