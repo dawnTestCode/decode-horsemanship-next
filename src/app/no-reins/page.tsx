@@ -221,7 +221,7 @@ export default function NoReinsPage() {
               <div className="space-y-8">
                 {[
                   {
-                    quote: "I didn't know she was still inside there.",
+                    quote: "I didn't know that little girl was still inside me.",
                     name: "Emma A.",
                   },
                   {

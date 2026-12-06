@@ -18,6 +18,20 @@ export default {
     },
     extend: {
       colors: {
+        // Redesign (2026) palette — warm cream/bone + leather neutrals (never green/gold)
+        cream: {
+          50: '#faf7ef',
+          100: '#f4eee1',
+          200: '#e9dfc9',
+          300: '#dccbaa',
+          400: '#c9b183',
+        },
+        leather: {
+          300: '#d3af7e',
+          400: '#c19a5f',
+          500: '#a97f45',
+          600: '#8a6535',
+        },
         // Foaling Watch crimson palette
         crimson: {
           50: '#fdf2f4',
@@ -104,6 +118,9 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
         sans: ['Inter', 'sans-serif'],
         serif: ['Lora', 'Georgia', 'serif'],
+        // Redesign (2026) design tokens — homepage + /experiences
+        headline: ['Fraunces', 'Georgia', 'serif'],
+        condensed: ['Anton', 'Barlow Condensed', 'sans-serif'],
         // Dust & Leather fonts
         display: ['var(--font-display)', 'serif'],
         voice: ['var(--font-voice)', 'serif'],

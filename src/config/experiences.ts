@@ -3,6 +3,8 @@
 
 export type ExperienceStatus = 'published' | 'draft' | 'past';
 
+export type ExperienceGroup = 'women' | 'men' | 'everyone';
+
 export type ExperienceCard = {
   slug: string;
   title: string;
@@ -13,6 +15,14 @@ export type ExperienceCard = {
   ctaLabel?: string;
   status: ExperienceStatus;
   featured?: boolean;
+  // Audience grouping for the redesigned grids (homepage + /experiences).
+  group?: ExperienceGroup;
+  // Key into the program-images store (eal_images) for the card photo, when one exists.
+  imageKey?: string;
+  // Static photo (public/) that takes precedence over the program-images store.
+  image?: { src: string; objectPosition?: string; alt?: string };
+  // Shown instead of a CTA for offers that are not bookable yet.
+  badge?: string;
   // Cards tied to a dated event drop off automatically once it ends.
   endsAt?: string;
   // Cards shown on /experiences but not in the homepage grid.
@@ -66,19 +76,7 @@ export const featuredEvents: FeaturedEvent[] = [
 ];
 
 export const experienceCards: ExperienceCard[] = [
-  {
-    slug: 'harmonic-horse-connection',
-    title: 'Harmonic Horse Connection',
-    audience: 'Special event',
-    description:
-      'A one-day immersion with Victoria Haffer for people who want to explore connection with a horse through attention, presence, and a different kind of listening.',
-    details: ['Saturday, November 14, 2026', '$255'],
-    href: HARMONIC_HORSE_BOOKING_URL ?? '#upcoming',
-    ctaLabel: 'View the clinic',
-    status: 'published',
-    featured: true,
-    endsAt: '2026-11-14T23:59:59-05:00',
-  },
+  // ——— For women ———
   {
     slug: 'no-reins',
     title: 'No Reins',
@@ -89,47 +87,101 @@ export const experienceCards: ExperienceCard[] = [
     href: '/no-reins',
     ctaLabel: 'See No Reins',
     status: 'published',
-  },
-  {
-    slug: 'dust-and-leather',
-    title: 'Dust & Leather',
-    audience: 'For men',
-    description:
-      'A working day with horses, fence, fire, leather, and the kind of tired that feels earned. Learn to read and handle a horse, do the work the farm sets, and cut a belt that goes home with you.',
-    details: ['First Saturday monthly', '2–4 men', 'From $725'],
-    href: '/dust-and-leather',
-    ctaLabel: 'See Dust & Leather',
-    status: 'published',
-  },
-  {
-    slug: 'mustang',
-    title: 'Mustang Immersion',
-    audience: 'Three days with a wild horse',
-    description:
-      'Work directly with a BLM mustang learning to trust humans.',
-    details: ['Limited availability'],
-    href: '/mustang',
-    ctaLabel: 'See Mustang Immersion',
-    status: 'published',
-    experiencesPageOnly: true,
-  },
-  {
-    slug: 'groundwork',
-    title: 'Groundwork',
-    audience: 'Program in development',
-    description:
-      'This program is in development. Dawn will confirm who it is for, what happens, and what a participant takes away before it appears on the live site.',
-    // Unpublished until Dawn confirms audience, duration, group size, price, and route.
-    status: 'draft',
+    group: 'women',
+    imageKey: 'retreat_photo',
+    image: { src: '/images/redesign/glitch-two-women.jpg', objectPosition: 'center 25%' },
   },
   {
     slug: 'copper-and-lace',
     title: 'Copper & Lace',
-    audience: 'Program in development',
+    audience: 'For women',
     description:
-      'This program is in development. Dawn will confirm its audience, format, and promise before it appears on the live site.',
-    // Unpublished until Dawn confirms concept, audience, duration, price, and route.
-    status: 'draft',
+      "A woman's working day at Decode — horse block, farm work, fire-cooked lunch, horsehair-and-copper bracelet made at the lace bench, roping the dummy. No riding required.",
+    details: ['Second Saturday monthly', '2–6 women', 'Day Pass $725', 'Stay Till Moonrise $895'],
+    href: '/copper-and-lace',
+    ctaLabel: 'See Copper & Lace',
+    status: 'published',
+    group: 'women',
+    image: { src: '/images/redesign/copper-braiding.jpg', objectPosition: 'center 30%' },
+  },
+  {
+    slug: 'no-words',
+    title: 'No Words',
+    audience: 'For women',
+    description:
+      "The women's counterpart to Less Talk, More Horse — currently in development.",
+    // In development: no price, no date, no booking CTA until Dawn launches it.
+    badge: 'In development',
+    status: 'published',
+    group: 'women',
+    image: {
+      src: '/images/redesign/no-words.jpg',
+      objectPosition: 'center 45%',
+      alt: "A woman resting her head against a horse's neck, hand in its mane.",
+    },
+  },
+  // ——— For men: the ladder ———
+  {
+    slug: 'less-talk-more-horse',
+    title: 'Less Talk, More Horse',
+    audience: 'For men · Step 1',
+    description:
+      'UNtherapy. Not therapy — and that is the point. A free first session: time with a horseman who has been there, then time in the round pen with a mustang. No processing required.',
+    details: ['First session free', '30 minutes'],
+    href: '/less-talk-more-horse',
+    ctaLabel: 'Book your free session',
+    status: 'published',
+    group: 'men',
+    image: { src: '/images/redesign/willow-lying-down.jpg' },
+  },
+  {
+    slug: 'groundwork-packs',
+    title: 'Groundwork Packs',
+    audience: 'For men · Step 2',
+    description:
+      'Less Talk, More Horse — follow-up packs. Short 1-on-1 sessions with the same mustang, once a week, after your free session.',
+    details: ['4 × 15 min · $120', '4 × 30 min · $200'],
+    href: '/less-talk-more-horse',
+    ctaLabel: 'See the follow-up packs',
+    status: 'published',
+    group: 'men',
+    image: {
+      src: '/images/redesign/cali-braids.jpg',
+      objectPosition: 'center 20%',
+      alt: 'Alex with Cali, a Gypsy Vanner mare',
+    },
+  },
+  {
+    slug: 'dust-and-leather',
+    title: 'Dust & Leather',
+    audience: 'For men · Step 3',
+    description:
+      'A working day with horses, fence, fire, leather, and the kind of tired that feels earned. Learn to read and handle a horse, do the work the farm sets, and cut a belt that goes home with you.',
+    details: ['First Saturday monthly', '2–4 men', 'Day Pass $725', 'Stay for the Fire $895'],
+    href: '/dust-and-leather',
+    ctaLabel: 'See Dust & Leather',
+    status: 'published',
+    group: 'men',
+    image: { src: '/images/redesign/dust-fence-tractor.jpg', objectPosition: 'center 40%' },
+  },
+  // ——— For everyone ———
+  {
+    slug: 'mustang',
+    title: 'Mustang Immersion',
+    audience: 'For everyone',
+    description:
+      'Work directly with a BLM mustang learning to trust humans. Private experiences only, with limited availability to protect the mustangs.',
+    details: ['Half-day 3–4 hrs or full-day 6–7 hrs', 'Private only', 'Contact for pricing'],
+    href: '/mustang',
+    ctaLabel: 'See Mustang Immersion',
+    status: 'published',
+    group: 'everyone',
+    imageKey: 'dub',
+    image: {
+      src: '/images/redesign/mustang-round-pen.jpg',
+      objectPosition: 'center 40%',
+      alt: 'Alexis sitting in the round pen with Dub and Phantom, two mustangs',
+    },
   },
 ];
 
@@ -158,8 +210,22 @@ export type Testimonial = {
   door: 'personal' | 'newcomer' | 'organization';
 };
 
-// TODO(owner): add two or three approved testimonials covering different doors into the work.
-export const approvedTestimonials: Testimonial[] = [];
+// Owner-approved Dec 5, 2026: the two testimonials from the live /no-reins page,
+// shared to the homepage. Exact wording as published on /no-reins — do not paraphrase.
+export const approvedTestimonials: Testimonial[] = [
+  {
+    quote: "I didn't know that little girl was still inside me.",
+    attribution: 'Emma A.',
+    program: 'No Reins',
+    door: 'personal',
+  },
+  {
+    quote: "Dawn is exceptionally gifted with horses... This unique experience taught me things about myself that I didn't know I needed in my life.",
+    attribution: 'Gail M.',
+    program: 'No Reins',
+    door: 'personal',
+  },
+];
 
 // One-off events shown in /experiences "Upcoming dates" alongside program_dates rows.
 // These are not in Supabase; edit them here.

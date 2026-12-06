@@ -26,6 +26,18 @@ const doors = [
     cta: 'See horse-centered experiences',
     href: '/experiences#personal-experiences',
   },
+  {
+    title: 'I’m a man — and I’m not doing therapy-speak.',
+    body: 'Good. Neither are we. Start with a free 30 minutes in the round pen with a mustang and a horseman who has been there. No couch, no clipboard, no processing.',
+    cta: 'See Less Talk, More Horse',
+    href: '/less-talk-more-horse',
+  },
+  {
+    title: 'I’m a parent looking for my kid.',
+    body: 'Lessons for ages 5–15, built on trust on the ground before anyone rides. Little Hooves for 5–9, Junior Horsemanship for 10–15, plus a homeschool class on Thursdays.',
+    cta: 'See kids & family lessons',
+    href: '/kids-lessons',
+  },
 ];
 
 export default function AudienceRouter() {
@@ -34,7 +46,7 @@ export default function AudienceRouter() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12 max-w-2xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500 mb-3">Start here</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-stone-100 mb-4">
+          <h2 className="font-headline text-3xl md:text-4xl font-semibold text-stone-100 mb-4">
             You don&rsquo;t need the right horse words.
           </h2>
           <p className="text-lg text-stone-400">
@@ -42,13 +54,13 @@ export default function AudienceRouter() {
           </p>
         </div>
 
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {doors.map((door) => (
             <li
               key={door.title}
               className="group relative flex flex-col bg-stone-900/50 p-6 rounded-xl border border-stone-800 hover:border-red-700 focus-within:border-red-500 transition-colors"
             >
-              <h3 className="text-xl font-bold text-stone-100 mb-3">{door.title}</h3>
+              <h3 className="font-headline text-xl font-semibold text-stone-100 mb-3">{door.title}</h3>
               <p className="text-stone-400 mb-6 flex-1">{door.body}</p>
               {/* The link's ::after stretches over the card so the whole card is clickable */}
               <Link

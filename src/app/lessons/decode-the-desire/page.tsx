@@ -91,11 +91,11 @@ export default function NewToHorsesPage() {
                 <div className="text-stone-400 text-sm">Start with One</div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-bold text-[#9E1B32] mb-2">$100</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#9E1B32] mb-2">$75</div>
                 <div className="text-stone-400 text-sm">Per Lesson</div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-bold text-[#9E1B32] mb-2">$360</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#9E1B32] mb-2">$270</div>
                 <div className="text-stone-400 text-sm">4-Lesson Package</div>
               </div>
             </div>

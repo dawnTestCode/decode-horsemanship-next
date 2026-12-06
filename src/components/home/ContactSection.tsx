@@ -15,7 +15,8 @@ const interestOptions = [
   { value: 'corporate', label: 'Leadership or team experience' },
   { value: 'organizational-change', label: 'Organizational change work' },
   { value: 'lessons', label: 'Private lessons' },
-  { value: 'adoption', label: 'Horse adoption or rescue' },
+  { value: 'kids-lessons', label: 'Kids lessons' },
+  { value: 'adoption', label: 'Horse for sale' },
   { value: 'not-sure', label: 'Not sure yet' },
 ];
 
@@ -70,8 +71,18 @@ export default function ContactSection({ horses }: ContactSectionProps) {
   return (
     <section id="contact" className="py-20 px-4">
       <div className="max-w-7xl mx-auto">
+        <div className="mb-12 rounded-xl overflow-hidden aspect-[16/9] bg-stone-900">
+          <img
+            src="/images/redesign/dawn-cali-fire.jpg"
+            alt="Dawn by the fire with Cali, lead rope loose in her hands."
+            loading="lazy"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: 'center 15%' }}
+          />
+        </div>
+
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 max-w-3xl mx-auto">
+          <h2 className="font-headline text-3xl md:text-5xl font-semibold mb-4 max-w-3xl mx-auto">
             You do not have to know which program you need.
           </h2>
           <p className="text-lg text-stone-400 max-w-2xl mx-auto mb-8">
@@ -81,7 +92,7 @@ export default function ContactSection({ horses }: ContactSectionProps) {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="#contact-form"
-              className="px-8 py-4 bg-red-700 hover:bg-red-600 text-white font-semibold rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
+              className="px-8 py-4 bg-red-800 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
             >
               Start the conversation
             </a>
@@ -99,8 +110,8 @@ export default function ContactSection({ horses }: ContactSectionProps) {
           <div id="contact-form" className="bg-stone-900/50 p-8 rounded-xl border border-stone-800 scroll-mt-24">
             {formSubmitted ? (
               <div className="text-center py-12" role="status">
-                <div className="w-16 h-16 bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-16 h-16 bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>

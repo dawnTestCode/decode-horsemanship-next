@@ -7,8 +7,11 @@ export default function HeroSection() {
     <section id="home" className="relative min-h-screen flex items-center justify-center">
       {/* Still image only; headline never depends on the image to be read */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${siteConfig.branding.heroBackground})` }}
+        className="absolute inset-0 bg-cover"
+        style={{
+          backgroundImage: 'url(/images/redesign/dawn-hero-leading.jpg)',
+          backgroundPosition: 'center 10%',
+        }}
         aria-hidden="true"
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black"></div>
@@ -19,7 +22,7 @@ export default function HeroSection() {
         <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-red-500 mb-4">
           For women who hold everything together
         </p>
-        <h1 className="text-4xl md:text-6xl font-bold text-stone-100 mb-6 leading-tight">
+        <h1 className="font-headline text-4xl md:text-6xl font-semibold text-stone-100 mb-6 leading-tight">
           Something just for you. That asks nothing of you.
         </h1>
         <p className="text-lg md:text-xl text-stone-300 mb-10 max-w-2xl mx-auto">

@@ -11,7 +11,7 @@ export default function WorkshopsSection() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12 max-w-3xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500 mb-3">Workshops and experiences</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-stone-100 mb-4">
+          <h2 className="font-headline text-3xl md:text-4xl font-semibold text-stone-100 mb-4">
             Come for a day. Leave with something real.
           </h2>
           <p className="text-lg text-stone-400">
