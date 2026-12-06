@@ -5,7 +5,7 @@ const doors = [
   { label: 'For Men', detail: 'Less Talk, More Horse — first session free', href: '/less-talk-more-horse' },
   { label: 'For Teams', detail: 'Leadership & organizational change work', href: '/corporate' },
   { label: 'Kids & Families', detail: 'Lessons for ages 5–15, homeschool Thursdays', href: '/kids-lessons' },
-  { label: 'Lessons for Horse Owners', detail: 'Private lessons, at your barn or ours', href: '/lessons' },
+  { label: 'Lessons & Training', detail: 'Private lessons with your horse or ours — and training for your horse, at your barn or ours.', href: '/lessons' },
 ];
 
 export default function AlsoHere() {

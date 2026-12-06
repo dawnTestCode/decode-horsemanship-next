@@ -12,7 +12,7 @@ export default function LessonsCTA() {
           </h2>
           <p className="text-lg text-stone-400">
             Workshops are one way in. Lessons are how it becomes an ongoing relationship — for adults with
-            their own horses, and for kids just starting out.
+            their own horse or one of ours, and for kids just starting out.
           </p>
         </div>
 
