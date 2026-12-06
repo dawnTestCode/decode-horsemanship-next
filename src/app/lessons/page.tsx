@@ -36,7 +36,7 @@ const herd = [
   },
   {
     name: 'Dub',
-    line: 'BLM mustang mare at the start of her journey with humans.',
+    line: 'BLM mustang mare. Wary, quiet, reads people fast — trust is earned.',
     photo: '/images/redesign/dub-portrait.jpg',
     objectPosition: 'center 30%',
     alt: 'Dub, a grey mustang mare, in a rope halter.',
