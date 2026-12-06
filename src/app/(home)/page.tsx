@@ -3,10 +3,12 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { Horse, GalleryItem } from '@/types';
+import Link from 'next/link';
 import Navigation from '@/components/home/Navigation';
 import HeroSection from '@/components/home/HeroSection';
+import AlsoHere from '@/components/home/AlsoHere';
 import AudienceRouter from '@/components/home/AudienceRouter';
-import FeaturedEvent from '@/components/home/FeaturedEvent';
+import UpcomingDates from '@/components/experiences/UpcomingDates';
 import WorkshopsSection from '@/components/home/WorkshopsSection';
 import WhyDecode from '@/components/home/WhyDecode';
 import OrganizationCTA from '@/components/home/OrganizationCTA';
@@ -114,10 +116,11 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-black text-stone-100">
       <Navigation activeSection={activeSection} onSectionClick={scrollToSection} />
-      <main>
+      <main className="pb-16 lg:pb-0">
         <HeroSection />
+        <AlsoHere />
         <AudienceRouter />
-        <FeaturedEvent />
+        <UpcomingDates />
         <WorkshopsSection />
         <WhyDecode />
         <OrganizationCTA />
@@ -134,6 +137,26 @@ export default function HomePage() {
         <ContactSection horses={horses} />
       </main>
       <Footer onSectionClick={scrollToSection} />
+
+      {/* Sticky mobile Book / Start-here bar */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-black/95 backdrop-blur-sm border-t border-stone-800 px-4 py-3 flex gap-3">
+        <Link
+          href="/experiences#upcoming"
+          className="flex-1 text-center px-4 py-3 bg-red-800 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors"
+        >
+          Book
+        </Link>
+        <a
+          href="#start-here"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection('start-here');
+          }}
+          className="flex-1 text-center px-4 py-3 border-2 border-stone-600 text-stone-200 font-semibold rounded-lg"
+        >
+          Start here
+        </a>
+      </div>
     </div>
   );
 }

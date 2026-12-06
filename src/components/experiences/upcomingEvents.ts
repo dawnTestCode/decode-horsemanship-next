@@ -3,7 +3,10 @@ import type { ManualUpcomingEvent } from '@/config/experiences';
 
 type ProgramWithDates = ReturnType<typeof usePrograms>['programs'][number];
 
-export const UPCOMING_PROGRAM_SLUGS = ['no-reins', 'dust-and-leather', 'copper-and-lace', 'groundwork'];
+// The retired standalone Groundwork program is intentionally not listed here;
+// its dates must never surface as bookable. (Less Talk "Groundwork packs" are
+// a follow-up stage of Less Talk, More Horse, not this program.)
+export const UPCOMING_PROGRAM_SLUGS = ['no-reins', 'dust-and-leather', 'copper-and-lace'];
 
 export const UPCOMING_WINDOW_DAYS = 60;
 
