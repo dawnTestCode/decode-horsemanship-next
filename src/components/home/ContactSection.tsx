@@ -71,6 +71,16 @@ export default function ContactSection({ horses }: ContactSectionProps) {
   return (
     <section id="contact" className="py-20 px-4">
       <div className="max-w-7xl mx-auto">
+        <div className="mb-12 rounded-xl overflow-hidden aspect-[16/9] bg-stone-900">
+          <img
+            src="/images/redesign/dawn-cali-fire.jpg"
+            alt="Dawn by the fire with Cali, lead rope loose in her hands."
+            loading="lazy"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: 'center 15%' }}
+          />
+        </div>
+
         <div className="text-center mb-16">
           <h2 className="font-headline text-3xl md:text-5xl font-semibold mb-4 max-w-3xl mx-auto">
             You do not have to know which program you need.

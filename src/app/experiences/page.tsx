@@ -174,10 +174,10 @@ export default function ExperiencesPage() {
             <div className="bg-stone-900/50 rounded-2xl overflow-hidden border border-stone-800">
               <div className="aspect-[4/3] bg-stone-800">
                 <img
-                  src="/images/redesign/glitch-two-women.jpg"
-                  alt="Glitch"
+                  src="/images/redesign/glitch-portrait.jpg"
+                  alt="Glitch, a grey mustang, in a leather halter."
                   className="w-full h-full object-cover"
-                  style={{ objectPosition: 'center 25%' }}
+                  style={{ objectPosition: 'center 20%' }}
                 />
               </div>
               <div className="p-6">

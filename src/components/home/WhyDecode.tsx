@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-const herd = [
+const herd: { name: string; line: string; photo: string; objectPosition: string; alt?: string }[] = [
   {
     name: 'Willow',
     line: 'Patient and intuitive — the mare first-timers meet.',
@@ -31,8 +31,9 @@ const herd = [
   {
     name: 'Glitch',
     line: 'Mustang; works in Mustang Immersion and the workshops — and makes the whole arena laugh.',
-    photo: '/images/redesign/glitch-two-women.jpg',
-    objectPosition: 'center',
+    photo: '/images/redesign/glitch-portrait.jpg',
+    objectPosition: 'center 30%',
+    alt: 'Glitch, a grey mustang, in a leather halter.',
   },
   {
     name: 'Misty',
@@ -116,7 +117,7 @@ export default function WhyDecode() {
                 <li key={horse.name} className="py-3 flex items-center gap-4">
                   <img
                     src={horse.photo}
-                    alt={horse.name}
+                    alt={horse.alt ?? horse.name}
                     loading="lazy"
                     className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
                     style={{ objectPosition: horse.objectPosition }}
