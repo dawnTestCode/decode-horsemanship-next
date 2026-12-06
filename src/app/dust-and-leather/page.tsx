@@ -300,7 +300,7 @@ export default async function DustAndLeatherPage() {
         <Container className="text-center">
           {/* Headline */}
           <h1 className="font-display text-bone text-5xl sm:text-7xl md:text-8xl tracking-wide opacity-0 animate-[fade-in_0.6s_ease-out_0.1s_forwards]">
-            Dust <Amp mode="anchor" /> Leather
+            Dust{' '}<Amp mode="anchor" />{' '}Leather
           </h1>
 
           {/* Subtitle */}
@@ -698,7 +698,7 @@ export default async function DustAndLeatherPage() {
             Decode Horsemanship
           </p>
           <p className="font-mono-old uppercase tracking-[0.3em] text-sage text-[10px] sm:text-xs mb-6">
-            Dust <Amp mode="anchor" /> Leather &nbsp;·&nbsp; A Day at Decode
+            Dust{' '}<Amp mode="anchor" />{' '}Leather &nbsp;·&nbsp; A Day at Decode
             Horsemanship &nbsp;·&nbsp; Chapel Hill, NC
           </p>
           <p className="font-body text-tobacco text-base">
