@@ -197,7 +197,7 @@ export default function LessonsPage() {
             <h4 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-6">THE HORSES YOU&apos;LL MEET</h4>
             <div className="text-lg text-stone-700 max-w-3xl space-y-4">
               <p>
-                <strong className="text-stone-900">Willow</strong> is usually the first hello — patient and intuitive, the mare first-timers meet. Around her is the rest of the teaching herd: <strong className="text-stone-900">Cali</strong>, a Gypsy Vanner raising her foal Ace here; <strong className="text-stone-900">Dub</strong>, a mustang mare learning people on her own terms; <strong className="text-stone-900">Glitch</strong>, who makes the whole arena laugh; and <strong className="text-stone-900">Misty</strong>, a Gypsy Vanner/Paint mare who works in lessons and programs; and <strong className="text-stone-900">Ethan</strong>, steady and forgiving — he was born quiet and doesn&apos;t spook easy.
+                <strong className="text-stone-900">Willow</strong> is usually the first hello — patient and intuitive, the mare first-timers meet. Around her is the rest of the teaching herd: <strong className="text-stone-900">Cali</strong>, a Gypsy Vanner raising her foal Ace here; <strong className="text-stone-900">Dub</strong>, a mustang mare learning people on her own terms; <strong className="text-stone-900">Glitch</strong>, who makes the whole arena laugh; <strong className="text-stone-900">Misty</strong>, a Gypsy Vanner/Paint mare who works in lessons and programs; and <strong className="text-stone-900">Ethan</strong>, steady and forgiving — he was born quiet and doesn&apos;t spook easy.
               </p>
               <p>
                 You&apos;ll be matched with the horse suited to exactly where you are — not the other way around.
@@ -337,7 +337,7 @@ export default function LessonsPage() {
           <div className="mb-16">
             <h4 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-6">AFTER THE CONSULT</h4>
             <p className="text-lg text-stone-700 max-w-3xl">
-              You&apos;ll leave knowing what Dawn actually saw in your horse, what she&apos;d work on first, and the order she&apos;d work on it — no guessing about where you stand or what comes next. From there, follow-up lessons build on exactly that, one visit at a time.
+              When Dawn leaves, you&apos;ll know what she actually saw in your horse, what she&apos;d work on first, and the order she&apos;d work on it — no guessing about where you stand or what comes next. From there, follow-up lessons build on exactly that, one visit at a time.
             </p>
           </div>
 
