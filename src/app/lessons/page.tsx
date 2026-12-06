@@ -15,9 +15,9 @@ const herd = [
   {
     name: 'Cali',
     line: 'Gypsy Vanner mare, raising her foal Ace at Decode.',
-    photo: '/images/redesign/dawn-cali-fire.jpg',
-    objectPosition: 'center 10%',
-    alt: 'Cali with Dawn by the fire',
+    photo: '/images/redesign/cali-profile.jpg',
+    objectPosition: 'center',
+    alt: 'Cali standing in the paddock.',
   },
   {
     name: 'Dub',
@@ -39,6 +39,13 @@ const herd = [
     photo: '/horses/misty.jpeg',
     objectPosition: 'center',
     alt: 'Misty, a Gypsy Vanner/Paint mare',
+  },
+  {
+    name: 'Ethan',
+    line: "Steady and forgiving. He was born quiet and doesn't spook easy.",
+    photo: '/images/redesign/ethan-dawn.jpg',
+    objectPosition: 'center 25%',
+    alt: 'Dawn riding Ethan.',
   },
 ];
 
@@ -85,6 +92,15 @@ export default function LessonsPage() {
               href="/lessons/at-decode"
               className="group relative flex flex-col p-8 bg-cream-100 rounded-xl border-2 border-red-800/30 hover:border-red-800 transition-all duration-300"
             >
+              <div className="-mx-8 -mt-8 mb-6 aspect-[16/9] overflow-hidden rounded-t-[10px]">
+                <img
+                  src="/images/redesign/lessons-door-decode.jpg"
+                  alt="Two riders in an adult lesson at Decode."
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 20%' }}
+                />
+              </div>
               <span className="text-[10px] font-semibold tracking-[0.2em] text-red-800 uppercase mb-4 block">
                 At Our Farm
               </span>
@@ -105,6 +121,15 @@ export default function LessonsPage() {
               href="/lessons/at-your-barn"
               className="group relative flex flex-col p-8 bg-cream-100 rounded-xl border-2 border-red-800/30 hover:border-red-800 transition-all duration-300"
             >
+              <div className="-mx-8 -mt-8 mb-6 aspect-[16/9] overflow-hidden rounded-t-[10px]">
+                <img
+                  src="/images/redesign/lessons-door-your-barn.jpg"
+                  alt="Working one horse from another — training on the move."
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 25%' }}
+                />
+              </div>
               <span className="text-[10px] font-semibold tracking-[0.2em] text-red-800 uppercase mb-4 block">
                 At Your Barn
               </span>
