@@ -93,8 +93,8 @@ export default function LessonsPage() {
           </div>
           <div className="mt-12 rounded-xl overflow-hidden aspect-[16/8] bg-stone-900 text-left">
             <img
-              src="/images/redesign/lessons-onyx-willow.jpg"
-              alt="Dawn coaching from the arena rail while a student rides Willow"
+              src="/images/redesign/lessons-door-decode.jpg"
+              alt="Two riders in an adult lesson at Decode."
               className="w-full h-full object-cover"
               style={{ objectPosition: 'center 30%' }}
             />
@@ -131,10 +131,10 @@ export default function LessonsPage() {
           </p>
           <div className="rounded-xl overflow-hidden aspect-[16/8] bg-stone-900 mb-16 max-w-4xl">
             <img
-              src="/images/redesign/lessons-door-decode.jpg"
-              alt="Two riders in an adult lesson at Decode."
+              src="/images/redesign/lessons-onyx-willow.jpg"
+              alt="Dawn coaching from the arena rail while a student rides Willow"
               className="w-full h-full object-cover"
-              style={{ objectPosition: 'center 20%' }}
+              style={{ objectPosition: 'center 30%' }}
             />
           </div>
 
@@ -144,28 +144,25 @@ export default function LessonsPage() {
             <ul className="space-y-4 text-lg text-stone-700 max-w-3xl">
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You never had a horse growing up. You still think about it more than you&apos;d admit.</span>
+                <span>You never had a horse growing up. You&apos;ve wanted one anyway — quietly, for years.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You rode as a kid, or maybe just a few times as an adult — and life got in the way. You&apos;re not sure how much you remember, or whether your nerve came back with it.</span>
+                <span>You rode as a kid, or a few times as an adult, and then life got in the way. You don&apos;t know how much you remember. You don&apos;t know if your nerve came back.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You&apos;ve stood at a fence and wondered what it would feel like, and never taken the next step.</span>
+                <span>You&apos;ve stood at a fence and watched somebody else&apos;s lesson and thought: that could have been me.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You&apos;re not sure you want to own a horse. You just want to know if the pull you feel is real — or real again.</span>
+                <span>You don&apos;t know if you want to own a horse. You just want to know if the pull is real — or real again.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You don&apos;t want a performance, a test, or a class where everyone else already knows what they&apos;re doing.</span>
+                <span>You don&apos;t want a test, a performance, or a room full of people who already know what they&apos;re doing. You want to start where you actually are.</span>
               </li>
             </ul>
-            <p className="text-lg text-stone-700 max-w-3xl mt-8">
-              <strong className="text-stone-900">Have a horse of your own?</strong> Lessons at Decode are on Decode&apos;s horses only — we don&apos;t do trailer-in lessons here. Your path is <a href="#at-your-barn" className="text-red-800 hover:text-red-900 transition-colors">lessons &amp; training at your barn</a>, where Dawn works with you and your horse at home.
-            </p>
           </div>
 
           {/* What It Is */}
@@ -208,62 +205,27 @@ export default function LessonsPage() {
             </div>
           </div>
 
-          {/* The Practical Part */}
-          <div>
-            <h4 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-10">THE PRACTICAL PART</h4>
+          <p className="text-stone-600 text-center max-w-3xl mx-auto mb-10">
+            Buying ahead? <a href="#packages" className="text-red-800 hover:text-red-900 transition-colors">Here&apos;s how packages work</a>.
+          </p>
 
-            <div className="bg-cream-100 border-y border-cream-300 py-10 -mx-4 px-4 mb-10">
-              <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">~1 hr</div>
-                  <div className="text-stone-600 text-sm">Per Lesson</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">Our Farm</div>
-                  <div className="text-stone-600 text-sm">Chapel Hill</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">Private</div>
-                  <div className="text-stone-600 text-sm">Just You</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">Flexible</div>
-                  <div className="text-stone-600 text-sm">Start with One</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">$75</div>
-                  <div className="text-stone-600 text-sm">Per Lesson</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">$270</div>
-                  <div className="text-stone-600 text-sm">4-Lesson Package</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">$510</div>
-                  <div className="text-stone-600 text-sm">8-Lesson Package</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">Our Horses</div>
-                  <div className="text-stone-600 text-sm">Matched to You</div>
-                </div>
-              </div>
-            </div>
+          <div className="text-center">
+            <a
+              href={LESSON_AT_DECODE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-red-800 hover:bg-red-900 text-white font-medium rounded-lg transition-colors"
+            >
+              Book a Lesson
+              <ArrowRight size={18} />
+            </a>
+          </div>
 
-            <p className="text-stone-600 text-center max-w-3xl mx-auto mb-10">
-              Buying ahead? <a href="#packages" className="text-red-800 hover:text-red-900 transition-colors">Here&apos;s how packages work</a>.
+          {/* Signpost for Horse Owners */}
+          <div className="mt-16 border border-cream-300 bg-cream-100 rounded-xl p-8 text-center">
+            <p className="text-lg text-stone-700 max-w-3xl mx-auto">
+              <strong className="text-stone-900">Have a horse of your own? Your section is the next one down.</strong> Lessons at Decode are on Decode&apos;s horses only — no trailer-ins here. If you&apos;ve got a horse at home, Dawn comes to you: <a href="#at-your-barn" className="text-red-800 hover:text-red-900 transition-colors">lessons &amp; training at your barn</a>.
             </p>
-
-            <div className="text-center">
-              <a
-                href={LESSON_AT_DECODE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-red-800 hover:bg-red-900 text-white font-medium rounded-lg transition-colors"
-              >
-                Book a Lesson
-                <ArrowRight size={18} />
-              </a>
-            </div>
           </div>
         </section>
 
@@ -298,19 +260,19 @@ export default function LessonsPage() {
             <ul className="space-y-4 text-lg text-stone-700 max-w-3xl">
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You just brought home your first horse — mini, pony, or full-size — and you&apos;re realizing owning one is nothing like watching videos about one.</span>
+                <span>You brought your first horse home — mini, pony, or full-size — and owning one is nothing like watching videos about one.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You&apos;ve read six methods, watched forty hours of YouTube, and joined three Facebook groups, and you trust your horse&apos;s read on you less than you did on day one.</span>
+                <span>You&apos;ve read the methods, watched the videos, and asked the internet. Half of it contradicts the other half, and you trust your read of your horse less than you did on day one.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You don&apos;t want another philosophy. You want someone standing in your barn telling you what&apos;s actually true, for your horse, right now.</span>
+                <span>You don&apos;t want another philosophy. You want somebody standing in your barn, looking at your actual horse, telling you what&apos;s true.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-red-800">—</span>
-                <span>You&apos;re not in crisis. Your horse isn&apos;t &quot;bad.&quot; You&apos;re just tired of guessing.</span>
+                <span>Nothing&apos;s on fire. Your horse isn&apos;t &quot;bad.&quot; You&apos;re just tired of guessing — and of finding out the hard way that you guessed wrong.</span>
               </li>
             </ul>
           </div>
@@ -379,54 +341,21 @@ export default function LessonsPage() {
             </p>
           </div>
 
-          {/* The Practical Part */}
+          {/* Travel + Book */}
           <div className="mb-16">
-            <h4 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-10">THE PRACTICAL PART</h4>
-
-            <div className="bg-cream-100 border-y border-cream-300 py-10 -mx-4 px-4 mb-10">
-              <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">~2 hrs</div>
-                  <div className="text-stone-600 text-sm">Initial Consult</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">Your Place</div>
-                  <div className="text-stone-600 text-sm">Within 2 hrs of Chapel Hill</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">Private</div>
-                  <div className="text-stone-600 text-sm">Your Household</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">Flexible</div>
-                  <div className="text-stone-600 text-sm">Weekly / Biweekly</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">$250</div>
-                  <div className="text-stone-600 text-sm">Initial Consult</div>
-                </div>
-                <div>
-                  <div className="font-headline text-3xl md:text-4xl font-semibold text-red-800 mb-2">$125</div>
-                  <div className="text-stone-600 text-sm">Follow-Up Lessons</div>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-stone-600 text-center mb-10">
+            <p className="text-lg text-stone-700 max-w-3xl mb-10">
               Travel: Free within 30 min of Chapel Hill. $25 (30–60 min), $50 (60–90 min), $75 (90–120 min).
             </p>
 
-            <div className="text-center">
-              <a
-                href={INITIAL_CONSULT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-red-800 hover:bg-red-900 text-white font-medium rounded-lg transition-colors"
-              >
-                Book a Consult
-                <ArrowRight size={18} />
-              </a>
-            </div>
+            <a
+              href={INITIAL_CONSULT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-red-800 hover:bg-red-900 text-white font-medium rounded-lg transition-colors"
+            >
+              Book a Consult
+              <ArrowRight size={18} />
+            </a>
           </div>
 
           {/* Who Runs It */}
