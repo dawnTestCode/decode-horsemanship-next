@@ -189,8 +189,22 @@ export type Testimonial = {
   door: 'personal' | 'newcomer' | 'organization';
 };
 
-// TODO(owner): add two or three approved testimonials covering different doors into the work.
-export const approvedTestimonials: Testimonial[] = [];
+// Owner-approved Dec 5, 2026: the two testimonials from the live /no-reins page,
+// shared to the homepage. Exact wording as published on /no-reins — do not paraphrase.
+export const approvedTestimonials: Testimonial[] = [
+  {
+    quote: "I didn't know she was still inside there.",
+    attribution: 'Emma A.',
+    program: 'No Reins',
+    door: 'personal',
+  },
+  {
+    quote: "Dawn is exceptionally gifted with horses... This unique experience taught me things about myself that I didn't know I needed in my life.",
+    attribution: 'Gail M.',
+    program: 'No Reins',
+    door: 'personal',
+  },
+];
 
 // One-off events shown in /experiences "Upcoming dates" alongside program_dates rows.
 // These are not in Supabase; edit them here.
