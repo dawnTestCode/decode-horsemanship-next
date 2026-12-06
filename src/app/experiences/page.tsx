@@ -70,11 +70,11 @@ export default function ExperiencesPage() {
         <div className="max-w-6xl mx-auto mt-12">
           <div className="rounded-xl overflow-hidden aspect-[16/7] bg-stone-900">
             <img
-              src="/images/redesign/dub-round-pen.jpg"
-              alt=""
+              src="/images/redesign/woman-grey-face.jpg"
+              alt="A woman and a horse, face to face in the arena."
               loading="lazy"
               className="w-full h-full object-cover"
-              style={{ objectPosition: 'center 32%' }}
+              style={{ objectPosition: 'center 15%' }}
             />
           </div>
         </div>
