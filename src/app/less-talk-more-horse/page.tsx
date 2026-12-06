@@ -217,10 +217,15 @@ export default function LessTalkMoreHorsePage() {
             </p>
           </div>
           <p className="text-lg text-stone-700 mt-6">
-            Finish Groundwork 15s and you get the shirt:{" "}
-            <strong className="text-stone-900">#groundwork</strong> on the front, LESS TALK, MORE HORSE on
-            the back. Earned, not sold.
+            Finish Groundwork 15s, you get the shirt. Earned, not sold.
           </p>
+          <div className="mt-6 bg-white border border-cream-300 rounded-xl p-4 sm:p-6">
+            <img
+              src="/images/redesign/less-talk-shirt.jpg"
+              alt="The participant shirt — #groundwork on the front, Less Talk, More Horse on the back."
+              className="w-full h-auto rounded-lg"
+            />
+          </div>
         </section>
 
         {/* Meet the horseman */}
@@ -259,8 +264,8 @@ export default function LessTalkMoreHorsePage() {
             others, sharing your experience with them.
           </p>
           <p className="text-lg text-stone-700">
-            <strong className="text-stone-900">Participant → Groundwork → Leader.</strong> Ask your
-            horseman how the leader path works when you&rsquo;re ready. No
+            <strong className="text-stone-900">Participant → Groundwork → Leader.</strong>{" "}
+            Ask your horseman how the leader path works when you&rsquo;re ready. No
             rush, no pitch — it&rsquo;s there when you&rsquo;ve been through
             it.
           </p>
