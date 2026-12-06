@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Loader2, Check } from 'lucide-react';
 
-const LESSON_PRICE = 10000; // $100 in cents
+const LESSON_PRICE = 7500; // $75 in cents
 
 export default function PayLessonPage() {
   const [name, setName] = useState('');
@@ -49,7 +49,7 @@ export default function PayLessonPage() {
             Single Lesson
           </h1>
           <p className="text-white/60">
-            $100
+            $75
           </p>
         </div>
 
@@ -104,7 +104,7 @@ export default function PayLessonPage() {
             ) : (
               <>
                 <Check size={20} />
-                Pay $100
+                Pay $75
               </>
             )}
           </button>

@@ -85,11 +85,11 @@ export default function DecodeTheNoisePage() {
               </div>
               <div>
                 <div className="text-3xl md:text-4xl font-bold text-[#9E1B32] mb-2">$250</div>
-                <div className="text-stone-400 text-sm">Per Lesson</div>
+                <div className="text-stone-400 text-sm">Initial Consult</div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-bold text-[#9E1B32] mb-2">$450</div>
-                <div className="text-stone-400 text-sm">2-Lesson Package</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#9E1B32] mb-2">$125</div>
+                <div className="text-stone-400 text-sm">Follow-Up Lessons</div>
               </div>
             </div>
           </div>

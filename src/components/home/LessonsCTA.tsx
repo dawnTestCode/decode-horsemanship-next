@@ -59,7 +59,9 @@ export default function LessonsCTA() {
               One-on-one natural horsemanship for people who want an ongoing relationship with horses — or who
               already own one and are tired of guessing. At your barn, within two hours of Chapel Hill.
             </p>
-            <p className="text-sm font-medium text-stone-300 mb-6">$250/session · $450 2-pack</p>
+            <p className="text-sm font-medium text-stone-300 mb-6">
+              $75 private lesson at Decode · At your barn: $250 initial consult · $125 follow-ups
+            </p>
             <Link
               href="/lessons"
               className="inline-flex items-center gap-2 text-red-500 hover:text-red-400 font-medium"
