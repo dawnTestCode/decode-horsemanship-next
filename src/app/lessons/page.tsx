@@ -125,6 +125,15 @@ export default function LessonsPage() {
               href="/kids-lessons"
               className="group relative flex flex-col p-8 bg-cream-100 rounded-xl border-2 border-red-800/30 hover:border-red-800 transition-all duration-300"
             >
+              <div className="-mx-8 -mt-8 mb-6 aspect-[16/9] overflow-hidden rounded-t-[10px]">
+                <img
+                  src="/images/redesign/kids-willow-firepit.jpg"
+                  alt="A young rider smiling on Willow by the fire pit."
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 0%' }}
+                />
+              </div>
               <span className="text-[10px] font-semibold tracking-[0.2em] text-red-800 uppercase mb-4 block">
                 Ages 5–15
               </span>
