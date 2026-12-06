@@ -21,6 +21,9 @@ export const siteConfig = {
     // Adds the Kids Small Group 4-session block ($180) to the cart and goes to checkout
     kidsSmallGroupPackageUrl:
       'https://app.acuityscheduling.com/catalog.php?owner=39789893&action=addCart&clear=1&id=2287663',
+    // Less Talk, More Horse — UNtherapy (Free First Session) appointment type
+    lessTalkFreeSessionUrl:
+      'https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101023339',
   },
 
   // Business Hours
