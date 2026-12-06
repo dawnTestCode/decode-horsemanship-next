@@ -123,7 +123,7 @@ export default function BookLessonPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center p-8 bg-cream-100 rounded-xl border border-cream-300 mb-8">
             <p className="text-stone-700 mb-4">
-              <strong className="text-stone-900">Booking for a kid?</strong> Kids &amp; family lessons (ages 5–15)
+              <strong className="text-stone-900">Booking for a kid?</strong>{' '}Kids &amp; family lessons (ages 5–15)
               book on their own page.
             </p>
             <Link href="/kids-lessons/book" className={filledButton}>
