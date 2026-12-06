@@ -7,22 +7,22 @@ import { siteConfig } from '@/config/siteConfig';
 
 export default function BookKidsLessonPage() {
   return (
-    <div className="bg-[#0c0a09]">
+    <div className="bg-cream-50">
       {/* Hero Section */}
-      <section className="relative py-16 md:py-20 px-4" style={{ background: 'linear-gradient(180deg, #0c0a09 0%, #150c0c 100%)' }}>
+      <section className="relative py-16 md:py-20 px-4">
         <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#dc143c] uppercase mb-4">
+          <p className="text-xs font-semibold tracking-[0.2em] text-red-800 uppercase mb-4">
             Kids & Family Lessons
           </p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#f5f0eb] leading-tight mb-6">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-semibold text-stone-900 leading-tight mb-6">
             Book a kids lesson.
           </h1>
-          <p className="text-lg md:text-xl text-[#b8a8a0] max-w-3xl mb-4">
+          <p className="text-lg md:text-xl text-stone-600 max-w-3xl mb-4">
             Tell us a little about your child, and we&apos;ll go from there.
           </p>
-          <p className="text-sm text-[#a89890]">
+          <p className="text-sm text-stone-500">
             Booking for yourself, not your kid?{' '}
-            <Link href="/lessons/book" className="text-[#dc143c] hover:underline">
+            <Link href="/lessons/book" className="text-red-800 hover:underline">
               Book adult lessons here
             </Link>
           </p>
@@ -32,9 +32,9 @@ export default function BookKidsLessonPage() {
       {/* Individual Lessons Embed */}
       <section className="pb-12 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-serif text-[#f5f0eb] mb-4">Book a Single Lesson</h2>
-          <p className="text-[#a89890] mb-6">Schedule an individual kids or family lesson.</p>
-          <div className="bg-[#150c0c] rounded-xl border border-[#3a2020] overflow-hidden">
+          <h2 className="text-2xl font-headline font-semibold text-stone-900 mb-4">Book a Single Lesson</h2>
+          <p className="text-stone-500 mb-6">Schedule an individual kids or family lesson.</p>
+          <div className="bg-white rounded-xl border border-cream-300 overflow-hidden">
             <iframe
               src="https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=category:Kids%20%26%20Family"
               title="Schedule Kids Lesson"
@@ -51,13 +51,13 @@ export default function BookKidsLessonPage() {
       {/* Lesson Packages Embed */}
       <section className="pb-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-serif text-[#f5f0eb] mb-4">Purchase a Lesson Package</h2>
-          <p className="text-[#a89890] mb-6">
+          <h2 className="text-2xl font-headline font-semibold text-stone-900 mb-4">Purchase a Lesson Package</h2>
+          <p className="text-stone-500 mb-6">
             Save 10% on Homeschool Group Block sessions by buying 4 at once. After purchase
             you&apos;ll get a redemption code by email — use it to book each Thursday session
             individually.
           </p>
-          <div className="bg-[#150c0c] rounded-xl border border-[#3a2020] overflow-hidden">
+          <div className="bg-white rounded-xl border border-cream-300 overflow-hidden">
             <iframe
               src="https://app.acuityscheduling.com/catalog.php?owner=39789893&category=Kids+%26+Family"
               title="Kids Lesson Packages"
@@ -71,10 +71,10 @@ export default function BookKidsLessonPage() {
 
           {/* Contact Info */}
           <div className="mt-8 text-center">
-            <p className="text-[#a89890] mb-2">Questions before booking?</p>
+            <p className="text-stone-500 mb-2">Questions before booking?</p>
             <a
               href={`tel:${siteConfig.contact.phone}`}
-              className="inline-flex items-center gap-2 text-[#dc143c] hover:text-[#b01030] transition-colors"
+              className="inline-flex items-center gap-2 text-red-800 hover:text-red-900 transition-colors"
             >
               <Phone size={18} />
               Text or call: {siteConfig.contact.phone}

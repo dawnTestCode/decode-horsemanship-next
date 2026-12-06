@@ -7,26 +7,26 @@ import { siteConfig } from '@/config/siteConfig';
 
 export default function BookKidsSmallGroupPage() {
   return (
-    <div className="bg-[#0c0a09]">
+    <div className="bg-cream-50">
       {/* Hero Section */}
-      <section className="relative py-16 md:py-20 px-4" style={{ background: 'linear-gradient(180deg, #0c0a09 0%, #150c0c 100%)' }}>
+      <section className="relative py-16 md:py-20 px-4">
         <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#dc143c] uppercase mb-4">
+          <p className="text-xs font-semibold tracking-[0.2em] text-red-800 uppercase mb-4">
             Kids & Family Lessons
           </p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-[#f5f0eb] leading-tight mb-6">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-semibold text-stone-900 leading-tight mb-6">
             Book a Small Group Lesson
           </h1>
-          <p className="text-lg md:text-xl text-[#b8a8a0] max-w-3xl mb-4">
+          <p className="text-lg md:text-xl text-stone-600 max-w-3xl mb-4">
             2–4 kids, friends or siblings welcome.
           </p>
-          <p className="text-sm text-[#a89890]">
+          <p className="text-sm text-stone-500">
             Looking for a different format?{' '}
-            <Link href="/kids-lessons/book/private" className="text-[#dc143c] hover:underline">
+            <Link href="/kids-lessons/book/private" className="text-red-800 hover:underline">
               Private Lesson
             </Link>
             {' · '}
-            <Link href="/kids-lessons/book/homeschool" className="text-[#dc143c] hover:underline">
+            <Link href="/kids-lessons/book/homeschool" className="text-red-800 hover:underline">
               Homeschool Group Block
             </Link>
           </p>
@@ -36,7 +36,7 @@ export default function BookKidsSmallGroupPage() {
       {/* Acuity Scheduling Embed */}
       <section className="pb-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-[#150c0c] rounded-xl border border-[#3a2020] overflow-hidden">
+          <div className="bg-white rounded-xl border border-cream-300 overflow-hidden">
             <iframe
               src="https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=96034331&ref=embedded_csp"
               title="Schedule Kids Small Group Lesson"
@@ -50,10 +50,10 @@ export default function BookKidsSmallGroupPage() {
 
           {/* Contact Info */}
           <div className="mt-8 text-center">
-            <p className="text-[#a89890] mb-2">Questions before booking?</p>
+            <p className="text-stone-500 mb-2">Questions before booking?</p>
             <a
               href={`tel:${siteConfig.contact.phone}`}
-              className="inline-flex items-center gap-2 text-[#dc143c] hover:text-[#b01030] transition-colors"
+              className="inline-flex items-center gap-2 text-red-800 hover:text-red-900 transition-colors"
             >
               <Phone size={18} />
               Text or call: {siteConfig.contact.phone}
