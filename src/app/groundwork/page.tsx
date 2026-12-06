@@ -244,7 +244,7 @@ export default async function GroundworkPage() {
               <Link href="/mustang" className="text-groundwork-dark hover:text-groundwork-dark/70 underline underline-offset-4 transition-colors">
                 Mustang Immersion
               </Link>
-              <span className="text-groundwork-muted"> — Three days with a mustang, a few times a year.</span>
+              <span className="text-groundwork-muted"> — Private half-day and full-day sessions with a mustang.</span>
             </p>
           </div>
         </div>

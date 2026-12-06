@@ -248,6 +248,19 @@ export default function LessTalkMoreHorsePage() {
           <BookButton />
         </section>
 
+        {/* The practical part */}
+        <section className="py-16 border-t border-cream-300">
+          <p className="text-red-800 uppercase tracking-[0.2em] text-xs font-semibold mb-6">
+            Before you come
+          </p>
+          <ul className="space-y-3 text-lg text-stone-700">
+            <li>Sessions are at Decode Horsemanship in Chapel Hill.</li>
+            <li>Wear closed-toe shoes or boots.</li>
+            <li>Clothes that can get dusty are fine.</li>
+            <li>Bring water.</li>
+          </ul>
+        </section>
+
         {/* Lead it */}
         <section className="py-16 border-t border-cream-300">
           <SectionTitle>

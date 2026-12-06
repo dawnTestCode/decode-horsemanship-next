@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     images: ["/og-image-main.png"],
   },
   other: {
-    "theme-color": "#0c0a09",
+    "theme-color": "#faf7ef",
   },
 };
 
@@ -48,7 +48,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <meta name="theme-color" content="#0c0a09" />
+        <meta name="theme-color" content="#faf7ef" />
       </head>
       <body>
         {children}
