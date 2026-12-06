@@ -6,6 +6,15 @@ export default function OrganizationCTA() {
   return (
     <section id="teams" className="py-20 px-4 bg-cream-100 text-stone-900 border-b border-cream-300 scroll-mt-20">
       <div className="max-w-4xl mx-auto text-center">
+        <div className="mb-10 rounded-xl overflow-hidden aspect-[16/9] bg-stone-900">
+          <img
+            src="/images/redesign/dawn-presenting.jpg"
+            alt="Dawn Code presenting to a group"
+            loading="lazy"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: 'center 22%' }}
+          />
+        </div>
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-800 mb-3">For teams and organizations</p>
         <h2 className="font-headline text-3xl md:text-4xl font-semibold text-stone-900 mb-6">
           When the pattern is hard to name, let the horse make it visible.

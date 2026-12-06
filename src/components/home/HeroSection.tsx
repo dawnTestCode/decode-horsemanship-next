@@ -7,8 +7,11 @@ export default function HeroSection() {
     <section id="home" className="relative min-h-screen flex items-center justify-center">
       {/* Still image only; headline never depends on the image to be read */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${siteConfig.branding.heroBackground})` }}
+        className="absolute inset-0 bg-cover"
+        style={{
+          backgroundImage: 'url(/images/redesign/dawn-hero-leading.jpg)',
+          backgroundPosition: 'center 22%',
+        }}
         aria-hidden="true"
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black"></div>

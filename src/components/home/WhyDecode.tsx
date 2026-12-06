@@ -5,10 +5,30 @@ import { ArrowRight } from 'lucide-react';
 import { useProgramImages } from '@/hooks/useProgramImages';
 
 const herd = [
-  { name: 'Willow', line: 'Patient and intuitive — the mare first-timers meet.' },
-  { name: 'Cali', line: 'Gypsy Vanner mare, raising her foal Ace at Decode.' },
-  { name: 'Phantom', line: 'Mustang mare, learning people on her own terms.' },
-  { name: 'Dub', line: 'BLM mustang mare at the start of her journey with humans.' },
+  {
+    name: 'Willow',
+    line: 'Patient and intuitive — the mare first-timers meet.',
+    photo: '/images/redesign/willow-lying-down.jpg',
+    objectPosition: 'center',
+  },
+  {
+    name: 'Cali',
+    line: 'Gypsy Vanner mare, raising her foal Ace at Decode.',
+    photo: '/images/redesign/cali-braids.jpg',
+    objectPosition: 'center 65%',
+  },
+  {
+    name: 'Phantom',
+    line: 'Mustang mare, learning people on her own terms.',
+    photo: '/images/redesign/phantom-red-bucket.jpg',
+    objectPosition: 'center',
+  },
+  {
+    name: 'Dub',
+    line: 'BLM mustang mare at the start of her journey with humans.',
+    photo: '/images/redesign/dub-round-pen.jpg',
+    objectPosition: 'center 30%',
+  },
 ];
 
 export default function WhyDecode() {
@@ -65,7 +85,14 @@ export default function WhyDecode() {
             </p>
             <ul className="divide-y divide-stone-800">
               {herd.map((horse) => (
-                <li key={horse.name} className="py-3 flex items-baseline gap-4">
+                <li key={horse.name} className="py-3 flex items-center gap-4">
+                  <img
+                    src={horse.photo}
+                    alt={horse.name}
+                    loading="lazy"
+                    className="w-16 h-16 rounded-lg object-cover flex-shrink-0"
+                    style={{ objectPosition: horse.objectPosition }}
+                  />
                   <span className="font-headline text-lg font-semibold text-cream-100 w-24 flex-shrink-0">
                     {horse.name}
                   </span>
@@ -73,6 +100,21 @@ export default function WhyDecode() {
                 </li>
               ))}
             </ul>
+            <div className="grid grid-cols-2 gap-3 mt-6">
+              <img
+                src="/images/redesign/ace-newborn.jpg"
+                alt="Ace, Cali's foal, as a newborn"
+                loading="lazy"
+                className="w-full aspect-[4/3] rounded-lg object-cover"
+                style={{ objectPosition: 'center 30%' }}
+              />
+              <img
+                src="/images/redesign/ace-first-halter.jpg"
+                alt="Ace in his first halter, beside Cali"
+                loading="lazy"
+                className="w-full aspect-[4/3] rounded-lg object-cover"
+              />
+            </div>
           </div>
         </div>
 

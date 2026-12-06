@@ -21,7 +21,7 @@ const groupMeta: { key: ExperienceGroup; heading: string; note?: string }[] = [
 
 function CardMedia({ card }: { card: ExperienceCard }) {
   const { getImageUrl, getImageStyle } = useProgramImages();
-  const url = card.imageKey ? getImageUrl(card.imageKey) : null;
+  const url = card.image?.src ?? (card.imageKey ? getImageUrl(card.imageKey) : null);
 
   return (
     <div className="relative aspect-[16/10] bg-stone-900 overflow-hidden">
@@ -31,7 +31,13 @@ function CardMedia({ card }: { card: ExperienceCard }) {
           alt=""
           loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
-          style={card.imageKey ? getImageStyle(card.imageKey) : undefined}
+          style={
+            card.image
+              ? { objectPosition: card.image.objectPosition ?? 'center' }
+              : card.imageKey
+                ? getImageStyle(card.imageKey)
+                : undefined
+          }
         />
       ) : (
         <div className="absolute inset-0 flex items-end p-5 bg-gradient-to-br from-stone-900 via-stone-950 to-red-950">

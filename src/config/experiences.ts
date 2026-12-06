@@ -19,6 +19,8 @@ export type ExperienceCard = {
   group?: ExperienceGroup;
   // Key into the program-images store (eal_images) for the card photo, when one exists.
   imageKey?: string;
+  // Static photo (public/) that takes precedence over the program-images store.
+  image?: { src: string; objectPosition?: string };
   // Shown instead of a CTA for offers that are not bookable yet.
   badge?: string;
   // Cards tied to a dated event drop off automatically once it ends.
@@ -87,6 +89,7 @@ export const experienceCards: ExperienceCard[] = [
     status: 'published',
     group: 'women',
     imageKey: 'retreat_photo',
+    image: { src: '/images/redesign/glitch-two-women.jpg', objectPosition: 'center 25%' },
   },
   {
     slug: 'copper-and-lace',
@@ -99,6 +102,7 @@ export const experienceCards: ExperienceCard[] = [
     ctaLabel: 'See Copper & Lace',
     status: 'published',
     group: 'women',
+    image: { src: '/images/redesign/copper-barn-door.jpg' },
   },
   {
     slug: 'no-words',
@@ -123,6 +127,7 @@ export const experienceCards: ExperienceCard[] = [
     ctaLabel: 'Book your free session',
     status: 'published',
     group: 'men',
+    image: { src: '/images/redesign/willow-lying-down.jpg' },
   },
   {
     slug: 'groundwork-packs',
@@ -147,6 +152,7 @@ export const experienceCards: ExperienceCard[] = [
     ctaLabel: 'See Dust & Leather',
     status: 'published',
     group: 'men',
+    image: { src: '/images/redesign/dust-fence-work.jpg', objectPosition: 'center 40%' },
   },
   // ——— For everyone ———
   {
@@ -161,6 +167,7 @@ export const experienceCards: ExperienceCard[] = [
     status: 'published',
     group: 'everyone',
     imageKey: 'dub',
+    image: { src: '/images/redesign/glitch-two-women.jpg', objectPosition: 'center 25%' },
   },
 ];
 

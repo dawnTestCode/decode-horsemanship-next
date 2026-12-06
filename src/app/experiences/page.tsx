@@ -67,6 +67,17 @@ export default function ExperiencesPage() {
             No horse experience required. Most experiences happen on the ground.
           </p>
         </div>
+        <div className="max-w-6xl mx-auto mt-12">
+          <div className="rounded-xl overflow-hidden aspect-[16/7] bg-stone-900">
+            <img
+              src="/images/redesign/dub-round-pen.jpg"
+              alt=""
+              loading="lazy"
+              className="w-full h-full object-cover"
+              style={{ objectPosition: 'center 32%' }}
+            />
+          </div>
+        </div>
       </section>
 
       {/* Upcoming dates - next 60 days of program dates plus one-off events */}
@@ -162,18 +173,12 @@ export default function ExperiencesPage() {
           <div className="grid md:grid-cols-2 gap-8 mb-8">
             <div className="bg-stone-900/50 rounded-2xl overflow-hidden border border-stone-800">
               <div className="aspect-[4/3] bg-stone-800">
-                {getImageUrl("glitch") ? (
-                  <img
-                    src={getImageUrl("glitch")!}
-                    alt="Glitch"
-                    className="w-full h-full object-cover"
-                    style={getImageStyle("glitch")}
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-stone-600">
-                    <span className="text-sm">Glitch Photo</span>
-                  </div>
-                )}
+                <img
+                  src="/images/redesign/glitch-two-women.jpg"
+                  alt="Glitch"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 25%' }}
+                />
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-bold text-stone-100 mb-2">
