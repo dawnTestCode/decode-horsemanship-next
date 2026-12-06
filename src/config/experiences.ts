@@ -214,7 +214,7 @@ export type Testimonial = {
 // shared to the homepage. Exact wording as published on /no-reins — do not paraphrase.
 export const approvedTestimonials: Testimonial[] = [
   {
-    quote: "I didn't know she was still inside there.",
+    quote: "I didn't know that little girl was still inside there.",
     attribution: 'Emma A.',
     program: 'No Reins',
     door: 'personal',
