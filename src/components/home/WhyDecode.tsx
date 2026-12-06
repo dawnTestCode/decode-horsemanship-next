@@ -1,28 +1,26 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { useProgramImages } from '@/hooks/useProgramImages';
 
-const proofPoints = [
-  {
-    title: 'Real leadership experience',
-    body: 'Dawn brings more than two decades of corporate leadership across tech, healthcare, and finance—alongside over a decade training, rehabilitating, and partnering with horses.',
-  },
-  {
-    title: 'Horses with real histories',
-    body: 'The Decode herd includes rescued horses and mustangs. They are not props. Their boundaries, attention, and choices are part of the work.',
-  },
-  {
-    title: 'Small by design',
-    body: 'Small groups leave room to notice what is actually happening and connect it to the person, team, or change in front of us.',
-  },
+const herd = [
+  { name: 'Willow', line: 'Patient and intuitive — the mare first-timers meet.' },
+  { name: 'Cali', line: 'Gypsy Vanner mare, raising her foal Ace at Decode.' },
+  { name: 'Phantom', line: 'Mustang mare, learning people on her own terms.' },
+  { name: 'Dub', line: 'BLM mustang mare at the start of her journey with humans.' },
 ];
 
 export default function WhyDecode() {
+  const { getImageUrl, getImageStyle } = useProgramImages();
+  const dawnUrl = getImageUrl('dawn_portrait');
+
   return (
     <section id="why-decode" className="py-20 px-4 bg-stone-900/30 border-b border-stone-800 scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12 max-w-3xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500 mb-3">Why this works</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-stone-100 mb-4">
+          <h2 className="font-headline text-3xl md:text-4xl font-semibold text-stone-100 mb-4">
             A horse responds to the signal, not the résumé.
           </h2>
           <p className="text-lg text-stone-400">
@@ -31,13 +29,51 @@ export default function WhyDecode() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
-          {proofPoints.map((point) => (
-            <div key={point.title} className="bg-stone-900/50 p-6 rounded-xl border border-stone-800">
-              <h3 className="text-lg font-semibold text-stone-100 mb-2">{point.title}</h3>
-              <p className="text-stone-400">{point.body}</p>
+        <div className="grid md:grid-cols-2 gap-6 mb-10">
+          {/* Dawn — credibility */}
+          <div className="bg-cream-100 text-stone-900 rounded-xl overflow-hidden border border-cream-300">
+            {dawnUrl && (
+              <div className="aspect-[16/8] bg-stone-900 overflow-hidden">
+                <img
+                  src={dawnUrl}
+                  alt="Dawn Code, founder of Decode Horsemanship"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                  style={getImageStyle('dawn_portrait')}
+                />
+              </div>
+            )}
+            <div className="p-8">
+              <h3 className="font-headline text-2xl font-semibold mb-3">Real leadership experience</h3>
+              <p className="text-stone-600 mb-4">
+                Dawn brings more than two decades of corporate leadership across tech, healthcare, and
+                finance — alongside over a decade training, rehabilitating, and partnering with horses.
+              </p>
+              <p className="text-stone-600">
+                Small groups leave room to notice what is actually happening and connect it to the person,
+                team, or change in front of us. Small by design — that is the whole method.
+              </p>
             </div>
-          ))}
+          </div>
+
+          {/* The herd — named partners */}
+          <div className="bg-stone-900/50 rounded-xl border border-stone-800 p-8">
+            <h3 className="font-headline text-2xl font-semibold text-stone-100 mb-3">Horses with real histories</h3>
+            <p className="text-stone-400 mb-6">
+              The Decode herd includes rescued horses and mustangs. They are not props. Their boundaries,
+              attention, and choices are part of the work.
+            </p>
+            <ul className="divide-y divide-stone-800">
+              {herd.map((horse) => (
+                <li key={horse.name} className="py-3 flex items-baseline gap-4">
+                  <span className="font-headline text-lg font-semibold text-cream-100 w-24 flex-shrink-0">
+                    {horse.name}
+                  </span>
+                  <span className="text-stone-400 text-sm">{horse.line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="text-center">

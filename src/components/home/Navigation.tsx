@@ -9,12 +9,14 @@ type NavItem = { label: string; href?: string; section?: string; primary?: boole
 
 // Same order on desktop and mobile
 const navItems: NavItem[] = [
-  { label: 'Experiences', href: '/experiences', primary: true },
-  { label: 'Teams & Organizations', href: '/corporate' },
-  { label: 'Lessons', href: '/lessons' },
-  { label: 'Horses & Rescue', section: 'mission' },
+  { label: 'Experiences', href: '/experiences' },
+  { label: 'For Men', href: '/experiences#for-men' },
+  { label: 'For Women', href: '/experiences#for-women' },
+  { label: 'Teams', href: '/corporate' },
+  { label: 'Lessons & Kids', href: '/lessons' },
+  { label: 'Horses', section: 'horses' },
   { label: 'About', href: '/about/dawn' },
-  { label: 'Contact', section: 'contact' },
+  { label: 'Book', href: '/experiences#upcoming', primary: true },
 ];
 
 interface NavigationProps {
@@ -44,7 +46,7 @@ export default function Navigation({ activeSection, onSectionClick }: Navigation
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-5">
             {navItems.map((item) =>
               item.section ? (
                 <a
@@ -66,7 +68,7 @@ export default function Navigation({ activeSection, onSectionClick }: Navigation
                   href={item.href!}
                   className={
                     item.primary
-                      ? 'px-4 py-2 text-sm font-semibold bg-red-700 hover:bg-red-600 text-white rounded-lg transition-colors'
+                      ? 'px-4 py-2 text-sm font-semibold bg-red-800 hover:bg-red-700 text-white rounded-lg transition-colors'
                       : 'text-sm font-medium transition-colors hover:text-red-500 text-stone-300'
                   }
                 >
@@ -93,7 +95,7 @@ export default function Navigation({ activeSection, onSectionClick }: Navigation
                     <Link
                       href="/volunteer"
                       onClick={() => setShowSettingsDropdown(false)}
-                      className="w-full px-4 py-3 flex items-center gap-3 text-left text-stone-300 hover:bg-stone-800 hover:text-green-500 transition-colors"
+                      className="w-full px-4 py-3 flex items-center gap-3 text-left text-stone-300 hover:bg-stone-800 hover:text-red-500 transition-colors"
                     >
                       <Users size={18} />
                       <span>Volunteer Portal</span>
@@ -133,7 +135,7 @@ export default function Navigation({ activeSection, onSectionClick }: Navigation
                     <Link
                       href="/volunteer"
                       onClick={() => setShowSettingsDropdown(false)}
-                      className="w-full px-4 py-3 flex items-center gap-3 text-left text-stone-300 hover:bg-stone-800 hover:text-green-500 transition-colors"
+                      className="w-full px-4 py-3 flex items-center gap-3 text-left text-stone-300 hover:bg-stone-800 hover:text-red-500 transition-colors"
                     >
                       <Users size={18} />
                       <span>Volunteer Portal</span>
@@ -187,7 +189,7 @@ export default function Navigation({ activeSection, onSectionClick }: Navigation
                   onClick={() => setMobileMenuOpen(false)}
                   className={
                     item.primary
-                      ? 'block w-full text-center py-3 bg-red-700 hover:bg-red-600 text-white font-semibold rounded-lg'
+                      ? 'block w-full text-center py-3 bg-red-800 hover:bg-red-700 text-white font-semibold rounded-lg'
                       : 'block w-full text-left py-2 text-stone-300 hover:text-red-500'
                   }
                 >

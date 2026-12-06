@@ -28,11 +28,12 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
   const isActive = (path: string) => pathname === path;
 
   const navLinks = [
-    { href: '/experiences', label: 'All Experiences' },
+    { href: '/experiences', label: 'Experiences' },
+    { href: '/experiences#for-men', label: 'For Men' },
+    { href: '/experiences#for-women', label: 'For Women' },
+    { href: '/corporate', label: 'Teams' },
+    { href: '/lessons', label: 'Lessons & Kids' },
     { href: '/about/dawn', label: 'About' },
-    { href: '/no-reins', label: 'No Reins' },
-    { href: '/corporate', label: 'Corporate' },
-    { href: '/contact', label: 'Contact' },
   ];
 
   return (
@@ -63,8 +64,14 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
                 </Link>
               ))}
               <Link
+                href="/experiences#upcoming"
+                className="ml-4 px-4 py-2 text-sm font-semibold bg-red-800 hover:bg-red-700 rounded-lg text-white transition-colors"
+              >
+                Book
+              </Link>
+              <Link
                 href="/"
-                className="ml-4 px-4 py-2 text-sm font-medium border border-stone-700 rounded-lg text-stone-400 hover:text-red-500 hover:border-red-500 transition-colors"
+                className="px-4 py-2 text-sm font-medium border border-stone-700 rounded-lg text-stone-400 hover:text-red-500 hover:border-red-500 transition-colors"
               >
                 Back to Main Site →
               </Link>
