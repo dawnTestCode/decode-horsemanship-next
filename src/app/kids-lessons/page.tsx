@@ -123,51 +123,47 @@ export default function KidsLessonsPage() {
           </div>
         </section>
 
-        {/* Two Tracks By Age */}
+        {/* How Lessons Work - one program, ages 5–15 */}
         <section className="py-16 border-b border-cream-300">
-          <h2 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-10">TWO TRACKS, BY AGE</h2>
+          <h2 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-10">HOW LESSONS WORK</h2>
+          <div className="relative p-8 bg-cream-100 rounded-xl border border-cream-300 overflow-hidden mb-6">
+            <div className="relative z-10 max-w-3xl space-y-4">
+              <p className="text-stone-600 leading-relaxed">
+                Every kid starts the same way: on the ground. Ground work, leading, grooming, and basic safety come first, in hands-on sessions matched to a patient, kid-tested horse. No riding pressure — most kids aren&apos;t ready for that yet, and that&apos;s the point.
+              </p>
+              <p className="text-stone-600 leading-relaxed">
+                As confidence grows, kids take on more independence on the ground, and a riding progression when they&apos;re ready. It all ties into our milestone system — Foundation through Mastery — so progress is visible at every age, 5 to 15.
+              </p>
+            </div>
+          </div>
           <div className="grid md:grid-cols-2 gap-6">
-            {/* Ages 5–9 Card - with corner/edge bleed background */}
-            <div className="relative p-8 bg-cream-100 rounded-xl border border-cream-300 overflow-hidden">
-              {/* Background image - IMG_4784.jpeg (built-in blur, ideal for this treatment) */}
+            {/* Photo - IMG_4784.jpeg (built-in blur, ideal for this treatment) */}
+            <div className="relative rounded-xl border border-cream-300 overflow-hidden aspect-[16/9]">
               <div
-                className="absolute inset-0 z-0"
+                className="absolute inset-0"
                 style={{
                   backgroundImage: 'url(/kids-lessons/IMG_4784.jpeg)',
                   backgroundSize: 'cover',
                   backgroundPosition: 'right 20%',
                   backgroundRepeat: 'no-repeat',
-                  opacity: 0.2,
+                  opacity: 0.55,
                   filter: duotoneFilter,
                 }}
               />
-              <div className="relative z-10">
-                <h3 className="text-2xl font-headline font-semibold text-stone-900 mb-4">Ages 5–9</h3>
-                <p className="text-stone-600 leading-relaxed">
-                  Ground work, leading, grooming, and basic safety. Short, hands-on sessions matched to a patient, kid-tested horse. No riding pressure — most kids aren&apos;t ready for that yet, and that&apos;s the point.
-                </p>
-              </div>
             </div>
-            {/* Ages 10–15 Card - distinct crop from Ages 5–9 */}
-            <div className="relative p-8 bg-cream-100 rounded-xl border border-cream-300 overflow-hidden">
-              {/* Background image - IMG_4861.jpeg (bare trees, clean, low green) */}
+            {/* Photo - IMG_4861.jpeg (bare trees, clean, low green) */}
+            <div className="relative rounded-xl border border-cream-300 overflow-hidden aspect-[16/9]">
               <div
-                className="absolute inset-0 z-0"
+                className="absolute inset-0"
                 style={{
                   backgroundImage: 'url(/kids-lessons/IMG_4861.jpeg)',
                   backgroundSize: 'cover',
                   backgroundPosition: 'left 20%',
                   backgroundRepeat: 'no-repeat',
-                  opacity: 0.2,
+                  opacity: 0.55,
                   filter: duotoneFilter,
                 }}
               />
-              <div className="relative z-10">
-                <h3 className="text-2xl font-headline font-semibold text-stone-900 mb-4">Ages 10–15</h3>
-                <p className="text-stone-600 leading-relaxed">
-                  More independence on the ground, and a riding progression for kids who are ready. Ties into our milestone system — Foundation through Mastery — so progress is visible.
-                </p>
-              </div>
             </div>
           </div>
         </section>
@@ -204,7 +200,7 @@ export default function KidsLessonsPage() {
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                   <Link
-                    href="/kids-lessons/book/small-group"
+                    href="/kids-lessons/book"
                     className="inline-flex items-center gap-1 text-red-800 hover:text-red-900 transition-colors"
                   >
                     Book now <ArrowRight size={14} />
@@ -242,7 +238,7 @@ export default function KidsLessonsPage() {
                 </p>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                   <Link
-                    href="/kids-lessons/book/homeschool"
+                    href="/kids-lessons/book"
                     className="inline-flex items-center gap-1 text-red-800 hover:text-red-900 transition-colors"
                   >
                     Book now <ArrowRight size={14} />
@@ -261,7 +257,7 @@ export default function KidsLessonsPage() {
             </div>
             {/* Private Lesson - IMG_3315.jpeg */}
             <Link
-              href="/kids-lessons/book/private"
+              href="/kids-lessons/book"
               className="group relative p-6 bg-cream-100 rounded-xl border border-cream-300 hover:border-red-800 transition-colors overflow-hidden"
             >
               <div
@@ -425,7 +421,7 @@ export default function KidsLessonsPage() {
             <div className="border-b border-cream-300 pb-6">
               <h3 className="text-lg font-headline font-semibold text-stone-900 mb-2">What ages do you accept?</h3>
               <p className="text-stone-600">
-                Our younger track is for ages 5–9, and our older track is for ages 10–15. Younger or older? Reach out — we can sometimes make exceptions.
+                We accept kids ages 5–15. Younger or older? Reach out — we can sometimes make exceptions.
               </p>
             </div>
             <div className="pb-2">

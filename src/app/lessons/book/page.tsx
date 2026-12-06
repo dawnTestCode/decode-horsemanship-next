@@ -5,34 +5,34 @@ import Script from 'next/script';
 import { ArrowRight, ExternalLink, Phone } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
 
-// NOTE (Dec 2026): per-type Acuity appointmentType IDs for the three adult
-// lesson types are not recorded in this repo and could not be read from the
-// public scheduling page, so all three booking paths use the Adult Lessons
-// category for now. When the type IDs are available, swap each URL's
-// appointmentType parameter to the numeric ID for a true per-type deep link.
-const ACUITY_CATEGORY_URL =
-  'https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=category:Adult%20Lessons';
+const ACUITY_OWNER = '39789893';
+const acuityType = (id: string) =>
+  `https://app.acuityscheduling.com/schedule.php?owner=${ACUITY_OWNER}&appointmentType=${id}`;
+const acuityEmbed = (id: string) => `${acuityType(id)}&ref=embedded_csp`;
 const ACUITY_CATALOG_URL =
   'https://app.acuityscheduling.com/catalog.php?owner=39789893&category=Adult+Lessons';
 
 const bookingOptions = [
   {
+    slug: 'lesson-at-decode',
     title: 'Lesson at Decode',
     price: '$75',
     detail: 'One hour, one-on-one, on our horses at the farm in Chapel Hill.',
-    pick: 'In the booking list, choose the $75 Private Horsemanship Lesson.',
+    typeId: '95508282',
   },
   {
+    slug: 'initial-consult',
     title: 'Initial Consult — At Your Barn',
     price: '$250',
     detail: 'About two hours at your place. Where every at-your-barn relationship starts — Dawn sees your horse at home before anyone coaches anything.',
-    pick: 'In the booking list, choose the $250 initial consult.',
+    typeId: '95507851',
   },
   {
+    slug: 'follow-up',
     title: 'Follow-Up — At Your Barn',
     price: '$125',
-    detail: 'Ongoing lessons and training at your place, weekly or biweekly.',
-    pick: 'After your consult only — in the booking list, choose the $125 follow-up.',
+    detail: 'Ongoing lessons and training at your place, weekly or biweekly. After your consult only.',
+    typeId: '101259300',
   },
 ];
 
@@ -47,7 +47,7 @@ export default function BookLessonPage() {
             Book time with us.
           </h1>
           <p className="text-lg md:text-xl text-stone-600 max-w-3xl">
-            Three ways in, priced plainly. Pick the one that&apos;s yours, then choose it in the booking list below.
+            Three ways in, priced plainly. Pick the one that&apos;s yours — each one books directly below.
           </p>
         </div>
       </section>
@@ -62,18 +62,17 @@ export default function BookLessonPage() {
             >
               <div className="font-headline text-4xl font-semibold text-red-800 mb-2">{option.price}</div>
               <h2 className="font-headline text-xl font-semibold text-stone-900 mb-3">{option.title}</h2>
-              <p className="text-stone-600 leading-relaxed mb-4 flex-1">{option.detail}</p>
-              <p className="text-sm text-stone-500 mb-6">{option.pick}</p>
+              <p className="text-stone-600 leading-relaxed mb-6 flex-1">{option.detail}</p>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="#book"
+                  href={`#book-${option.slug}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-red-800 hover:bg-red-900 text-white font-medium rounded-lg transition-colors"
                 >
                   Book
                   <ArrowRight size={16} />
                 </a>
                 <a
-                  href={ACUITY_CATEGORY_URL}
+                  href={acuityType(option.typeId)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 border border-red-800/40 text-red-800 hover:border-red-800 font-medium rounded-lg transition-colors"
@@ -87,26 +86,27 @@ export default function BookLessonPage() {
         </div>
       </section>
 
-      {/* Scheduler Embed */}
-      <section id="book" className="pb-12 px-4 scroll-mt-24">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="font-headline text-2xl font-semibold text-stone-900 mb-4">Schedule it here</h2>
-          <p className="text-stone-600 mb-6">
-            All three options live in this one list — pick yours by name and price.
-          </p>
-          <div className="bg-white rounded-xl border border-cream-300 overflow-hidden">
-            <iframe
-              src={ACUITY_CATEGORY_URL}
-              title="Schedule a Lesson"
-              width="100%"
-              height="800"
-              frameBorder="0"
-              allow="payment"
-              className="w-full min-h-[800px]"
-            />
+      {/* Per-type Scheduler Embeds */}
+      {bookingOptions.map((option) => (
+        <section key={option.slug} id={`book-${option.slug}`} className="pb-12 px-4 scroll-mt-24">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-headline text-2xl font-semibold text-stone-900 mb-4">
+              {option.title} — {option.price}
+            </h2>
+            <div className="bg-white rounded-xl border border-cream-300 overflow-hidden">
+              <iframe
+                src={acuityEmbed(option.typeId)}
+                title={`Schedule: ${option.title}`}
+                width="100%"
+                height="800"
+                frameBorder="0"
+                allow="payment"
+                className="w-full min-h-[800px]"
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
       {/* Lesson Packages */}
       <section className="pb-12 px-4">

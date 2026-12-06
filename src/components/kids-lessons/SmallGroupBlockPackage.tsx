@@ -51,7 +51,7 @@ export default function SmallGroupBlockPackage() {
             <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
               <p className="text-sm text-stone-600">Already have a code?</p>
               <Link
-                href="/kids-lessons/book/small-group"
+                href="/kids-lessons/book"
                 className="flex w-full sm:inline-flex sm:w-auto items-center justify-center gap-2 px-6 py-3 border-2 border-red-800/40 hover:border-red-800 text-red-800 font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-800"
               >
                 Reserve a Session

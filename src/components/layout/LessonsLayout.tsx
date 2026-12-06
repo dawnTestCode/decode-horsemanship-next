@@ -14,17 +14,18 @@ const LessonsLayout: React.FC<LessonsLayoutProps> = ({ children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  // Scroll to top on route change
+  // Scroll to top on route change (but let hash links land on their anchor)
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
   }, [pathname]);
 
   const isActive = (path: string) => pathname === path;
 
   const navLinks = [
     { href: '/lessons', label: 'Lessons' },
-    { href: '/lessons/at-decode', label: 'At Decode' },
-    { href: '/lessons/at-your-barn', label: 'At Your Barn' },
+    { href: '/kids-lessons', label: 'Kids & Family Lessons' },
     { href: '/lessons/book', label: 'Book' },
   ];
 
@@ -133,12 +134,12 @@ const LessonsLayout: React.FC<LessonsLayoutProps> = ({ children }) => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/lessons/at-decode" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                  <Link href="/lessons#at-decode" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
                     Lessons at Decode
                   </Link>
                 </li>
                 <li>
-                  <Link href="/lessons/at-your-barn" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                  <Link href="/lessons#at-your-barn" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
                     Lessons &amp; Training at Your Barn
                   </Link>
                 </li>
