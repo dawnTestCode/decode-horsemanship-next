@@ -8,23 +8,16 @@ const herd = [
   {
     name: 'Willow',
     line: 'Patient and intuitive — the mare first-timers meet.',
-    photo: '/images/redesign/willow-lying-down.jpg',
-    objectPosition: 'center',
-    alt: 'Willow, a black and white mare, lying down in the pasture',
+    photo: '/images/redesign/willow-water.jpg',
+    objectPosition: 'center 10%',
+    alt: 'Willow looking at the camera, water droplets in the air.',
   },
   {
     name: 'Cali',
     line: 'Gypsy Vanner mare, raising her foal Ace at Decode.',
-    photo: '/images/redesign/cali-braids.jpg',
-    objectPosition: 'center 65%',
-    alt: 'Cali, a grulla Gypsy Vanner mare, with braided mane',
-  },
-  {
-    name: 'Phantom',
-    line: 'Mustang mare, learning people on her own terms.',
-    photo: '/images/redesign/phantom-red-bucket.jpg',
-    objectPosition: 'center',
-    alt: 'Phantom, a black and white mustang mare',
+    photo: '/images/redesign/dawn-cali-fire.jpg',
+    objectPosition: 'center 10%',
+    alt: 'Cali with Dawn by the fire',
   },
   {
     name: 'Dub',
@@ -146,18 +139,6 @@ export default function LessonsPage() {
                 <ArrowRight size={18} />
               </span>
             </Link>
-          </div>
-
-          {/* Price strip */}
-          <div className="bg-cream-100 border border-cream-300 rounded-xl px-6 py-6 mb-8">
-            <p className="text-center text-stone-700 leading-relaxed">
-              <strong className="text-stone-900">What it costs:</strong>{' '}
-              Lesson at Decode <strong className="text-red-800">$75</strong> ·{' '}
-              Initial consult at your barn <strong className="text-red-800">$250</strong> ·{' '}
-              Follow-ups <strong className="text-red-800">$125</strong> ·{' '}
-              Lesson packages <strong className="text-red-800">$270</strong> (4 lessons) · <strong className="text-red-800">$510</strong> (8 lessons) ·{' '}
-              Kids <strong className="text-red-800">$75</strong> private / <strong className="text-red-800">$50</strong> group
-            </p>
           </div>
 
           {/* Farm Tour Option */}

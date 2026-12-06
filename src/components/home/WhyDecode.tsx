@@ -7,20 +7,16 @@ const herd: { name: string; line: string; photo: string; objectPosition: string;
   {
     name: 'Willow',
     line: 'Patient and intuitive — the mare first-timers meet.',
-    photo: '/images/redesign/willow-lying-down.jpg',
-    objectPosition: 'center',
+    photo: '/images/redesign/willow-water.jpg',
+    objectPosition: 'center 5%',
+    alt: 'Willow looking at the camera, water droplets in the air.',
   },
   {
     name: 'Cali',
     line: 'Gypsy Vanner mare, raising her foal Ace at Decode.',
-    photo: '/images/redesign/cali-braids.jpg',
-    objectPosition: 'center 65%',
-  },
-  {
-    name: 'Phantom',
-    line: 'Mustang mare, learning people on her own terms.',
-    photo: '/images/redesign/phantom-red-bucket.jpg',
-    objectPosition: 'center',
+    photo: '/images/redesign/dawn-cali-fire.jpg',
+    objectPosition: 'center 10%',
+    alt: 'Cali with Dawn by the fire',
   },
   {
     name: 'Dub',
