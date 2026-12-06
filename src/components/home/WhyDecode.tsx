@@ -51,7 +51,7 @@ export default function WhyDecode() {
         <div className="text-center mb-12 max-w-3xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-red-500 mb-3">Why this works</p>
           <h2 className="font-headline text-3xl md:text-4xl font-semibold text-stone-100 mb-4">
-            A horse responds to the signal, not the résumé.
+            A horse responds to the energy, not the résumé.
           </h2>
           <p className="text-lg text-stone-400">
             People can agree with your words and still brace against your pressure. A horse makes that gap
@@ -72,7 +72,10 @@ export default function WhyDecode() {
               />
             </div>
             <div className="p-8">
-              <h3 className="font-headline text-2xl font-semibold mb-3">Real leadership experience</h3>
+              <h3 className="font-headline text-2xl font-semibold mb-3">Fluent in both worlds</h3>
+              <p className="text-stone-600 mb-4">
+                None of this impresses the horse — and that&apos;s the point. The résumé isn&apos;t for the horse. It&apos;s for the translation: it&apos;s how Dawn turns what the horse shows you into language your team can use.
+              </p>
               <p className="text-stone-600 mb-4">
                 Dawn brings more than two decades of corporate leadership across tech, healthcare, and
                 finance — alongside over a decade training, rehabilitating, and partnering with horses.
