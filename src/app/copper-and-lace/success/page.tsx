@@ -2,7 +2,7 @@ import Link from "next/link";
 
 /* Styled ampersand component for headlines */
 function Amp() {
-  return <span className="font-[var(--font-cl-serif)] italic text-[var(--cl-copper-light)]">&amp;</span>;
+  return <span className="font-headline italic text-red-800">&amp;</span>;
 }
 
 /* Container for content max-width */
@@ -30,7 +30,7 @@ function Eyebrow({
 }) {
   return (
     <p
-      className={`font-[var(--font-cl-sans)] uppercase tracking-[0.35em] text-xs sm:text-sm ${className}`}
+      className={`uppercase tracking-[0.35em] text-xs sm:text-sm ${className}`}
     >
       {children}
     </p>
@@ -43,14 +43,11 @@ export default function CopperAndLaceSuccessPage({
   searchParams: Promise<{ code?: string }>;
 }) {
   return (
-    <main
-      className="font-[var(--font-cl-sans)] text-[var(--cl-ink)] antialiased min-h-screen flex flex-col"
-      style={{ background: "var(--cl-black)" }}
-    >
+    <main className="bg-cream-50 font-sans text-stone-700 antialiased min-h-screen flex flex-col">
       {/* Brand Band */}
-      <section className="py-3">
+      <section className="bg-stone-950 py-3">
         <Container>
-          <p className="font-[var(--font-cl-sans)] uppercase tracking-[0.4em] text-[var(--cl-muted)] text-[10px] sm:text-xs text-center">
+          <p className="uppercase tracking-[0.4em] text-stone-300 text-[10px] sm:text-xs text-center">
             Decode Horsemanship &nbsp;·&nbsp; Chapel Hill, NC
           </p>
         </Container>
@@ -59,41 +56,41 @@ export default function CopperAndLaceSuccessPage({
       {/* Success Content */}
       <section className="flex-1 flex items-center py-20 sm:py-32">
         <Container className="text-center">
-          <Eyebrow className="text-[var(--cl-copper-light)] mb-6">Confirmed</Eyebrow>
+          <Eyebrow className="text-red-800 font-semibold mb-6">Confirmed</Eyebrow>
 
-          <h1 className="font-[var(--font-cl-serif)] font-medium text-[var(--cl-ivory)] text-4xl sm:text-5xl md:text-6xl tracking-wide mb-4">
+          <h1 className="font-headline font-semibold text-stone-900 text-4xl sm:text-5xl md:text-6xl tracking-wide mb-4">
             You&apos;re in.
           </h1>
 
-          <p className="font-[var(--font-cl-serif)] italic text-[var(--cl-muted)] text-xl sm:text-2xl mb-8">
+          <p className="font-headline italic text-stone-500 text-xl sm:text-2xl mb-8">
             The day is yours.
           </p>
 
           {/* Divider */}
           <div className="flex items-center justify-center gap-3 my-8">
-            <span className="w-2 h-2 rounded-full bg-[var(--cl-copper-light)]/60" />
-            <span className="w-20 h-px bg-[var(--cl-copper-light)]/40" />
-            <span className="w-2 h-2 rounded-full bg-[var(--cl-copper-light)]/60" />
+            <span className="w-2 h-2 rounded-full bg-red-800/60" />
+            <span className="w-20 h-px bg-red-800/40" />
+            <span className="w-2 h-2 rounded-full bg-red-800/60" />
           </div>
 
           <div className="max-w-lg mx-auto space-y-6">
-            <p className="font-[var(--font-cl-sans)] text-[var(--cl-ivory)] text-xl leading-relaxed">
+            <p className="text-stone-700 text-xl leading-relaxed">
               Check your email for confirmation details. The horsewoman will reach
               out within 48 hours to lock down the date.
             </p>
 
-            <div className="border border-[var(--cl-copper-dim)]/30 p-6" style={{ background: "var(--cl-black-soft)" }}>
-              <p className="font-[var(--font-cl-sans)] uppercase tracking-[0.3em] text-[var(--cl-copper-light)] text-sm mb-3">
+            <div className="border border-cream-300 bg-cream-100 rounded-xl p-6">
+              <p className="uppercase tracking-[0.3em] text-red-800 font-semibold text-sm mb-3">
                 What to expect
               </p>
-              <ul className="font-[var(--font-cl-sans)] text-[var(--cl-muted)] text-base space-y-2 text-left">
+              <ul className="text-stone-600 text-base space-y-2 text-left">
                 <li>• Confirmation email with details</li>
                 <li>• Call or text to coordinate the date</li>
                 <li>• Packing list and directions before your day</li>
               </ul>
             </div>
 
-            <p className="font-[var(--font-cl-serif)] italic text-[var(--cl-muted)] text-base">
+            <p className="font-headline italic text-stone-500 text-base">
               Questions? Text the horsewoman: (919) 244-2647
             </p>
           </div>
@@ -101,7 +98,7 @@ export default function CopperAndLaceSuccessPage({
           <div className="mt-12">
             <Link
               href="/copper-and-lace"
-              className="inline-block font-[var(--font-cl-sans)] uppercase tracking-[0.3em] text-sm border border-[var(--cl-copper-dim)] text-[var(--cl-ivory)] hover:bg-[var(--cl-copper-dim)]/20 px-8 py-4 transition-colors"
+              className="inline-block uppercase tracking-[0.3em] text-sm border border-red-800/40 text-red-800 hover:border-red-800 px-8 py-4 transition-colors rounded-lg"
             >
               Back to Copper <Amp /> Lace
             </Link>
@@ -112,7 +109,7 @@ export default function CopperAndLaceSuccessPage({
       {/* Footer */}
       <section className="py-8">
         <Container className="text-center">
-          <p className="font-[var(--font-cl-sans)] uppercase tracking-[0.3em] text-[var(--cl-muted)]/60 text-[10px]">
+          <p className="uppercase tracking-[0.3em] text-stone-400 text-[10px]">
             Copper <Amp /> Lace · Decode Horsemanship · Chapel Hill, NC
           </p>
         </Container>
