@@ -12,15 +12,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // PREVIEW ONLY — pending Dawn's final confirmation before merge:
-      // the standalone Groundwork program (never held) is retired in favor of
-      // Less Talk, More Horse. Temporary (307) on purpose; do not make this
-      // permanent or merge it to production without her explicit go-ahead.
-      // Exact-path only: /groundwork/register and other subroutes are untouched.
+      // Retired Dec 6, 2026: the standalone Groundwork program (men's
+      // half-day, created 2026, never held) is retired in favor of Less
+      // Talk, More Horse. Permanent redirects cover the whole tree; the
+      // program's pages are deleted, so no subroute can survive.
       {
         source: '/groundwork',
         destination: '/less-talk-more-horse',
-        permanent: false,
+        permanent: true,
+      },
+      {
+        source: '/groundwork/:path*',
+        destination: '/less-talk-more-horse',
+        permanent: true,
       },
       // Redirect old EAL URLs to new structure
       {
