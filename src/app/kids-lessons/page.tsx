@@ -63,8 +63,8 @@ export default function KidsLessonsPage() {
           <div className="relative rounded-2xl border border-cream-300 bg-white p-2.5 shadow-lg">
             <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
               <Image
-                src="/images/redesign/kids-willow-firepit.jpg"
-                alt="A young rider in a helmet sitting up on a black-and-white horse by the firepit"
+                src="/images/redesign/kids-leading-away.jpg"
+                alt="A young student leading a tall grey horse along a gravel path"
                 fill
                 priority
                 className="object-cover"
@@ -172,20 +172,6 @@ export default function KidsLessonsPage() {
             <figure>
               <div className="relative h-[320px] rounded-[14px] border border-cream-300 overflow-hidden">
                 <Image
-                  src="/images/redesign/kids-leading-away.jpg"
-                  alt="A young student leading a white horse away down a gravel path"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-4">
-                <span className="block w-[22px] h-[3px] bg-red-800 mb-2" aria-hidden="true" />
-                <span className="font-headline text-[17px] font-semibold text-stone-900">Out for a walk, together.</span>
-              </figcaption>
-            </figure>
-            <figure>
-              <div className="relative h-[320px] rounded-[14px] border border-cream-300 overflow-hidden">
-                <Image
                   src="/images/redesign/kids-leading-poles.jpg"
                   alt="A young student leading a horse over ground poles toward the barn"
                   fill
@@ -196,6 +182,21 @@ export default function KidsLessonsPage() {
               <figcaption className="mt-4">
                 <span className="block w-[22px] h-[3px] bg-red-800 mb-2" aria-hidden="true" />
                 <span className="font-headline text-[17px] font-semibold text-stone-900">Over the poles, one careful step at a time.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <div className="relative h-[320px] rounded-[14px] border border-cream-300 overflow-hidden">
+                <Image
+                  src="/images/redesign/kids-willow-firepit.jpg"
+                  alt="A young rider in a helmet sitting up on a black-and-white horse by the firepit"
+                  fill
+                  className="object-cover"
+                  style={{ objectPosition: '50% 30%' }}
+                />
+              </div>
+              <figcaption className="mt-4">
+                <span className="block w-[22px] h-[3px] bg-red-800 mb-2" aria-hidden="true" />
+                <span className="font-headline text-[17px] font-semibold text-stone-900">First time up — no reins required.</span>
               </figcaption>
             </figure>
           </div>
