@@ -82,10 +82,20 @@ const glanceRows: GlanceRow[] = [
   { slug: 'mustang', forWhom: 'Everyone · private only', when: 'By arrangement', length: 'Half day 3–4 hrs · Full day 6–7 hrs', price: 'Contact for pricing' },
 ];
 
+// Men's ladder cards with their own program pages: the whole card links to
+// the program page (stretched link, same pattern as the homepage grid),
+// while the card's own buttons stay independently clickable above it.
+const wholeCardLinkSlugs = new Set(['less-talk-more-horse', 'groundwork-packs', 'dust-and-leather']);
+
 function DetailBlock({ card }: { card: ExperienceCard }) {
   const facts = programFacts[card.slug] ?? [];
+  const linkWholeCard = wholeCardLinkSlugs.has(card.slug) && !!card.href;
   return (
-    <li className="grid md:grid-cols-5 rounded-xl overflow-hidden bg-cream-100 text-stone-900 border border-cream-300">
+    <li
+      className={`grid md:grid-cols-5 rounded-xl overflow-hidden bg-cream-100 text-stone-900 border border-cream-300${
+        linkWholeCard ? ' relative' : ''
+      }`}
+    >
       <div className="relative md:col-span-2 aspect-[16/10] md:aspect-auto md:min-h-full bg-stone-900 overflow-hidden">
         {card.image ? (
           <img
@@ -103,6 +113,13 @@ function DetailBlock({ card }: { card: ExperienceCard }) {
           </div>
         )}
       </div>
+      {linkWholeCard && card.href && (
+        <Link
+          href={card.href}
+          aria-label={card.title}
+          className="absolute inset-0 z-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-700"
+        />
+      )}
       <div className="md:col-span-3 p-6 md:p-8 flex flex-col">
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-red-800 mb-2">{card.audience}</p>
         <h4 className="font-headline text-2xl md:text-3xl font-semibold text-stone-900 mb-3">
@@ -127,7 +144,7 @@ function DetailBlock({ card }: { card: ExperienceCard }) {
           </dl>
         )}
         {card.href && card.ctaLabel && (
-          <div className="mt-auto pt-6 flex flex-wrap gap-3">
+          <div className={`mt-auto pt-6 flex flex-wrap gap-3${linkWholeCard ? ' relative z-10' : ''}`}>
             <Link
               href={card.href}
               className="inline-flex items-center gap-2 px-5 py-3 bg-red-800 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors"
