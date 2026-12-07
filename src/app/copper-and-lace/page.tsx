@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     images: ["/copper-and-lace/og.png"],
   },
   other: {
-    "theme-color": "#0c0a09",
+    "theme-color": "#faf7ef",
   },
 };
 
@@ -76,10 +76,10 @@ function LaceDivider() {
         <path
           d="M0,4 Q30,20 60,4 T120,4 T180,4 T240,4 T300,4 T360,4 T420,4 T480,4 T540,4 T600,4 T660,4 T720,4 T780,4 T840,4 T900,4 T960,4 T1020,4 T1080,4 T1140,4 T1200,4"
           fill="none"
-          stroke="var(--cl-copper-dim)"
+          stroke="#a97f45"
           strokeWidth="1"
         />
-        <g fill="var(--cl-copper-dim)">
+        <g fill="#a97f45">
           <circle cx="30" cy="12" r="1.6" />
           <circle cx="90" cy="12" r="1.6" />
           <circle cx="150" cy="12" r="1.6" />
@@ -129,7 +129,7 @@ function Eyebrow({
 }) {
   return (
     <span
-      className={`font-[var(--font-cl-sans)] text-[11px] tracking-[0.28em] uppercase text-[var(--cl-copper-light)] font-medium ${className}`}
+      className={`text-[11px] font-semibold tracking-[0.28em] uppercase text-red-800 ${className}`}
     >
       {children}
     </span>
@@ -141,21 +141,31 @@ function SectionHead({
   eyebrow,
   heading,
   description,
+  dark = false,
   className = "",
 }: {
   eyebrow?: string;
   heading: string;
   description?: string;
+  dark?: boolean;
   className?: string;
 }) {
   return (
     <div className={`max-w-[640px] mb-[52px] ${className}`}>
-      {eyebrow && <Eyebrow className="mb-3.5 block">{eyebrow}</Eyebrow>}
-      <h2 className="font-[var(--font-cl-serif)] font-medium text-[clamp(32px,4.4vw,46px)] leading-[1.12] text-[var(--cl-ivory)]">
+      {eyebrow && (
+        <Eyebrow className={`mb-3.5 block ${dark ? "!text-leather-300" : ""}`}>
+          {eyebrow}
+        </Eyebrow>
+      )}
+      <h2
+        className={`font-headline font-semibold text-[clamp(32px,4.4vw,46px)] leading-[1.12] ${dark ? "text-cream-50" : "text-stone-900"}`}
+      >
         {heading}
       </h2>
       {description && (
-        <p className="mt-[18px] text-[17px] text-[var(--cl-muted)] max-w-[540px]">
+        <p
+          className={`mt-[18px] text-[17px] max-w-[540px] ${dark ? "text-stone-300" : "text-stone-600"}`}
+        >
           {description}
         </p>
       )}
@@ -174,15 +184,15 @@ function TimelineRow({
   description: string;
 }) {
   return (
-    <div className="grid grid-cols-[100px_1fr] max-sm:grid-cols-[70px_1fr] gap-6 py-[26px] border-b border-[var(--cl-hairline)]">
-      <div className="font-[var(--font-cl-serif)] text-xl italic text-[var(--cl-copper-light)] pt-0.5">
+    <div className="grid grid-cols-[100px_1fr] max-sm:grid-cols-[70px_1fr] gap-6 py-[26px] border-b border-cream-300">
+      <div className="font-headline text-xl italic text-red-800 pt-0.5">
         {time}
       </div>
       <div>
-        <h3 className="font-[var(--font-cl-serif)] font-medium text-[22px] text-[var(--cl-ink)] mb-1.5">
+        <h3 className="font-headline font-semibold text-[22px] text-stone-900 mb-1.5">
           {title}
         </h3>
-        <p className="text-[var(--cl-muted)] text-[15px]">{description}</p>
+        <p className="text-stone-600 text-[15px]">{description}</p>
       </div>
     </div>
   );
@@ -201,18 +211,18 @@ function Station({
   highlight?: string;
 }) {
   return (
-    <div className="grid grid-cols-[72px_1fr] max-sm:grid-cols-[44px_1fr] gap-[26px] py-10 border-b border-[var(--cl-hairline)] first:border-t">
-      <div className="font-[var(--font-cl-serif)] italic text-[15px] text-[var(--cl-copper-dim)] pt-1">
+    <div className="grid grid-cols-[72px_1fr] max-sm:grid-cols-[44px_1fr] gap-[26px] py-10 border-b border-cream-300 first:border-t">
+      <div className="font-headline italic text-[15px] text-leather-600 pt-1">
         {number}
       </div>
       <div>
-        <h3 className="font-[var(--font-cl-serif)] font-medium text-[26px] text-[var(--cl-ivory)] mb-2.5">
+        <h3 className="font-headline font-semibold text-[26px] text-stone-900 mb-2.5">
           {title}
         </h3>
-        <p className="text-[var(--cl-muted)] text-base max-w-[560px]">
+        <p className="text-stone-600 text-base max-w-[560px]">
           {description}
           {highlight && (
-            <span className="text-[var(--cl-ink)] italic"> {highlight}</span>
+            <span className="text-stone-900 italic"> {highlight}</span>
           )}
         </p>
       </div>
@@ -229,11 +239,11 @@ function EveningItem({
   description: string;
 }) {
   return (
-    <div className="border-l border-[var(--cl-copper-dim)] pl-[18px]">
-      <div className="font-[var(--font-cl-sans)] text-[11px] tracking-[0.2em] uppercase text-[var(--cl-copper-light)] mb-1.5">
+    <div className="border-l border-leather-400 pl-[18px]">
+      <div className="text-[11px] font-semibold tracking-[0.2em] uppercase text-leather-300 mb-1.5">
         {label}
       </div>
-      <p className="text-[var(--cl-ivory)] text-base">{description}</p>
+      <p className="text-cream-100 text-base">{description}</p>
     </div>
   );
 }
@@ -256,31 +266,33 @@ function PriceCard({
 }) {
   return (
     <div
-      className={`p-[40px_34px] ${highlight ? "bg-[var(--cl-crimson)]" : "bg-[var(--cl-black-soft)]"}`}
+      className={`rounded-xl p-[40px_34px] ${highlight ? "bg-red-800 border border-red-800" : "bg-cream-100 border border-cream-300"}`}
     >
-      <Eyebrow className={highlight ? "!text-[var(--cl-ivory)]" : ""}>
+      <Eyebrow className={highlight ? "!text-cream-200" : ""}>
         {eyebrow}
       </Eyebrow>
       <h3
-        className={`font-[var(--font-cl-serif)] italic text-[22px] mb-5 ${highlight ? "text-[var(--cl-ink)]" : "text-[var(--cl-muted)]"}`}
+        className={`font-headline italic text-[22px] mb-5 ${highlight ? "text-cream-100" : "text-stone-500"}`}
       >
         {title}
       </h3>
       <div
-        className={`font-[var(--font-cl-serif)] font-medium text-[52px] mb-1.5 ${highlight ? "text-[var(--cl-ink)]" : "text-[var(--cl-ivory)]"}`}
+        className={`font-headline font-semibold text-[52px] mb-1.5 ${highlight ? "text-white" : "text-stone-900"}`}
       >
-        <sup className="text-xl relative -top-[1.2em] text-[var(--cl-copper-light)]">
+        <sup
+          className={`text-xl relative -top-[1.2em] ${highlight ? "text-cream-200" : "text-red-800"}`}
+        >
           $
         </sup>
         {price}
       </div>
       <div
-        className={`text-sm mb-[22px] ${highlight ? "text-[var(--cl-ink)]" : "text-[var(--cl-muted)]"}`}
+        className={`text-sm mb-[22px] ${highlight ? "text-cream-100" : "text-stone-600"}`}
       >
         {includes}
       </div>
       <div
-        className={`text-xs tracking-[0.04em] uppercase ${highlight ? "text-[rgba(244,239,230,0.65)]" : "text-[var(--cl-copper-dim)]"}`}
+        className={`text-xs tracking-[0.04em] uppercase ${highlight ? "text-cream-200/70" : "text-stone-400"}`}
       >
         {fine}
       </div>
@@ -291,11 +303,11 @@ function PriceCard({
 /* Info cell */
 function InfoCell({ label, text }: { label: string; text: string }) {
   return (
-    <div className="bg-[var(--cl-black)] p-[28px_26px]">
-      <div className="font-[var(--font-cl-sans)] text-[11px] tracking-[0.2em] uppercase text-[var(--cl-copper-light)] mb-2.5">
+    <div className="bg-cream-100 rounded-xl border border-cream-300 p-[28px_26px]">
+      <div className="text-[11px] font-semibold tracking-[0.2em] uppercase text-red-800 mb-2.5">
         {label}
       </div>
-      <p className="text-[var(--cl-ivory)] text-[15px]">{text}</p>
+      <p className="text-stone-700 text-[15px]">{text}</p>
     </div>
   );
 }
@@ -310,7 +322,7 @@ function BringItem({
 }) {
   return (
     <li
-      className={`text-[15px] py-[9px] border-b border-[var(--cl-hairline)] ${type === "dont" ? "text-[var(--cl-muted)]" : "text-[var(--cl-ivory)]"}`}
+      className={`text-[15px] py-[9px] border-b border-cream-300 ${type === "dont" ? "text-stone-400" : "text-stone-700"}`}
     >
       {children}
     </li>
@@ -330,11 +342,11 @@ function Button({
   className?: string;
 }) {
   const baseClass =
-    "inline-block py-[15px] px-[34px] font-[var(--font-cl-sans)] text-xs tracking-[0.16em] uppercase no-underline rounded-[2px] transition-all duration-[250ms]";
+    "inline-block py-[15px] px-[34px] text-xs font-semibold tracking-[0.16em] uppercase no-underline rounded-lg transition-all duration-[250ms]";
   const variantClass =
     variant === "primary"
-      ? "bg-[var(--cl-crimson)] text-[var(--cl-ink)] border border-[var(--cl-crimson)] hover:bg-[var(--cl-crimson-bright)] hover:-translate-y-px"
-      : "bg-transparent text-[var(--cl-ivory)] border border-[var(--cl-hairline)] hover:border-[var(--cl-copper-light)] hover:text-[var(--cl-copper-light)]";
+      ? "bg-red-800 text-white border border-red-800 hover:bg-red-900 hover:-translate-y-px"
+      : "bg-transparent text-red-800 border border-red-800/40 hover:border-red-800";
 
   return (
     <Link href={href} className={`${baseClass} ${variantClass} ${className}`}>
@@ -347,18 +359,15 @@ export default async function CopperAndLacePage() {
   const pricing = await getPackagePricing();
 
   return (
-    <main
-      className="font-[var(--font-cl-sans)] font-light text-[var(--cl-ink)] antialiased leading-relaxed overflow-x-hidden"
-      style={{ background: "var(--cl-black)" }}
-    >
+    <main className="bg-cream-50 font-sans text-stone-700 antialiased leading-relaxed overflow-x-hidden">
       {/* ============================================
           Header
           ============================================ */}
-      <header className="py-[22px] px-7 flex justify-between items-center font-[var(--font-cl-sans)] text-xs tracking-[0.14em] uppercase text-[var(--cl-muted)]">
+      <header className="bg-stone-950 py-[22px] px-7 flex justify-between items-center text-xs tracking-[0.14em] uppercase text-stone-400">
         <span>Decode Horsemanship · Chapel Hill, NC</span>
         <a
           href="https://www.decodehorsemanship.com/"
-          className="no-underline text-[var(--cl-muted)] hover:text-[var(--cl-copper-light)] transition-colors"
+          className="no-underline text-stone-400 hover:text-white transition-colors"
         >
           Main Site
         </a>
@@ -370,20 +379,21 @@ export default async function CopperAndLacePage() {
       <section
         className="relative py-[70px_28px_100px] text-center"
         style={{
-          background: `radial-gradient(ellipse 900px 500px at 50% -10%, rgba(183,121,63,0.14), transparent 60%), var(--cl-black)`,
+          background:
+            "linear-gradient(180deg, #faf7ef 0%, #f4eee1 100%)",
         }}
       >
         <Eyebrow className="block mb-[22px]">From sunup to lantern-light</Eyebrow>
-        <h1 className="font-[var(--font-cl-serif)] font-medium italic text-[clamp(52px,11vw,108px)] leading-[0.95] tracking-[0.01em] text-[var(--cl-ivory)] mb-[26px]">
+        <h1 className="font-headline font-semibold italic text-[clamp(52px,11vw,108px)] leading-[0.95] tracking-[0.01em] text-stone-900 mb-[26px]">
           Copper
-          <em className="block font-normal not-italic text-[var(--cl-copper-light)]">
+          <em className="block font-medium not-italic text-red-800">
             &amp; Lace
           </em>
         </h1>
-        <p className="font-[var(--font-cl-serif)] text-[clamp(19px,2.6vw,24px)] italic text-[var(--cl-muted)] max-w-[560px] mx-auto mb-10">
+        <p className="font-headline text-[clamp(19px,2.6vw,24px)] italic text-stone-600 max-w-[560px] mx-auto mb-10">
           Horses, thread, fire. No riding required. You&apos;ll show up soft-handed
           and go home with{" "}
-          <strong className="text-[var(--cl-ink)] not-italic font-medium">
+          <strong className="text-stone-900 not-italic font-semibold">
             calluses under the polish and a braid only you could make.
           </strong>
         </p>
@@ -407,20 +417,20 @@ export default async function CopperAndLacePage() {
             heading="Your hands will be busy the whole time."
           />
           <div className="space-y-[18px]">
-            <p className="text-lg text-[var(--cl-ivory)] max-w-[640px]">
+            <p className="text-lg text-stone-700 max-w-[640px]">
               You&apos;ll work alongside the horsewoman on whatever the farm asks for
               that day — and learn the skills underneath it.
             </p>
-            <p className="text-lg text-[var(--cl-ivory)] max-w-[640px]">
+            <p className="text-lg text-stone-700 max-w-[640px]">
               We don&apos;t put you on a horse. We teach you how to{" "}
-              <em className="text-[var(--cl-copper-light)]">read one.</em> How a
+              <em className="text-red-800">read one.</em> How a
               horse decides to trust you before it ever decides to follow you.
               How to stand still and mean it.
             </p>
-            <p className="text-lg text-[var(--cl-ivory)] max-w-[640px]">
+            <p className="text-lg text-stone-700 max-w-[640px]">
               Then we put your hands to work somewhere else — the braid, the
               wire, the fire.{" "}
-              <em className="text-[var(--cl-copper-light)]">
+              <em className="text-red-800">
                 Real skill, not a souvenir.
               </em>
             </p>
@@ -439,7 +449,7 @@ export default async function CopperAndLacePage() {
             eyebrow="The Shape of the Day"
             heading="Sunup to lantern-light."
           />
-          <div className="border-t border-[var(--cl-hairline)]">
+          <div className="border-t border-cream-300">
             <TimelineRow
               time="08:00"
               title="Coffee & brief."
@@ -524,19 +534,16 @@ export default async function CopperAndLacePage() {
       {/* ============================================
           Take Home
           ============================================ */}
-      <section
-        className="border-t border-b border-[var(--cl-hairline)]"
-        style={{ background: "var(--cl-black-soft)" }}
-      >
+      <section className="bg-cream-100 border-t border-b border-cream-300">
         <Wrap className="py-[86px]">
-          <p className="font-[var(--font-cl-serif)] text-[clamp(22px,3.2vw,30px)] leading-[1.5] text-[var(--cl-ivory)] max-w-[720px]">
-            <em className="text-[var(--cl-copper-light)]">
+          <p className="font-headline text-[clamp(22px,3.2vw,30px)] leading-[1.5] text-stone-800 max-w-[720px]">
+            <em className="text-red-800">
               A bracelet you braided yourself,
             </em>{" "}
             copper and horsehair twisted by your own hands. The quiet knowledge
             of how a horse follows a woman it trusts. Dirt under your nails that
             won&apos;t come out until tomorrow&apos;s shower.{" "}
-            <em className="text-[var(--cl-copper-light)]">
+            <em className="text-red-800">
               And the kind of tired that feels like yours.
             </em>
           </p>
@@ -549,29 +556,29 @@ export default async function CopperAndLacePage() {
       <section className="py-[86px]">
         <Wrap>
           <SectionHead eyebrow="Booking" heading="Two ways to do this." />
-          <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-px bg-[var(--cl-hairline)] border border-[var(--cl-hairline)]">
-            <div className="bg-[var(--cl-black)] p-[36px_32px]">
+          <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-4">
+            <div className="bg-cream-100 rounded-xl border border-cream-300 p-[36px_32px]">
               <Eyebrow className="mb-3.5 block">Open Enrollment</Eyebrow>
-              <h3 className="font-[var(--font-cl-serif)] font-medium text-2xl text-[var(--cl-ink)] mb-3">
+              <h3 className="font-headline font-semibold text-2xl text-stone-900 mb-3">
                 Come alone or bring a friend.
               </h3>
-              <p className="text-[var(--cl-muted)] text-[15px]">
+              <p className="text-stone-600 text-[15px]">
                 We&apos;ll seat you with a small group of women for the day.
                 Strangers at 8am, usually not by lunch.
               </p>
             </div>
-            <div className="bg-[var(--cl-black)] p-[36px_32px]">
+            <div className="bg-cream-100 rounded-xl border border-cream-300 p-[36px_32px]">
               <Eyebrow className="mb-3.5 block">Private Booking</Eyebrow>
-              <h3 className="font-[var(--font-cl-serif)] font-medium text-2xl text-[var(--cl-ink)] mb-3">
+              <h3 className="font-headline font-semibold text-2xl text-stone-900 mb-3">
                 Claim the day for your group.
               </h3>
-              <p className="text-[var(--cl-muted)] text-[15px]">
+              <p className="text-stone-600 text-[15px]">
                 Bring your people — a birthday, a bachelorette, a reunion. Same
                 day, same price, just yours.
               </p>
             </div>
           </div>
-          <p className="text-center mt-[22px] text-[var(--cl-muted)] text-[13px] tracking-[0.06em] uppercase">
+          <p className="text-center mt-[22px] text-stone-500 text-[13px] tracking-[0.06em] uppercase">
             Same day. Same price. Either way, six women max.
           </p>
         </Wrap>
@@ -583,9 +590,9 @@ export default async function CopperAndLacePage() {
           Evening
           ============================================ */}
       <section
-        className="py-[86px]"
+        className="bg-stone-950 py-[86px]"
         style={{
-          background: `radial-gradient(ellipse 700px 400px at 50% 110%, rgba(143,28,46,0.18), transparent 60%), var(--cl-black)`,
+          background: `radial-gradient(ellipse 700px 400px at 50% 110%, rgba(153,27,27,0.28), transparent 60%), #0c0a09`,
         }}
       >
         <Wrap>
@@ -593,6 +600,7 @@ export default async function CopperAndLacePage() {
             eyebrow="After Dark · Optional"
             heading="Stay till the lantern's out."
             description="Some days end when the work's done. Some end when the last story does. The braids are finished, the Dutch oven goes on as the light drops, and the porch fills up."
+            dark
           />
           <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-10 mt-11">
             <EveningItem
@@ -621,7 +629,7 @@ export default async function CopperAndLacePage() {
       <section id="book" className="py-[86px]">
         <Wrap>
           <SectionHead eyebrow="Book the Day" heading="Pick a date, lock it in." />
-          <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-px bg-[var(--cl-hairline)] border border-[var(--cl-hairline)]">
+          <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-4">
             <PriceCard
               eyebrow="Day Pass"
               title="Sunup to four-thirty"
@@ -646,7 +654,7 @@ export default async function CopperAndLacePage() {
           ============================================ */}
       <section className="py-[86px]">
         <Wrap>
-          <div className="grid grid-cols-3 max-sm:grid-cols-1 gap-px bg-[var(--cl-hairline)] border border-[var(--cl-hairline)] mb-px">
+          <div className="grid grid-cols-3 max-sm:grid-cols-1 gap-4">
             <InfoCell
               label="Who"
               text="Two to six women per day. No experience necessary."
@@ -683,7 +691,7 @@ export default async function CopperAndLacePage() {
           <SectionHead eyebrow="Before You Come" heading="What to bring." />
           <div className="grid grid-cols-2 max-sm:grid-cols-1 gap-[60px] mt-11">
             <div>
-              <h4 className="font-[var(--font-cl-serif)] italic font-medium text-[19px] text-[var(--cl-copper-light)] mb-[18px]">
+              <h4 className="font-headline italic font-semibold text-[19px] text-red-800 mb-[18px]">
                 Bring
               </h4>
               <ul className="list-none">
@@ -697,7 +705,7 @@ export default async function CopperAndLacePage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-[var(--font-cl-serif)] italic font-medium text-[19px] text-[var(--cl-copper-light)] mb-[18px]">
+              <h4 className="font-headline italic font-semibold text-[19px] text-red-800 mb-[18px]">
                 Don&apos;t Bring
               </h4>
               <ul className="list-none">
@@ -721,18 +729,18 @@ export default async function CopperAndLacePage() {
           Final CTA
           ============================================ */}
       <section className="text-center py-[100px_28px_70px]">
-        <h2 className="font-[var(--font-cl-serif)] font-medium italic text-[clamp(34px,5vw,50px)] text-[var(--cl-ivory)] mb-5">
+        <h2 className="font-headline font-semibold italic text-[clamp(34px,5vw,50px)] text-stone-900 mb-5">
           Come make something.
         </h2>
-        <p className="text-[var(--cl-muted)] mb-9">
+        <p className="text-stone-600 mb-9">
           Pick a date, fill in the details, and lock in your spot.
         </p>
         <Button href="/copper-and-lace/register">See Available Dates</Button>
-        <div className="mt-[22px] text-sm text-[var(--cl-muted)]">
+        <div className="mt-[22px] text-sm text-stone-600">
           Or text the horsewoman directly:{" "}
           <a
             href="tel:9192442647"
-            className="text-[var(--cl-copper-light)] no-underline border-b border-[var(--cl-copper-dim)]"
+            className="text-red-800 no-underline border-b border-red-800/40"
           >
             (919) 244-2647
           </a>
@@ -742,8 +750,8 @@ export default async function CopperAndLacePage() {
       {/* ============================================
           Footer
           ============================================ */}
-      <footer className="py-10 px-7 text-center border-t border-[var(--cl-hairline)] text-[var(--cl-muted)] text-xs tracking-[0.04em]">
-        <div className="font-[var(--font-cl-serif)] italic text-[var(--cl-copper-light)] text-[15px] mb-2.5">
+      <footer className="bg-stone-950 py-10 px-7 text-center text-stone-400 text-xs tracking-[0.04em]">
+        <div className="font-headline italic text-cream-100 text-[15px] mb-2.5">
           Copper &amp; Lace
         </div>
         <div>A Day at Decode Horsemanship · Chapel Hill, NC</div>
@@ -753,13 +761,13 @@ export default async function CopperAndLacePage() {
         <div className="mt-3.5">
           <a
             href="https://www.decodehorsemanship.com/"
-            className="no-underline text-[var(--cl-muted)] mx-2.5 hover:text-[var(--cl-copper-light)] transition-colors"
+            className="no-underline text-stone-400 mx-2.5 hover:text-white transition-colors"
           >
             Main Site
           </a>
           <a
             href={`mailto:${siteConfig.contact.email}`}
-            className="no-underline text-[var(--cl-muted)] mx-2.5 hover:text-[var(--cl-copper-light)] transition-colors"
+            className="no-underline text-stone-400 mx-2.5 hover:text-white transition-colors"
           >
             Email
           </a>

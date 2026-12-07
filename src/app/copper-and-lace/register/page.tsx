@@ -66,9 +66,9 @@ function Input({
 }) {
   return (
     <div>
-      <label className="block font-[var(--font-cl-sans)] uppercase tracking-[0.25em] text-[var(--cl-copper-light)] text-xs mb-2">
+      <label className="block uppercase tracking-[0.25em] text-red-800 font-semibold text-xs mb-2">
         {label}
-        {required && <span className="text-[var(--cl-crimson)] ml-1">*</span>}
+        {required && <span className="text-red-800 ml-1">*</span>}
       </label>
       <input
         type={type}
@@ -76,11 +76,11 @@ function Input({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-[var(--cl-panel)] border border-[var(--cl-copper-dim)]/40 text-[var(--cl-ivory)] font-[var(--font-cl-sans)] px-4 py-3
-          placeholder-[var(--cl-muted)]/50
-          focus:outline-none focus:border-[var(--cl-copper-light)] transition-colors"
+        className="w-full bg-white border border-cream-300 rounded-lg text-stone-900 px-4 py-3
+          placeholder-stone-400
+          focus:outline-none focus:border-red-800 transition-colors"
       />
-      {hint && <p className="font-[var(--font-cl-sans)] text-[var(--cl-muted)] text-sm mt-1.5">{hint}</p>}
+      {hint && <p className="text-stone-500 text-sm mt-1.5">{hint}</p>}
     </div>
   );
 }
@@ -102,17 +102,17 @@ function Select({
 }) {
   return (
     <div>
-      <label className="block font-[var(--font-cl-sans)] uppercase tracking-[0.25em] text-[var(--cl-copper-light)] text-xs mb-2">
+      <label className="block uppercase tracking-[0.25em] text-red-800 font-semibold text-xs mb-2">
         {label}
-        {required && <span className="text-[var(--cl-crimson)] ml-1">*</span>}
+        {required && <span className="text-red-800 ml-1">*</span>}
       </label>
       <div className="relative">
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
           required={required}
-          className="w-full appearance-none bg-[var(--cl-panel)] border border-[var(--cl-copper-dim)]/40 text-[var(--cl-ivory)] font-[var(--font-cl-sans)]
-            px-4 py-3 focus:outline-none focus:border-[var(--cl-copper-light)] transition-colors cursor-pointer"
+          className="w-full appearance-none bg-white border border-cream-300 rounded-lg text-stone-900
+            px-4 py-3 focus:outline-none focus:border-red-800 transition-colors cursor-pointer"
         >
           <option value="">{placeholder}</option>
           {options.map((opt) => (
@@ -123,7 +123,7 @@ function Select({
         </select>
         <ChevronDown
           size={16}
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--cl-copper-light)] pointer-events-none"
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 pointer-events-none"
         />
       </div>
     </div>
@@ -147,7 +147,7 @@ function Textarea({
 }) {
   return (
     <div>
-      <label className="block font-[var(--font-cl-sans)] uppercase tracking-[0.25em] text-[var(--cl-copper-light)] text-xs mb-2">
+      <label className="block uppercase tracking-[0.25em] text-red-800 font-semibold text-xs mb-2">
         {label}
       </label>
       <textarea
@@ -155,11 +155,11 @@ function Textarea({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className="w-full bg-[var(--cl-panel)] border border-[var(--cl-copper-dim)]/40 text-[var(--cl-ivory)] font-[var(--font-cl-sans)] px-4 py-3
-          placeholder-[var(--cl-muted)]/50 resize-none
-          focus:outline-none focus:border-[var(--cl-copper-light)] transition-colors"
+        className="w-full bg-white border border-cream-300 rounded-lg text-stone-900 px-4 py-3
+          placeholder-stone-400 resize-none
+          focus:outline-none focus:border-red-800 transition-colors"
       />
-      {hint && <p className="font-[var(--font-cl-sans)] text-[var(--cl-muted)] text-sm mt-1.5">{hint}</p>}
+      {hint && <p className="text-stone-500 text-sm mt-1.5">{hint}</p>}
     </div>
   );
 }
@@ -183,16 +183,16 @@ function Checkbox({
           className="sr-only"
         />
         <div
-          className={`w-5 h-5 border-2 transition-colors flex items-center justify-center ${
+          className={`w-5 h-5 rounded-[4px] border-2 transition-colors flex items-center justify-center ${
             checked
-              ? 'bg-[var(--cl-crimson)] border-[var(--cl-crimson)]'
-              : 'bg-transparent border-[var(--cl-copper-dim)]/60 group-hover:border-[var(--cl-copper-light)]'
+              ? 'bg-red-800 border-red-800'
+              : 'bg-white border-stone-300 group-hover:border-red-800'
           }`}
         >
-          {checked && <Check size={14} className="text-[var(--cl-ivory)]" strokeWidth={3} />}
+          {checked && <Check size={14} className="text-white" strokeWidth={3} />}
         </div>
       </div>
-      <span className="font-[var(--font-cl-sans)] text-[var(--cl-ivory)] text-sm">{label}</span>
+      <span className="text-stone-700 text-sm">{label}</span>
     </label>
   );
 }
@@ -214,10 +214,10 @@ function RadioOption({
 }) {
   return (
     <label
-      className={`block p-4 border cursor-pointer transition-colors ${
+      className={`block p-4 border rounded-xl cursor-pointer transition-colors ${
         checked
-          ? 'border-[var(--cl-crimson)] bg-[var(--cl-crimson)]/10'
-          : 'border-[var(--cl-copper-dim)]/30 hover:border-[var(--cl-copper-dim)]/60'
+          ? 'border-red-800 bg-red-800/5'
+          : 'border-cream-300 bg-white hover:border-leather-400'
       }`}
     >
       <div className="flex items-start gap-3">
@@ -230,18 +230,18 @@ function RadioOption({
           />
           <div
             className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-              checked ? 'border-[var(--cl-crimson)]' : 'border-[var(--cl-copper-dim)]/60'
+              checked ? 'border-red-800' : 'border-stone-300'
             }`}
           >
-            {checked && <div className="w-2.5 h-2.5 rounded-full bg-[var(--cl-crimson)]" />}
+            {checked && <div className="w-2.5 h-2.5 rounded-full bg-red-800" />}
           </div>
         </div>
         <div className="flex-1">
           <div className="flex items-baseline justify-between">
-            <span className="font-[var(--font-cl-sans)] font-semibold text-[var(--cl-ivory)]">{label}</span>
-            <span className="font-[var(--font-cl-serif)] text-[var(--cl-ivory)] text-xl">{price}</span>
+            <span className="font-semibold text-stone-900">{label}</span>
+            <span className="font-headline text-stone-900 text-xl">{price}</span>
           </div>
-          <p className="font-[var(--font-cl-serif)] italic text-[var(--cl-muted)] text-sm mt-1">{description}</p>
+          <p className="font-headline italic text-stone-500 text-sm mt-1">{description}</p>
         </div>
       </div>
     </label>
@@ -255,14 +255,14 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
         <React.Fragment key={i}>
           <div
             className={`
-              w-8 h-8 rounded-full flex items-center justify-center font-[var(--font-cl-sans)] text-sm
+              w-8 h-8 rounded-full flex items-center justify-center text-sm
               transition-all duration-200
               ${
                 i < current
-                  ? 'bg-[var(--cl-crimson)] text-[var(--cl-ivory)]'
+                  ? 'bg-red-800 text-white'
                   : i === current
-                  ? 'bg-[var(--cl-crimson)] text-[var(--cl-ivory)] ring-2 ring-[var(--cl-crimson)]/30 ring-offset-2 ring-offset-[var(--cl-black)]'
-                  : 'bg-[var(--cl-copper-dim)]/30 text-[var(--cl-muted)]'
+                  ? 'bg-red-800 text-white ring-2 ring-red-800/30 ring-offset-2 ring-offset-cream-50'
+                  : 'bg-cream-200 text-stone-400'
               }
             `}
           >
@@ -271,7 +271,7 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
           {i < total - 1 && (
             <div
               className={`flex-1 h-0.5 ${
-                i < current ? 'bg-[var(--cl-crimson)]' : 'bg-[var(--cl-copper-dim)]/30'
+                i < current ? 'bg-red-800' : 'bg-cream-300'
               }`}
             />
           )}
@@ -454,21 +454,21 @@ function CopperLaceRegisterForm() {
   const stepDate = (
     <div className="space-y-8">
       <div>
-        <h2 className="font-[var(--font-cl-serif)] font-medium text-[var(--cl-ivory)] text-2xl mb-2">Pick Your Day</h2>
-        <p className="font-[var(--font-cl-serif)] italic text-[var(--cl-muted)]">
+        <h2 className="font-headline font-semibold text-stone-900 text-2xl mb-2">Pick Your Day</h2>
+        <p className="font-headline italic text-stone-500">
           Choose when you want to come and what kind of day you want.
         </p>
       </div>
 
       {loadingSessions ? (
-        <div className="flex items-center gap-2 text-[var(--cl-muted)]">
+        <div className="flex items-center gap-2 text-stone-500">
           <Loader2 className="animate-spin" size={18} />
-          <span className="font-[var(--font-cl-sans)] text-sm">Loading available dates...</span>
+          <span className="text-sm">Loading available dates...</span>
         </div>
       ) : sessions.length === 0 ? (
-        <div className="p-6 border border-[var(--cl-copper-dim)]/30 text-center">
-          <p className="font-[var(--font-cl-sans)] text-[var(--cl-ivory)] mb-2">No dates currently available.</p>
-          <p className="font-[var(--font-cl-serif)] italic text-[var(--cl-muted)] text-sm">
+        <div className="p-6 border border-cream-300 bg-cream-100 rounded-xl text-center">
+          <p className="text-stone-800 mb-2">No dates currently available.</p>
+          <p className="font-headline italic text-stone-500 text-sm">
             Text the horsewoman at (919) 244-2647 to request a date.
           </p>
         </div>
@@ -500,8 +500,8 @@ function CopperLaceRegisterForm() {
       />
 
       <div>
-        <p className="font-[var(--font-cl-sans)] uppercase tracking-[0.25em] text-[var(--cl-copper-light)] text-xs mb-3">
-          Package <span className="text-[var(--cl-crimson)]">*</span>
+        <p className="uppercase tracking-[0.25em] text-red-800 font-semibold text-xs mb-3">
+          Package <span className="text-red-800">*</span>
         </p>
         <div className="space-y-3">
           <RadioOption
@@ -528,8 +528,8 @@ function CopperLaceRegisterForm() {
   const stepDetails = (
     <div className="space-y-6">
       <div>
-        <h2 className="font-[var(--font-cl-serif)] font-medium text-[var(--cl-ivory)] text-2xl mb-2">Your Details</h2>
-        <p className="font-[var(--font-cl-serif)] italic text-[var(--cl-muted)]">
+        <h2 className="font-headline font-semibold text-stone-900 text-2xl mb-2">Your Details</h2>
+        <p className="font-headline italic text-stone-500">
           Who&apos;s booking this day?
         </p>
       </div>
@@ -576,33 +576,33 @@ function CopperLaceRegisterForm() {
   const stepConfirm = (
     <div className="space-y-8">
       <div>
-        <h2 className="font-[var(--font-cl-serif)] font-medium text-[var(--cl-ivory)] text-2xl mb-2">Confirm & Pay</h2>
-        <p className="font-[var(--font-cl-serif)] italic text-[var(--cl-muted)]">
+        <h2 className="font-headline font-semibold text-stone-900 text-2xl mb-2">Confirm & Pay</h2>
+        <p className="font-headline italic text-stone-500">
           Review your booking and complete payment.
         </p>
       </div>
 
       {/* Summary */}
-      <div className="border border-[var(--cl-copper-dim)]/30 divide-y divide-[var(--cl-copper-dim)]/20">
+      <div className="border border-cream-300 rounded-xl overflow-hidden bg-white divide-y divide-cream-200">
         <div className="p-4 flex justify-between">
-          <span className="font-[var(--font-cl-sans)] uppercase tracking-[0.2em] text-[var(--cl-copper-light)] text-xs">Date</span>
-          <span className="font-[var(--font-cl-sans)] text-[var(--cl-ivory)]">
+          <span className="uppercase tracking-[0.2em] text-red-800 font-semibold text-xs">Date</span>
+          <span className="text-stone-800">
             {selectedSession ? formatSessionDate(selectedSession.session_date) : '—'}
           </span>
         </div>
         <div className="p-4 flex justify-between">
-          <span className="font-[var(--font-cl-sans)] uppercase tracking-[0.2em] text-[var(--cl-copper-light)] text-xs">Party</span>
-          <span className="font-[var(--font-cl-sans)] text-[var(--cl-ivory)]">{form.partySize} women</span>
+          <span className="uppercase tracking-[0.2em] text-red-800 font-semibold text-xs">Party</span>
+          <span className="text-stone-800">{form.partySize} women</span>
         </div>
         <div className="p-4 flex justify-between">
-          <span className="font-[var(--font-cl-sans)] uppercase tracking-[0.2em] text-[var(--cl-copper-light)] text-xs">Package</span>
-          <span className="font-[var(--font-cl-sans)] text-[var(--cl-ivory)]">
+          <span className="uppercase tracking-[0.2em] text-red-800 font-semibold text-xs">Package</span>
+          <span className="text-stone-800">
             {form.packageType === 'day-pass' ? 'Day Pass' : 'Stay Till Moonrise'}
           </span>
         </div>
         <div className="p-4 flex justify-between items-baseline">
-          <span className="font-[var(--font-cl-sans)] uppercase tracking-[0.2em] text-[var(--cl-copper-light)] text-xs">Total</span>
-          <span className="font-[var(--font-cl-serif)] text-[var(--cl-ivory)] text-2xl">
+          <span className="uppercase tracking-[0.2em] text-red-800 font-semibold text-xs">Total</span>
+          <span className="font-headline font-semibold text-stone-900 text-2xl">
             ${(getPrice() / 100).toLocaleString()}
           </span>
         </div>
@@ -619,8 +619,8 @@ function CopperLaceRegisterForm() {
       />
 
       {error && (
-        <div className="bg-[var(--cl-crimson)]/10 border border-[var(--cl-crimson)]/30 p-4">
-          <p className="font-[var(--font-cl-sans)] text-[var(--cl-crimson)] text-sm">{error}</p>
+        <div className="bg-red-800/10 border border-red-800/30 rounded-lg p-4">
+          <p className="text-red-800 text-sm">{error}</p>
         </div>
       )}
     </div>
@@ -630,11 +630,11 @@ function CopperLaceRegisterForm() {
   const isLastStep = step === steps.length - 1;
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--cl-black)' }}>
+    <div className="min-h-screen bg-cream-50">
       {/* Header */}
-      <div className="py-3 border-b border-[var(--cl-copper-dim)]/20">
+      <div className="bg-stone-950 py-3">
         <div className="max-w-lg mx-auto px-6">
-          <p className="font-[var(--font-cl-sans)] uppercase tracking-[0.2em] sm:tracking-[0.4em] text-[var(--cl-muted)] text-[10px] sm:text-xs text-center">
+          <p className="uppercase tracking-[0.2em] sm:tracking-[0.4em] text-stone-300 text-[10px] sm:text-xs text-center">
             Decode Horsemanship · Chapel Hill, NC
           </p>
         </div>
@@ -645,14 +645,14 @@ function CopperLaceRegisterForm() {
           {/* Back link */}
           <Link
             href="/copper-and-lace"
-            className="inline-flex items-center gap-2 font-[var(--font-cl-sans)] text-sm text-[var(--cl-muted)] hover:text-[var(--cl-ivory)] transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm text-stone-500 hover:text-red-800 transition-colors mb-8"
           >
             <ArrowLeft size={16} />
             Back to Copper & Lace
           </Link>
 
           {/* Title */}
-          <h1 className="font-[var(--font-cl-serif)] font-medium text-[var(--cl-ivory)] text-3xl sm:text-4xl mb-8">
+          <h1 className="font-headline font-semibold text-stone-900 text-3xl sm:text-4xl mb-8">
             Book the Day
           </h1>
 
@@ -664,14 +664,14 @@ function CopperLaceRegisterForm() {
             {stepContent[step]}
 
             {/* Navigation */}
-            <div className="flex items-center gap-3 mt-10 pt-8 border-t border-[var(--cl-copper-dim)]/20">
+            <div className="flex items-center gap-3 mt-10 pt-8 border-t border-cream-300">
               {step > 0 && (
                 <button
                   onClick={() => setStep((s) => s - 1)}
                   disabled={submitting}
-                  className="flex items-center gap-2 px-5 py-2.5 border border-[var(--cl-copper-dim)]/40
-                    hover:border-[var(--cl-copper-light)] text-[var(--cl-muted)] hover:text-[var(--cl-ivory)]
-                    font-[var(--font-cl-sans)] uppercase tracking-[0.2em] text-xs transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 border border-stone-300 rounded-lg
+                    hover:border-red-800 text-stone-500 hover:text-red-800
+                    uppercase tracking-[0.2em] text-xs transition-colors"
                 >
                   <ArrowLeft size={16} />
                   Back
@@ -682,10 +682,10 @@ function CopperLaceRegisterForm() {
                 <button
                   onClick={handleSubmit}
                   disabled={submitting || !canProceed()}
-                  className="flex-1 flex items-center justify-center gap-2
-                    px-6 py-3 bg-[var(--cl-crimson)] hover:bg-[var(--cl-crimson-bright)]
-                    disabled:bg-[var(--cl-copper-dim)]/30 disabled:text-[var(--cl-muted)] disabled:cursor-not-allowed
-                    text-[var(--cl-ivory)] font-[var(--font-cl-sans)] uppercase tracking-[0.2em] text-sm transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 rounded-lg
+                    px-6 py-3 bg-red-800 hover:bg-red-900
+                    disabled:bg-cream-200 disabled:text-stone-400 disabled:cursor-not-allowed
+                    text-white uppercase tracking-[0.2em] text-sm transition-colors"
                 >
                   {submitting ? (
                     <>
@@ -703,10 +703,10 @@ function CopperLaceRegisterForm() {
                 <button
                   onClick={() => setStep((s) => s + 1)}
                   disabled={!canProceed()}
-                  className="flex-1 flex items-center justify-center gap-2
-                    px-6 py-3 bg-[var(--cl-crimson)] hover:bg-[var(--cl-crimson-bright)]
-                    disabled:bg-[var(--cl-copper-dim)]/30 disabled:text-[var(--cl-muted)] disabled:cursor-not-allowed
-                    text-[var(--cl-ivory)] font-[var(--font-cl-sans)] uppercase tracking-[0.2em] text-sm transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 rounded-lg
+                    px-6 py-3 bg-red-800 hover:bg-red-900
+                    disabled:bg-cream-200 disabled:text-stone-400 disabled:cursor-not-allowed
+                    text-white uppercase tracking-[0.2em] text-sm transition-colors"
                 >
                   Continue
                   <ArrowRight size={18} />
@@ -724,8 +724,8 @@ export default function CopperLaceRegisterPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--cl-black)' }}>
-          <Loader2 className="animate-spin text-[var(--cl-copper-light)]" size={32} />
+        <div className="min-h-screen flex items-center justify-center bg-cream-50">
+          <Loader2 className="animate-spin text-red-800" size={32} />
         </div>
       }
     >
