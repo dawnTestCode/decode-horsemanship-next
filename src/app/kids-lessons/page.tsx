@@ -199,6 +199,20 @@ export default function KidsLessonsPage() {
                 <span className="font-headline text-[17px] font-semibold text-stone-900">First time up — no reins required.</span>
               </figcaption>
             </figure>
+            <figure>
+              <div className="relative h-[320px] rounded-[14px] border border-cream-300 overflow-hidden">
+                <Image
+                  src="/images/redesign/kids-riding-solo.jpg"
+                  alt="A student riding a brown pony independently in the arena"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-4">
+                <span className="block w-[22px] h-[3px] bg-red-800 mb-2" aria-hidden="true" />
+                <span className="font-headline text-[17px] font-semibold text-stone-900">Riding on her own.</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
