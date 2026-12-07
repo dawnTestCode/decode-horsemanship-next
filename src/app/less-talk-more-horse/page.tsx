@@ -65,9 +65,12 @@ export default function LessTalkMoreHorsePage() {
       {/* Brand band */}
       <div className="bg-black border-b border-stone-800">
         <header className="max-w-6xl mx-auto px-4 flex items-center justify-between py-5">
-          <p className="font-extrabold tracking-[0.2em] text-[13px] text-stone-100">
+          <a
+            href="/"
+            className="font-extrabold tracking-[0.2em] text-[13px] text-stone-100"
+          >
             DECODE <span className="text-red-500">HORSEMANSHIP</span>
-          </p>
+          </a>
           <a
             href={siteConfig.contact.phoneHref}
             className="text-[13px] text-stone-400 hover:text-stone-200 transition-colors"
@@ -320,6 +323,16 @@ export default function LessTalkMoreHorsePage() {
           <p>
             Decode Horsemanship — Chapel Hill, NC (Chatham County). Sessions by
             appointment. {siteConfig.contact.phone}
+          </p>
+          <p className="mt-3">
+            <a
+              href="https://forms.gle/DszFyex1HKBbLDw6A"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-stone-300 transition-colors"
+            >
+              Waiver
+            </a>
           </p>
         </footer>
       </div>

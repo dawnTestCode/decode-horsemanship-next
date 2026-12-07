@@ -182,7 +182,7 @@ export default function VolunteerPage() {
               href={item.content}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-green-700 hover:bg-green-600 text-white rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-red-800 hover:bg-red-900 text-white rounded-lg transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -220,7 +220,7 @@ export default function VolunteerPage() {
 
     return (
       <div
-        className="prose prose-invert prose-sm max-w-none prose-a:text-green-500 prose-headings:text-stone-200"
+        className="prose prose-invert prose-sm max-w-none prose-a:text-red-500 prose-headings:text-stone-200"
         dangerouslySetInnerHTML={{ __html: cleanHtmlContent(item.content) }}
       />
     );
@@ -230,7 +230,7 @@ export default function VolunteerPage() {
     return (
       <div className="min-h-screen bg-stone-950">
         <div className="flex items-center justify-center h-screen">
-          <Loader2 className="w-8 h-8 animate-spin text-green-600" />
+          <Loader2 className="w-8 h-8 animate-spin text-red-500" />
         </div>
       </div>
     );
@@ -272,7 +272,7 @@ export default function VolunteerPage() {
           <VolunteerLogin onLoginSuccess={handleLoginSuccess} />
         ) : loading ? (
           <div className="flex items-center justify-center h-64">
-            <Loader2 className="w-8 h-8 animate-spin text-green-600" />
+            <Loader2 className="w-8 h-8 animate-spin text-red-500" />
           </div>
         ) : content.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-64 text-stone-400">
@@ -286,7 +286,7 @@ export default function VolunteerPage() {
             {fieldAssignments.length > 0 && (
               <div className="bg-stone-900 rounded-xl border border-stone-800 mb-6 overflow-hidden">
                 <div className="px-4 py-3 bg-stone-800/50 border-b border-stone-700 flex items-center gap-2">
-                  <Fence className="w-5 h-5 text-green-500" />
+                  <Fence className="w-5 h-5 text-red-500" />
                   <h2 className="font-semibold text-white">Today&apos;s Field Assignments</h2>
                 </div>
                 <div className="overflow-x-auto">
@@ -346,7 +346,7 @@ export default function VolunteerPage() {
                   onClick={() => setActiveSection(item.section_key)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
                     activeSection === item.section_key
-                      ? 'bg-green-700 text-white'
+                      ? 'bg-red-800 text-white'
                       : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
                   }`}
                 >

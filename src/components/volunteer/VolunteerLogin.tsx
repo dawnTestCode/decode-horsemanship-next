@@ -49,7 +49,7 @@ export const VolunteerLogin: React.FC<VolunteerLoginProps> = ({ onLoginSuccess }
         <div className="bg-stone-900 rounded-2xl p-8 shadow-2xl border border-stone-800">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-green-700 to-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-gradient-to-br from-red-800 to-red-950 rounded-full flex items-center justify-center mx-auto mb-4">
               <Users className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-2xl font-bold text-white mb-2">Volunteer Portal</h2>
@@ -71,7 +71,7 @@ export const VolunteerLogin: React.FC<VolunteerLoginProps> = ({ onLoginSuccess }
                   id="volunteer-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-green-700 focus:border-transparent transition-all"
+                  className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-white placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
                   placeholder="Enter volunteer password"
                   required
                   disabled={isLoading}
@@ -98,7 +98,7 @@ export const VolunteerLogin: React.FC<VolunteerLoginProps> = ({ onLoginSuccess }
             <button
               type="submit"
               disabled={isLoading || !password}
-              className="w-full py-3 bg-gradient-to-r from-green-700 to-green-800 hover:from-green-600 hover:to-green-700 text-white font-semibold rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-3 bg-gradient-to-r from-red-800 to-red-950 hover:from-red-700 hover:to-red-900 text-white font-semibold rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <>
