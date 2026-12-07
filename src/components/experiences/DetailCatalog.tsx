@@ -10,6 +10,11 @@ import { ExperienceCard, ExperienceGroup } from '@/config/experiences';
 
 type Fact = { label: string; value: string };
 
+// Groundwork packs are bought through Acuity's catalog, on the
+// Less Talk, More Horse category — same pattern as /lessons/book.
+const GROUNDWORK_PACKS_URL =
+  'https://app.acuityscheduling.com/catalog.php?owner=39789893&category=Less+Talk%2C+More+Horse';
+
 const programFacts: Record<string, Fact[]> = {
   'no-reins': [
     { label: 'When', value: 'Third Saturday monthly, 10 AM–2 PM' },
@@ -122,7 +127,7 @@ function DetailBlock({ card }: { card: ExperienceCard }) {
           </dl>
         )}
         {card.href && card.ctaLabel && (
-          <div className="mt-auto pt-6">
+          <div className="mt-auto pt-6 flex flex-wrap gap-3">
             <Link
               href={card.href}
               className="inline-flex items-center gap-2 px-5 py-3 bg-red-800 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors"
@@ -130,6 +135,17 @@ function DetailBlock({ card }: { card: ExperienceCard }) {
               {card.ctaLabel}
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
+            {card.slug === 'groundwork-packs' && (
+              <a
+                href={GROUNDWORK_PACKS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 border border-red-800/40 text-red-800 hover:border-red-800 font-semibold rounded-lg transition-colors"
+              >
+                Get the packs
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            )}
           </div>
         )}
       </div>

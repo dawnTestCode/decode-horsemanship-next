@@ -34,6 +34,9 @@ export const metadata: Metadata = {
 const BOOKING_URL =
   "https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101023339";
 
+const PACKS_URL =
+  "https://app.acuityscheduling.com/catalog.php?owner=39789893&category=Less+Talk%2C+More+Horse";
+
 function BookButton({ className = "" }: { className?: string }) {
   return (
     <a
@@ -194,27 +197,49 @@ export default function LessTalkMoreHorsePage() {
             If it stuck with you, the next step is Groundwork — short, 1-on-1
             sessions with the same mustang.
           </p>
-          <div className="flex items-baseline justify-between gap-4 py-5 border-b border-cream-300">
-            <div>
-              <p className="font-headline text-xl font-semibold text-stone-900">Groundwork 15s</p>
-              <p className="text-stone-500 text-sm mt-1">
-                4 sessions × 15 minutes, once a week
+          <div className="py-5 border-b border-cream-300">
+            <div className="flex items-baseline justify-between gap-4">
+              <div>
+                <p className="font-headline text-xl font-semibold text-stone-900">Groundwork 15s</p>
+                <p className="text-stone-500 text-sm mt-1">
+                  4 sessions × 15 minutes, once a week
+                </p>
+              </div>
+              <p className="font-headline text-3xl font-semibold whitespace-nowrap text-red-800">
+                $120
               </p>
             </div>
-            <p className="font-headline text-3xl font-semibold whitespace-nowrap text-red-800">
-              $120
-            </p>
+            <a
+              href={PACKS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 mt-4 bg-red-800 hover:bg-red-900 text-white text-sm font-medium rounded-lg transition-colors"
+            >
+              Get the 15s pack
+              <ArrowRight size={16} />
+            </a>
           </div>
-          <div className="flex items-baseline justify-between gap-4 py-5 border-b border-cream-300">
-            <div>
-              <p className="font-headline text-xl font-semibold text-stone-900">Groundwork 30s</p>
-              <p className="text-stone-500 text-sm mt-1">
-                4 sessions × 30 minutes, real groundwork added · $50 per session
+          <div className="py-5 border-b border-cream-300">
+            <div className="flex items-baseline justify-between gap-4">
+              <div>
+                <p className="font-headline text-xl font-semibold text-stone-900">Groundwork 30s</p>
+                <p className="text-stone-500 text-sm mt-1">
+                  4 sessions × 30 minutes, real groundwork added · $50 per session
+                </p>
+              </div>
+              <p className="font-headline text-3xl font-semibold whitespace-nowrap text-red-800">
+                $200
               </p>
             </div>
-            <p className="font-headline text-3xl font-semibold whitespace-nowrap text-red-800">
-              $200
-            </p>
+            <a
+              href={PACKS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 mt-4 bg-red-800 hover:bg-red-900 text-white text-sm font-medium rounded-lg transition-colors"
+            >
+              Get the 30s pack
+              <ArrowRight size={16} />
+            </a>
           </div>
           <p className="text-lg text-stone-700 mt-6">
             Finish Groundwork 15s, you get the shirt. Earned, not sold.
