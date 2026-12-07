@@ -353,6 +353,24 @@ export default function KidsLessonsPage() {
                   </p>
                 </div>
               </div>
+              {/* Ethan */}
+              <div className="bg-cream-100 border border-cream-300 rounded-lg overflow-hidden">
+                <div className="aspect-[4/3] relative">
+                  <Image
+                    src="/images/redesign/ethan-arena.jpg"
+                    alt="Ethan, a black horse, being ridden in the arena."
+                    fill
+                    className="object-cover"
+                    style={{ objectPosition: 'center 30%' }}
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-headline font-semibold text-stone-900 mb-2">Ethan</h3>
+                  <p className="text-stone-600">
+                    Steady and forgiving. He was born quiet and doesn&apos;t spook easy.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
