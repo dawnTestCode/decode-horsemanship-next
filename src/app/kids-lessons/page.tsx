@@ -392,10 +392,23 @@ export default function KidsLessonsPage() {
         {/* Meet Your Instructor */}
         <section className="py-16 border-b border-cream-300">
           <h2 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-10">MEET YOUR INSTRUCTOR</h2>
-          <div className="max-w-3xl">
-            <p className="text-stone-600 text-lg leading-relaxed">
-              Dawn has spent years teaching kids the same way she raised her own five — with patience, structure, and a lot of hands-on time. She homeschooled all five of them, so working with a nervous first-timer or a confident ten-year-old ready to ride is second nature. She runs every part of Decode Horsemanship herself — boarding, mustang gentling, and the full training program — which means your kid&apos;s instructor is on this farm every single day, not just for a Tuesday lesson. Her approach is relationship before riding: trust on the ground first, same as it is with every horse she brings home.
-            </p>
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
+            <div>
+              <p className="text-stone-600 text-lg leading-relaxed">
+                Dawn has spent years teaching kids the same way she raised her own five — with patience, structure, and a lot of hands-on time. She homeschooled all five of them, so working with a nervous first-timer or a confident ten-year-old ready to ride is second nature. She runs every part of Decode Horsemanship herself — boarding, mustang gentling, and the full training program — which means your kid&apos;s instructor is on this farm every single day, not just for a Tuesday lesson. Her approach is relationship before riding: trust on the ground first, same as it is with every horse she brings home.
+              </p>
+            </div>
+            <div className="relative rounded-2xl border border-cream-300 bg-white p-2.5 shadow-lg">
+              <div className="relative aspect-[3/4] rounded-xl overflow-hidden">
+                <Image
+                  src="/images/redesign/dawn-willow-smile.jpg"
+                  alt="Dawn Code, owner of Decode Horsemanship, riding Willow."
+                  fill
+                  className="object-cover"
+                  style={{ objectPosition: '50% 20%' }}
+                />
+              </div>
+            </div>
           </div>
         </section>
 
