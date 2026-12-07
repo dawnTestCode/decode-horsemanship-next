@@ -113,18 +113,15 @@ export default function MustangPage() {
 
             <div className="bg-white rounded-xl overflow-hidden border border-cream-300">
               <div className="aspect-[4/3] bg-cream-100">
-                {getImageUrl("dub") ? (
-                  <img
-                    src={getImageUrl("dub")!}
-                    alt="Dub"
-                    className="w-full h-full object-cover"
-                    style={getImageStyle("dub")}
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-stone-400">
-                    <span className="text-sm">Dub Photo</span>
-                  </div>
-                )}
+                {/* Dub's card uses the static redesign portrait — the same
+                    file as the /experiences Meet Glitch & Dub card — rather
+                    than the eal_images row, which still holds her old photo. */}
+                <img
+                  src="/images/redesign/dub-portrait.jpg"
+                  alt="Dub, a grey mustang mare, in a rope halter."
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: 'center 20%' }}
+                />
               </div>
               <div className="p-6">
                 <h3 className="font-headline text-xl font-semibold text-stone-900 mb-3">Dub</h3>
