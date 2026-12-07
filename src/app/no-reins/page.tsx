@@ -160,20 +160,20 @@ export default function NoReinsPage() {
               <div className="space-y-6">
                 <div className="flex gap-6 border-l-2 border-amber-600/30 pl-6">
                   <div>
-                    <p className="font-semibold text-[#f5f0e8] mb-1">First hour</p>
+                    <p className="font-semibold text-[#f5f0e8] mb-1">First 90 minutes · 10:00–11:30</p>
                     <p className="text-stone-400 italic">Coffee. The herd. You&apos;re allowed to just watch.</p>
                   </div>
                 </div>
                 <div className="flex gap-6 border-l-2 border-amber-600/30 pl-6">
                   <div>
-                    <p className="font-semibold text-[#f5f0e8] mb-1">Middle hour</p>
-                    <p className="text-stone-400 italic">One horse. No tack. Just you, asking — without words — for her to walk with you.</p>
+                    <p className="font-semibold text-[#f5f0e8] mb-1">Lunch · 11:30–12:00</p>
+                    <p className="text-stone-400 italic">A meal together. We talk if you want to. Otherwise we don&apos;t.</p>
                   </div>
                 </div>
                 <div className="flex gap-6 border-l-2 border-amber-600/30 pl-6">
                   <div>
-                    <p className="font-semibold text-[#f5f0e8] mb-1">Closing hour</p>
-                    <p className="text-stone-400 italic">A meal together. We talk if you want to. Otherwise we don&apos;t.</p>
+                    <p className="font-semibold text-[#f5f0e8] mb-1">The work · 12:00–2:00</p>
+                    <p className="text-stone-400 italic">One horse. No tack. Just you, asking — without words — for her to walk with you.</p>
                   </div>
                 </div>
               </div>
@@ -348,7 +348,7 @@ export default function NoReinsPage() {
                 </Link>
                 <Link href="/mustang" className="block p-4 bg-stone-900/50 rounded-lg border border-stone-800 hover:border-amber-900/50 transition-colors">
                   <p className="font-semibold text-[#f5f0e8]">Mustang Immersion</p>
-                  <p className="text-stone-500 text-sm">Three days with a mustang, a few times a year.</p>
+                  <p className="text-stone-500 text-sm">Private half-day and full-day sessions with a mustang.</p>
                 </Link>
               </div>
             </section>
@@ -458,7 +458,7 @@ export default function NoReinsPage() {
                   </Link>
                   <Link href="/mustang" className="block p-4 bg-stone-900/50 rounded-lg border border-stone-800 hover:border-amber-900/50 transition-colors">
                     <p className="font-semibold text-[#f5f0e8]">Mustang Immersion</p>
-                    <p className="text-stone-500 text-sm">Three days with a mustang, a few times a year.</p>
+                    <p className="text-stone-500 text-sm">Private half-day and full-day sessions with a mustang.</p>
                   </Link>
                 </div>
 

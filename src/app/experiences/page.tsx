@@ -183,8 +183,12 @@ export default function ExperiencesPage() {
                 <h3 className="text-xl font-bold text-stone-100 mb-2">Dub</h3>
                 <p className="text-stone-400">
                   A BLM mustang mare from the Conant Creek HMA in
-                  Wyoming, Dub joined Decode in June 2026. She is at the
-                  very beginning of her journey with humans.
+                  Wyoming, Dub joined Decode in June 2026. She is bold,
+                  fearless, and strong — the wild, feral little girl we
+                  all wish we were. She takes her time sizing up new
+                  people before she lets them in. And she learns in
+                  leaps and bounds: once she understands what to do,
+                  she does it like she has done it 100 times.
                 </p>
               </div>
             </div>

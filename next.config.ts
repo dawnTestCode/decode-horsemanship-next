@@ -93,6 +93,18 @@ const nextConfig: NextConfig = {
         destination: '/lessons#at-your-barn',
         permanent: true,
       },
+      // Dec 2026: summer camp retired (Dawn, Dec 6, 2026). The camp pages
+      // are gone; send every camp URL to kids lessons so nothing 404s.
+      {
+        source: '/summer-camp',
+        destination: '/kids-lessons',
+        permanent: true,
+      },
+      {
+        source: '/summer-camp/:path*',
+        destination: '/kids-lessons',
+        permanent: true,
+      },
       // Dec 2026: kids booking consolidated into the single /kids-lessons/book hub.
       {
         source: '/kids-lessons/book/private',

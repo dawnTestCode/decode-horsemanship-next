@@ -20,7 +20,7 @@ const herd: { name: string; line: string; photo: string; objectPosition: string;
   },
   {
     name: 'Dub',
-    line: 'BLM mustang mare at the start of her journey with humans.',
+    line: 'BLM mustang mare. Bold, fearless, strong — she sizes you up first, then learns in leaps.',
     photo: '/images/redesign/dub-portrait.jpg',
     objectPosition: 'center 30%',
     alt: 'Dub, a grey mustang mare, in a rope halter.',

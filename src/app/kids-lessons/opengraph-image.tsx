@@ -15,7 +15,7 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          backgroundColor: '#0c0a09',
+          backgroundColor: '#faf7ef',
           fontFamily: 'system-ui, sans-serif',
           padding: '60px 80px',
           position: 'relative',
@@ -29,7 +29,7 @@ export default async function Image() {
             left: 80,
             width: 60,
             height: 4,
-            backgroundColor: '#dc143c',
+            backgroundColor: '#991b1b',
           }}
         />
 
@@ -41,7 +41,7 @@ export default async function Image() {
             right: 100,
             width: 4,
             height: 200,
-            backgroundColor: '#dc143c',
+            backgroundColor: '#991b1b',
           }}
         />
 
@@ -57,7 +57,8 @@ export default async function Image() {
             style={{
               fontSize: 72,
               fontWeight: 400,
-              color: '#f5f0eb',
+              color: '#1c1917',
+              fontFamily: 'Georgia, serif',
               lineHeight: 1.15,
               marginBottom: 0,
             }}
@@ -69,7 +70,8 @@ export default async function Image() {
               fontSize: 72,
               fontWeight: 400,
               fontStyle: 'italic',
-              color: '#dc143c',
+              color: '#991b1b',
+              fontFamily: 'Georgia, serif',
               lineHeight: 1.15,
             }}
           >
@@ -81,7 +83,7 @@ export default async function Image() {
         <div
           style={{
             fontSize: 24,
-            color: '#b8a8a0',
+            color: '#78716c',
             marginTop: 32,
             letterSpacing: '0.02em',
           }}
@@ -105,7 +107,7 @@ export default async function Image() {
               fontSize: 28,
               fontWeight: 500,
               letterSpacing: '0.15em',
-              color: '#f5f0eb',
+              color: '#1c1917',
             }}
           >
             DECODE HORSEMANSHIP
@@ -113,7 +115,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: 18,
-              color: '#6b6b6b',
+              color: '#a8a29e',
               letterSpacing: '0.05em',
             }}
           >
