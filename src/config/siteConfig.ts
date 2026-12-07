@@ -44,7 +44,7 @@ export const siteConfig = {
   // Homepage Statistics
   stats: [
     ...rescueStats,
-    { value: '5', label: 'Years Experience' },
+    { value: '6+', label: 'Years Experience' },
     { value: '100%', label: 'Commitment' },
   ],
 
