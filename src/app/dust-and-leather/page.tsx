@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     description: "A man's day on a horse farm. No riding required.",
     images: [
       {
-        url: "/dust-and-leather/og.png",
+        url: "/dust-and-leather/og-image.png",
         width: 1200,
         height: 630,
         alt: "Dust & Leather — Decode Horsemanship",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dust & Leather",
     description: "Horses, fire, leather. A man's day on a horse farm.",
-    images: ["/dust-and-leather/og.png"],
+    images: ["/dust-and-leather/og-image.png"],
   },
 };
 
@@ -727,9 +727,7 @@ export default async function DustAndLeatherPage() {
 }
 
 /*
-  TODO: Image placeholders needed in /public/dust-and-leather/
-  - og-image.png (1200x630) - Open Graph image
-
   Note: This page uses no images in the body content by design.
-  Add hero/section images as needed by updating this file.
+  The Open Graph / Twitter share image is /public/dust-and-leather/og-image.png
+  (1200x630), wired in the page metadata above.
 */
