@@ -82,10 +82,16 @@ const glanceRows: GlanceRow[] = [
   { slug: 'mustang', forWhom: 'Everyone · private only', when: 'By arrangement', length: 'Half day 3–4 hrs · Full day 6–7 hrs', price: 'Contact for pricing' },
 ];
 
-// Men's ladder cards with their own program pages: the whole card links to
-// the program page (stretched link, same pattern as the homepage grid),
-// while the card's own buttons stay independently clickable above it.
-const wholeCardLinkSlugs = new Set(['less-talk-more-horse', 'groundwork-packs', 'dust-and-leather']);
+// Program cards with their own pages: the whole card links to the program
+// page (stretched link, same pattern as the homepage grid), while the
+// card's own buttons stay independently clickable above it.
+const wholeCardLinkSlugs = new Set([
+  'no-reins',
+  'copper-and-lace',
+  'less-talk-more-horse',
+  'groundwork-packs',
+  'dust-and-leather',
+]);
 
 function DetailBlock({ card }: { card: ExperienceCard }) {
   const facts = programFacts[card.slug] ?? [];
