@@ -330,7 +330,7 @@ export default function KidsLessonsPage() {
         <section className="py-16 border-b border-cream-300">
           <div>
             <h2 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-10">MEET OUR KID-FRIENDLY HORSES</h2>
-            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Willow */}
               <div className="bg-cream-100 border border-cream-300 rounded-lg overflow-hidden">
                 <div className="aspect-[4/3] relative">
