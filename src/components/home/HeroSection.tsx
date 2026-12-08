@@ -23,12 +23,12 @@ export default function HeroSection() {
           For women who hold everything together
         </p>
         <h1 className="font-headline text-4xl md:text-6xl font-semibold text-stone-100 mb-6 leading-tight">
-          Something just for you. That asks nothing of you.
+          You never had to earn it.
         </h1>
         <p className="text-lg md:text-xl text-stone-300 mb-10 max-w-2xl mx-auto">
-          No performing. No producing. No taking care of anyone else for a few hours. A horse doesn&rsquo;t
-          need you to be anything — she responds to what&rsquo;s real. Come tired. This is rest, honesty, and
-          connection on your terms.
+          A horse meets you exactly where you are — not where you&rsquo;re supposed to be. Spend a few
+          hours with an animal who wants nothing from you except you, and find out what it feels like to be
+          enough, exactly as you are.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
@@ -45,7 +45,7 @@ export default function HeroSection() {
           </Link>
         </div>
         <p className="mt-6 text-sm text-stone-400">
-          No horse experience needed. You don&rsquo;t have to share anything, or be &ldquo;ready.&rdquo;
+          No horse experience needed. Ready or not, you&rsquo;re welcome exactly as you arrive.
         </p>
       </div>
 
