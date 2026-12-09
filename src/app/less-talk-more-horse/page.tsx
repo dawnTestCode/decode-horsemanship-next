@@ -312,6 +312,26 @@ export default function LessTalkMoreHorsePage() {
           </p>
         </section>
 
+        {/* For her */}
+        <section className="py-16 border-t border-cream-300">
+          <SectionTitle>
+            There&rsquo;s one for <span className="text-red-800">her, too.</span>
+          </SectionTitle>
+          <p className="text-lg text-stone-700 mb-8">
+            No Words is the women&rsquo;s side of this. 30 minutes, first one
+            free — 15 with a woman who&rsquo;s been there, 15 in the round pen
+            with a mustang mare. Therapy gave her the words for it. Here, she
+            won&rsquo;t need them.
+          </p>
+          <a
+            href="/no-words"
+            className="inline-flex items-center gap-2 px-8 py-3.5 border border-red-800/40 text-red-800 hover:border-red-800 font-medium rounded-lg transition-colors"
+          >
+            See No Words
+            <ArrowRight size={18} />
+          </a>
+        </section>
+
         {/* Fine print */}
         <footer className="border-t border-cream-300 pt-10 text-stone-500 text-sm">
           <p className="mb-3">

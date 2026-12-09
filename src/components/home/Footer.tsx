@@ -65,6 +65,11 @@ export default function Footer({ onSectionClick }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/no-words" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
+                  No Words
+                </Link>
+              </li>
+              <li>
                 <Link href="/no-reins" className="text-stone-500 hover:text-red-500 transition-colors text-sm">
                   No Reins
                 </Link>
