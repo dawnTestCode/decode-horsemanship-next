@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 const doors = [
+  { label: 'For Women', detail: 'No Words — first session free', href: '/no-words' },
   { label: 'For Men', detail: 'Less Talk, More Horse — first session free', href: '/less-talk-more-horse' },
   { label: 'For Teams', detail: 'Leadership & organizational change work', href: '/corporate' },
   { label: 'Kids & Families', detail: 'Lessons for ages 5–15, homeschool Thursdays', href: '/kids-lessons' },
-  { label: 'Lessons & Training', detail: 'Private lessons on our horses — plus lessons & training with your horse, at your barn.', href: '/lessons' },
 ];
 
 export default function AlsoHere() {

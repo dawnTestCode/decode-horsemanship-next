@@ -60,7 +60,11 @@ const programFacts: Record<string, Fact[]> = {
 };
 
 const groupMeta: { key: ExperienceGroup; heading: string; note?: string }[] = [
-  { key: 'women', heading: 'For women' },
+  {
+    key: 'women',
+    heading: 'For women',
+    note: 'One path, three depths: start free in 30 minutes, keep going in short sessions, then take the half-day.',
+  },
   {
     key: 'men',
     heading: 'For men',

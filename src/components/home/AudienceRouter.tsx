@@ -10,21 +10,21 @@ const doors = [
   },
   {
     title: 'I lead people.',
-    body: 'Horses make pressure, clarity, trust, and mixed signals visible fast. Build an experience for one leader, a leadership group, or a team that is ready for honest feedback.',
+    body: 'Horses make pressure, clarity, trust, and mixed signals visible fast — especially in the middle of change. Build an experience for one leader, a leadership group, or a team carrying a new structure, a difficult handoff, or an old way that’s over.',
     cta: 'Explore leadership work',
     href: '/corporate',
-  },
-  {
-    title: 'We’re in the middle of change.',
-    body: 'A new structure. A difficult handoff. A team that knows the old way is over but cannot see the new one yet. We’ll design the work around the change you are actually carrying.',
-    cta: 'Talk through the change',
-    href: '/corporate#inquiry',
   },
   {
     title: 'Horses have always been part of me.',
     body: 'Maybe you ride. Maybe you used to. Maybe the wanting never became a life. Come back without having to prove what you know or commit to becoming someone else.',
     cta: 'See horse-centered experiences',
     href: '/experiences#personal-experiences',
+  },
+  {
+    title: 'I’ve done the talking. I have the words for it.',
+    body: 'Good. Here, you won’t need them. A free 30 minutes in the round pen with a mustang mare and a woman who’s been there. Nothing asked of you.',
+    cta: 'See No Words',
+    href: '/no-words',
   },
   {
     title: 'I’m a man — and I’m not doing therapy-speak.',

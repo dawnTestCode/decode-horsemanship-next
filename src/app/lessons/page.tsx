@@ -501,7 +501,7 @@ export default function LessonsPage() {
         <section className="py-16 border-t border-cream-300">
           <h2 className="text-xs font-semibold tracking-[0.2em] text-red-800 mb-6">OTHER WAYS TO START</h2>
           <p className="text-lg text-stone-700 mb-8">
-            Not ready for lessons yet? <Link href="/no-reins" className="text-red-800 hover:text-red-900 transition-colors">No Reins</Link> is a single-day way to find out if this is for you — and the <Link href="/experiences" className="text-red-800 hover:text-red-900 transition-colors">experiences page</Link> has the rest of what happens at the farm.
+            Not ready for lessons yet? <Link href="/no-words" className="text-red-800 hover:text-red-900 transition-colors">No Words</Link> is a free 30 minutes to find out if this is for you — and <Link href="/no-reins" className="text-red-800 hover:text-red-900 transition-colors">No Reins</Link> is the half-day version.
           </p>
 
           {/* Farm Tour Option */}
