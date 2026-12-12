@@ -33,6 +33,11 @@ function formatPrice(cents: number): string {
   return `$${(cents / 100).toFixed(0)}`;
 }
 
+// Booking lives in Acuity (Dec 2026 migration). The Stay for the Fire
+// evening tier is chosen as an add-on during Acuity checkout.
+const BOOKING_URL =
+  "https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101476269";
+
 export const metadata: Metadata = {
   title: "Dust & Leather — A man's day at Decode Horsemanship",
   description:
@@ -324,12 +329,14 @@ export default async function DustAndLeatherPage() {
 
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10 opacity-0 animate-[fade-in_0.6s_ease-out_0.9s_forwards]">
-            <Link
-              href="/dust-and-leather/register"
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block font-mono-old uppercase tracking-[0.3em] text-sm bg-field hover:bg-field-deep text-bone px-8 py-4 transition-colors"
             >
               Hold a Spot
-            </Link>
+            </a>
             <a
               href="#the-day"
               className="inline-block font-mono-old uppercase tracking-[0.3em] text-sm border border-tobacco text-bone hover:bg-tobacco/20 px-8 py-4 transition-colors"
@@ -577,6 +584,9 @@ export default async function DustAndLeatherPage() {
           <p className="font-voice italic text-dust text-lg text-center mt-8">
             2 to 4 men per day. Private bookings only.
           </p>
+          <p className="font-voice italic text-dust text-lg text-center mt-3">
+            Stay for the Fire is added when you book — just choose it at checkout.
+          </p>
         </Container>
       </Section>
 
@@ -675,12 +685,14 @@ export default async function DustAndLeatherPage() {
               Pick a date, fill in the details, and lock in your spot.
             </p>
 
-            <Link
-              href="/dust-and-leather/register"
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-block font-mono-old uppercase tracking-[0.3em] text-sm bg-field hover:bg-field-deep text-bone px-10 py-5 transition-colors"
             >
               See Available Dates
-            </Link>
+            </a>
 
             <p className="font-voice italic text-dust text-base mt-6">
               Or text the horseman directly: (919) 244-2647

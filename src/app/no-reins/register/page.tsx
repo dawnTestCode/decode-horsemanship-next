@@ -628,7 +628,7 @@ function NoReinsRegisterForm() {
         />
 
         <Checkbox
-          label="I understand payment is due in full today and is non-refundable"
+          label="I understand payment is due in full today. Cancellation policy: full refund up to 14 days before the session; within 14 days, a credit toward a future session (good for one year); my seat is transferable to another person; and if Decode Horsemanship cancels, I choose a full refund or credit"
           checked={form.agreePayment}
           onChange={(v) => updateForm('agreePayment', v)}
         />

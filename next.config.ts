@@ -125,6 +125,22 @@ const nextConfig: NextConfig = {
         destination: '/kids-lessons/book',
         permanent: true,
       },
+      // Dec 2026: workshop booking moved to Acuity — the native register
+      // routes for Copper & Lace and Dust & Leather now redirect to their
+      // Acuity booking pages. No Reins keeps its native register for the
+      // Dec 19, 2026 session, so it is NOT redirected here.
+      {
+        source: '/copper-and-lace/register',
+        destination:
+          'https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101476233',
+        permanent: true,
+      },
+      {
+        source: '/dust-and-leather/register',
+        destination:
+          'https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101476269',
+        permanent: true,
+      },
     ];
   },
 };
