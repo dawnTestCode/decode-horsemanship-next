@@ -24,6 +24,9 @@ export const siteConfig = {
     // Less Talk, More Horse — UNtherapy (Free First Session) appointment type
     lessTalkFreeSessionUrl:
       'https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101023339',
+    // No Words — Free First Session appointment type
+    noWordsFreeSessionUrl:
+      'https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101346014',
   },
 
   // Business Hours

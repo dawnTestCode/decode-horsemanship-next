@@ -78,6 +78,23 @@ export const featuredEvents: FeaturedEvent[] = [
 export const experienceCards: ExperienceCard[] = [
   // ——— For women ———
   {
+    slug: 'no-words',
+    title: 'No Words',
+    audience: 'For women · Step 1',
+    description:
+      "Therapy gave you the words for it. Here, you won't need them. Work with a horse goes deeper than words can. A free first session: 15 minutes with a woman who's been there, then 15 in the round pen with a mustang mare. No story to tell. No explaining yourself.",
+    details: ['First session free', '30 minutes'],
+    href: '/no-words',
+    ctaLabel: 'Book your free session',
+    status: 'published',
+    group: 'women',
+    image: {
+      src: '/images/redesign/no-words.jpg',
+      objectPosition: 'center 45%',
+      alt: "A woman resting her head against a horse's neck, hand in its mane.",
+    },
+  },
+  {
     slug: 'no-reins',
     title: 'No Reins',
     audience: 'For women',
@@ -103,22 +120,6 @@ export const experienceCards: ExperienceCard[] = [
     status: 'published',
     group: 'women',
     image: { src: '/images/redesign/copper-braiding.jpg', objectPosition: 'center 30%' },
-  },
-  {
-    slug: 'no-words',
-    title: 'No Words',
-    audience: 'For women',
-    description:
-      "The women's counterpart to Less Talk, More Horse — currently in development.",
-    // In development: no price, no date, no booking CTA until Dawn launches it.
-    badge: 'In development',
-    status: 'published',
-    group: 'women',
-    image: {
-      src: '/images/redesign/no-words.jpg',
-      objectPosition: 'center 45%',
-      alt: "A woman resting her head against a horse's neck, hand in its mane.",
-    },
   },
   // ——— For men: the ladder ———
   {

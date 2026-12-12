@@ -16,6 +16,11 @@ const GROUNDWORK_PACKS_URL =
   'https://app.acuityscheduling.com/catalog.php?owner=39789893&category=Less+Talk%2C+More+Horse';
 
 const programFacts: Record<string, Fact[]> = {
+  'no-words': [
+    { label: 'First session', value: 'Free — 30 minutes, by appointment' },
+    { label: 'After the free one', value: '15s pack 4 × 15 min · $120 · 30s pack 4 × 30 min · $200' },
+    { label: 'The deep end', value: "No Reins, the half-day women's retreat" },
+  ],
   'no-reins': [
     { label: 'When', value: 'Third Saturday monthly, 10 AM–2 PM' },
     { label: 'Price', value: '$375' },
@@ -55,7 +60,11 @@ const programFacts: Record<string, Fact[]> = {
 };
 
 const groupMeta: { key: ExperienceGroup; heading: string; note?: string }[] = [
-  { key: 'women', heading: 'For women' },
+  {
+    key: 'women',
+    heading: 'For women',
+    note: 'One path, three depths: start free in 30 minutes, keep going in short sessions, then take the half-day.',
+  },
   {
     key: 'men',
     heading: 'For men',
@@ -75,7 +84,7 @@ type GlanceRow = {
 const glanceRows: GlanceRow[] = [
   { slug: 'no-reins', forWhom: 'Women', when: '3rd Saturday monthly', length: '10 AM–2 PM', price: '$375' },
   { slug: 'copper-and-lace', forWhom: 'Women', when: '2nd Saturday monthly', length: 'Full day, sunup–4:30', price: 'Day Pass $725 · Stay Till Moonrise $895' },
-  { slug: 'no-words', forWhom: 'Women', when: '—', length: '—', price: 'In development' },
+  { slug: 'no-words', forWhom: 'Women', when: 'By appointment', length: '30 minutes', price: 'First session free' },
   { slug: 'less-talk-more-horse', forWhom: 'Men', when: 'By appointment', length: '30 minutes', price: 'First session free' },
   { slug: 'groundwork-packs', forWhom: 'Men · Step 2', when: 'After your free session', length: '4 × 15 min or 4 × 30 min', price: '$120 / $200' },
   { slug: 'dust-and-leather', forWhom: 'Men', when: '1st Saturday monthly', length: 'Full day, sunup–4:30', price: 'Day Pass $725 · Stay for the Fire $895' },
@@ -86,6 +95,7 @@ const glanceRows: GlanceRow[] = [
 // page (stretched link, same pattern as the homepage grid), while the
 // card's own buttons stay independently clickable above it.
 const wholeCardLinkSlugs = new Set([
+  'no-words',
   'no-reins',
   'copper-and-lace',
   'less-talk-more-horse',
@@ -176,8 +186,8 @@ function DetailBlock({ card }: { card: ExperienceCard }) {
   );
 }
 
-// No Words keeps its teaser treatment exactly: photo, "In development" badge,
-// the counterpart line — no price, no date, no CTA.
+// Cards carrying a badge (e.g. "In development") keep the teaser treatment:
+// photo, badge, the description line — no price, no date, no CTA.
 function TeaserBlock({ card }: { card: ExperienceCard }) {
   return (
     <li className="max-w-xl">

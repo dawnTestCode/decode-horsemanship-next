@@ -142,7 +142,7 @@ export default function UpcomingDates() {
               </ul>
             )}
 
-            {/* Always-on rows: Less Talk (bookable weekly via Acuity) + cadence fallbacks */}
+            {/* Always-on rows: Less Talk + No Words (bookable weekly via Acuity) + cadence fallbacks */}
             <ul className="divide-y divide-cream-300 border border-cream-300 rounded-xl bg-cream-50 overflow-hidden">
               <li className="flex flex-col sm:flex-row sm:items-center gap-3 p-5">
                 <div className="flex-1">
@@ -154,6 +154,23 @@ export default function UpcomingDates() {
                 <p className="text-sm font-semibold text-stone-900">Free</p>
                 <a
                   href={siteConfig.acuity.lessTalkFreeSessionUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 bg-red-800 hover:bg-red-700 text-white font-medium rounded-lg transition-colors text-center text-sm"
+                >
+                  Book your free session
+                </a>
+              </li>
+              <li className="flex flex-col sm:flex-row sm:items-center gap-3 p-5">
+                <div className="flex-1">
+                  <p className="text-xs font-semibold uppercase tracking-[0.15em] text-red-800 mb-1">
+                    No Words — for women
+                  </p>
+                  <p className="text-sm text-stone-600">Free first session · 30 minutes · Sessions bookable weekly</p>
+                </div>
+                <p className="text-sm font-semibold text-stone-900">Free</p>
+                <a
+                  href={siteConfig.acuity.noWordsFreeSessionUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 bg-red-800 hover:bg-red-700 text-white font-medium rounded-lg transition-colors text-center text-sm"
