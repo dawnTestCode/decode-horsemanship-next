@@ -6,6 +6,19 @@ import Image from 'next/image';
 import { Calendar, Users, MapPin, Clock, ArrowRight } from 'lucide-react';
 import { usePrograms } from '@/hooks/usePrograms';
 
+// Booking split (Dec 2026 migration): sessions through Dec 2026 —
+// including Sat Dec 19, 2026 — still book through the native register
+// flow. Sessions from Jan 2027 on book through Acuity.
+const ACUITY_BOOKING_URL =
+  'https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101476177';
+
+const isAcuityDate = (startDate: string) => startDate >= '2027-01-01';
+
+const bookingHref = (startDate: string) =>
+  isAcuityDate(startDate)
+    ? ACUITY_BOOKING_URL
+    : `/no-reins/register?date=${startDate}`;
+
 export default function NoReinsPage() {
   // Support both slugs for backwards compatibility during migration
   const { loading, getProgram, formatDate, formatTime, getSpotsRemaining } = usePrograms([
@@ -132,13 +145,25 @@ export default function NoReinsPage() {
                   <p className="text-stone-500 text-sm">
                     Next retreat: <span className="text-stone-300">{formatDate(nextAvailableDate.start_date)}</span>
                   </p>
-                  <Link
-                    href={`/no-reins/register?date=${nextAvailableDate.start_date}`}
-                    className="inline-flex items-center gap-2 text-amber-600 hover:text-amber-500 font-medium text-sm transition-colors"
-                  >
-                    Reserve Your Spot
-                    <ArrowRight size={14} />
-                  </Link>
+                  {isAcuityDate(nextAvailableDate.start_date) ? (
+                    <a
+                      href={ACUITY_BOOKING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-amber-600 hover:text-amber-500 font-medium text-sm transition-colors"
+                    >
+                      Reserve Your Spot
+                      <ArrowRight size={14} />
+                    </a>
+                  ) : (
+                    <Link
+                      href={bookingHref(nextAvailableDate.start_date)}
+                      className="inline-flex items-center gap-2 text-amber-600 hover:text-amber-500 font-medium text-sm transition-colors"
+                    >
+                      Reserve Your Spot
+                      <ArrowRight size={14} />
+                    </Link>
+                  )}
                 </div>
               </div>
             )}
@@ -315,7 +340,7 @@ export default function NoReinsPage() {
                   },
                   {
                     q: "What if I need to cancel?",
-                    a: "Full refund if you cancel at least 7 days before your date. Inside that window, we'll move you to a different date once — no extra charge, no hoops. We know life happens.",
+                    a: "Full refund up to 14 days before your date. Inside 14 days, you'll get a credit toward a future session, good for one year — and your seat is always transferable to another person. If we have to cancel, you choose: a full refund or credit.",
                   },
                 ].map((faq, index) => (
                   <div key={index}>
@@ -398,14 +423,24 @@ export default function NoReinsPage() {
                             {isFull ? 'Full' : `${spotsRemaining} spots`}
                           </div>
                         </div>
-                        {!isFull && (
-                          <Link
-                            href={`/no-reins/register?date=${date.start_date}`}
-                            className="block w-full px-4 py-2.5 bg-amber-700 hover:bg-amber-600 text-white font-medium rounded-lg transition-colors text-center text-sm"
-                          >
-                            Reserve Your Spot
-                          </Link>
-                        )}
+                        {!isFull &&
+                          (isAcuityDate(date.start_date) ? (
+                            <a
+                              href={ACUITY_BOOKING_URL}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block w-full px-4 py-2.5 bg-amber-700 hover:bg-amber-600 text-white font-medium rounded-lg transition-colors text-center text-sm"
+                            >
+                              Reserve Your Spot
+                            </a>
+                          ) : (
+                            <Link
+                              href={bookingHref(date.start_date)}
+                              className="block w-full px-4 py-2.5 bg-amber-700 hover:bg-amber-600 text-white font-medium rounded-lg transition-colors text-center text-sm"
+                            >
+                              Reserve Your Spot
+                            </Link>
+                          ))}
                       </div>
                     );
                   })}
@@ -494,13 +529,25 @@ export default function NoReinsPage() {
                 No Reins · {formatShortDate(nextAvailableDate.start_date)} · $375
               </p>
             </div>
-            <Link
-              href={`/no-reins/register?date=${nextAvailableDate.start_date}`}
-              className="ml-4 flex-shrink-0 px-4 py-2 bg-amber-700 hover:bg-amber-600 text-white font-medium rounded-lg transition-colors text-sm flex items-center gap-1"
-            >
-              Reserve
-              <ArrowRight size={14} />
-            </Link>
+            {isAcuityDate(nextAvailableDate.start_date) ? (
+              <a
+                href={ACUITY_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-4 flex-shrink-0 px-4 py-2 bg-amber-700 hover:bg-amber-600 text-white font-medium rounded-lg transition-colors text-sm flex items-center gap-1"
+              >
+                Reserve
+                <ArrowRight size={14} />
+              </a>
+            ) : (
+              <Link
+                href={bookingHref(nextAvailableDate.start_date)}
+                className="ml-4 flex-shrink-0 px-4 py-2 bg-amber-700 hover:bg-amber-600 text-white font-medium rounded-lg transition-colors text-sm flex items-center gap-1"
+              >
+                Reserve
+                <ArrowRight size={14} />
+              </Link>
+            )}
           </div>
         </div>
       )}

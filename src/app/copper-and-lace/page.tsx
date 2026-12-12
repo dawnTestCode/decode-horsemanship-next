@@ -33,6 +33,11 @@ function formatPrice(cents: number): string {
   return (cents / 100).toFixed(0);
 }
 
+// Booking lives in Acuity (Dec 2026 migration). The Stay Till Moonrise
+// evening tier is chosen as an add-on during Acuity checkout.
+const BOOKING_URL =
+  "https://app.acuityscheduling.com/schedule.php?owner=39789893&appointmentType=101476233";
+
 export const metadata: Metadata = {
   title: "Copper & Lace — A woman's day at Decode Horsemanship",
   description:
@@ -348,8 +353,19 @@ function Button({
       ? "bg-red-800 text-white border border-red-800 hover:bg-red-900 hover:-translate-y-px"
       : "bg-transparent text-red-800 border border-red-800/40 hover:border-red-800";
 
+  const classes = `${baseClass} ${variantClass} ${className}`;
+
+  // External links (e.g. Acuity booking) open in a new tab
+  if (href.startsWith("http")) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <Link href={href} className={`${baseClass} ${variantClass} ${className}`}>
+    <Link href={href} className={classes}>
       {children}
     </Link>
   );
@@ -646,6 +662,9 @@ export default async function CopperAndLacePage() {
               highlight
             />
           </div>
+          <p className="text-center mt-[22px] text-stone-500 text-[13px] tracking-[0.06em] uppercase">
+            Stay Till Moonrise is added when you book — just choose it at checkout.
+          </p>
         </Wrap>
       </section>
 
@@ -735,7 +754,7 @@ export default async function CopperAndLacePage() {
         <p className="text-stone-600 mb-9">
           Pick a date, fill in the details, and lock in your spot.
         </p>
-        <Button href="/copper-and-lace/register">See Available Dates</Button>
+        <Button href={BOOKING_URL}>See Available Dates</Button>
         <div className="mt-[22px] text-sm text-stone-600">
           Or text the horsewoman directly:{" "}
           <a
