@@ -267,33 +267,36 @@ export default function VolunteerPage() {
       </header>
 
       {isAuthenticated && (
-        <div className="bg-red-900/40 border-b border-red-900/60 px-4 py-2 text-center">
-          <p className="text-sm text-stone-200">
-            Barn Manager: Dawn Code — Call or Text{' '}
-            <a
-              href="tel:7575616007"
-              className="font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
-            >
-              757-561-6007
-            </a>
-          </p>
-          <p className="text-sm text-stone-200">
-            Vet — Triangle Equine (Dr. Sally Vivrette):{' '}
-            <a
-              href="tel:9194606300"
-              className="font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
-            >
-              (919) 460-6300
-            </a>
-            {' · '}
-            Farrier — Greg Brittenham:{' '}
-            <a
-              href="tel:9192640948"
-              className="font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
-            >
-              (919) 264-0948
-            </a>
-          </p>
+        <div className="bg-red-900/40 border-b border-red-900/60 px-4 py-2">
+          <div className="flex flex-col items-center gap-1 text-center sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6">
+            <p className="max-w-full text-sm text-stone-200">
+              Barn Manager: Dawn Code — Call or Text{' '}
+              <a
+                href="tel:7575616007"
+                className="inline-block py-1 font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
+              >
+                757-561-6007
+              </a>
+            </p>
+            <p className="max-w-full text-sm text-stone-200">
+              Vet — Triangle Equine (Dr. Sally Vivrette):{' '}
+              <a
+                href="tel:9194606300"
+                className="inline-block py-1 font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
+              >
+                (919) 460-6300
+              </a>
+            </p>
+            <p className="max-w-full text-sm text-stone-200">
+              Farrier — Greg Brittenham:{' '}
+              <a
+                href="tel:9192640948"
+                className="inline-block py-1 font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
+              >
+                (919) 264-0948
+              </a>
+            </p>
+          </div>
         </div>
       )}
 
@@ -324,24 +327,24 @@ export default function VolunteerPage() {
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-stone-800">
-                        <th className="px-4 py-3 text-left text-sm font-medium text-stone-400">Field</th>
-                        <th className="px-4 py-3 text-left text-sm font-medium text-stone-400">Horses</th>
-                        <th className="px-4 py-3 text-left text-sm font-medium text-stone-400">Notes</th>
+                        <th className="px-2 py-2 sm:px-4 sm:py-3 text-left text-sm font-medium text-stone-400">Field</th>
+                        <th className="px-2 py-2 sm:px-4 sm:py-3 text-left text-sm font-medium text-stone-400">Horses</th>
+                        <th className="px-2 py-2 sm:px-4 sm:py-3 text-left text-sm font-medium text-stone-400">Notes</th>
                       </tr>
                     </thead>
                     <tbody>
                       {fieldAssignments.map((field) => (
                         <tr key={field.id} className="border-b border-stone-800/50 last:border-0">
-                          <td className="px-4 py-3 text-stone-200 font-medium whitespace-nowrap">
+                          <td className="px-2 py-2 sm:px-4 sm:py-3 text-stone-200 font-medium">
                             {field.field_name}
                           </td>
-                          <td className="px-4 py-3 text-stone-300">
+                          <td className="px-2 py-2 sm:px-4 sm:py-3 text-stone-300">
                             {field.horse_names.length > 0 ? (
                               <div className="flex flex-wrap gap-1">
                                 {field.horse_names.map((name, idx) => (
                                   <span
                                     key={idx}
-                                    className="px-2 py-0.5 bg-stone-800 rounded text-sm"
+                                    className="px-2 py-0.5 bg-stone-800 rounded text-xs sm:text-sm whitespace-nowrap"
                                   >
                                     {name}
                                   </span>
@@ -351,7 +354,7 @@ export default function VolunteerPage() {
                               <span className="text-stone-500 text-sm italic">Empty</span>
                             )}
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-2 py-2 sm:px-4 sm:py-3">
                             {field.notes ? (
                               <div className="flex items-center gap-2 text-yellow-500 text-sm">
                                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
