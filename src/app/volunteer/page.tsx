@@ -266,6 +266,20 @@ export default function VolunteerPage() {
         </div>
       </header>
 
+      {isAuthenticated && (
+        <div className="bg-red-900/40 border-b border-red-900/60 px-4 py-2 text-center">
+          <p className="text-sm text-stone-200">
+            Barn Manager: Dawn Code — Call or Text{' '}
+            <a
+              href="tel:7575616007"
+              className="font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
+            >
+              757-561-6007
+            </a>
+          </p>
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="min-h-[calc(100vh-73px)]">
         {!isAuthenticated ? (
