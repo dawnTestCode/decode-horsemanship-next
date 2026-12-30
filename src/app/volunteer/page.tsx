@@ -277,6 +277,23 @@ export default function VolunteerPage() {
               757-561-6007
             </a>
           </p>
+          <p className="text-sm text-stone-200">
+            Vet — Triangle Equine (Dr. Sally Vivrette):{' '}
+            <a
+              href="tel:9194606300"
+              className="font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
+            >
+              (919) 460-6300
+            </a>
+            {' · '}
+            Farrier — Greg Brittenham:{' '}
+            <a
+              href="tel:9192640948"
+              className="font-semibold text-white underline decoration-red-500 underline-offset-2 hover:text-red-300"
+            >
+              (919) 264-0948
+            </a>
+          </p>
         </div>
       )}
 
