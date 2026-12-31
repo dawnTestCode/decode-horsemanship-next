@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { X, Plus, Edit2, Trash2, Eye, EyeOff, Loader2, Search, ArrowLeft, LogOut, Settings, Key, MessageSquare, Image, Video, Play, GripVertical, Users, MapPin, FileText, Utensils, Calendar, Sparkles, Fence } from 'lucide-react';
+import { X, Plus, Edit2, Trash2, Eye, EyeOff, Loader2, Search, ArrowLeft, LogOut, Settings, Key, MessageSquare, Image, Video, Play, GripVertical, Users, MapPin, FileText, Utensils, Calendar, Sparkles, Fence, LayoutDashboard, MoreHorizontal, Tag } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import HorseForm, { HorseData } from '@/components/admin/HorseForm';
 import GalleryForm, { GalleryItem } from '@/components/admin/GalleryForm';
@@ -10,7 +10,6 @@ import AdminLogin from '@/components/admin/AdminLogin';
 import PasswordChangeForm from '@/components/admin/PasswordChangeForm';
 import InquiriesPanel from '@/components/admin/InquiriesPanel';
 import VolunteerContentForm from '@/components/admin/VolunteerContentForm';
-import ProgramImageForm, { ProgramImage } from '@/components/admin/ProgramImageForm';
 import FieldAssignmentsEditor from '@/components/admin/FieldAssignmentsEditor';
 import ProgramDatesEditor from '@/components/admin/ProgramDatesEditor';
 import ProgramsEditor from '@/components/admin/ProgramsEditor';
@@ -33,6 +32,8 @@ interface VolunteerContent {
   is_visible: boolean;
   sort_order: number;
 }
+
+type AdminTab = 'overview' | 'horses' | 'gallery' | 'volunteers' | 'programs' | 'calendar';
 
 
 // Sub-component for unified Programs tab with program selector
@@ -202,10 +203,13 @@ export default function AdminPage() {
   
   // Inquiries panel
   const [showInquiries, setShowInquiries] = useState(false);
+
+  // Mobile 'More' bottom sheet
+  const [showMoreSheet, setShowMoreSheet] = useState(false);
   const [unreadInquiriesCount, setUnreadInquiriesCount] = useState(0);
 
-  // Admin tabs (removed separate 'groundwork' and 'summercamp' - now unified under 'programs')
-  const [activeTab, setActiveTab] = useState<'horses' | 'gallery' | 'volunteers' | 'eal' | 'programs' | 'calendar'>('horses');
+  // Admin sections (sidebar navigation; 'groundwork'/'summercamp' are unified under 'programs')
+  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
 
   // Gallery state
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
@@ -222,12 +226,6 @@ export default function AdminPage() {
   const [editingVolunteerItem, setEditingVolunteerItem] = useState<VolunteerContent | null>(null);
   const [savingVolunteer, setSavingVolunteer] = useState(false);
   const [showFieldAssignments, setShowFieldAssignments] = useState(false);
-
-  // Program Images state
-  const [programImages, setProgramImages] = useState<ProgramImage[]>([]);
-  const [loadingProgramImages, setLoadingProgramImages] = useState(true);
-  const [showProgramImageForm, setShowProgramImageForm] = useState(false);
-  const [editingProgramImage, setEditingProgramImage] = useState<ProgramImage | null>(null);
 
   // Check for existing session on mount
   useEffect(() => {
@@ -388,31 +386,11 @@ export default function AdminPage() {
     }
   };
 
-  // Fetch program images
-  const fetchProgramImages = async () => {
-    setLoadingProgramImages(true);
-    try {
-      // Table is still named eal_images in database
-      const { data, error } = await supabase
-        .from('eal_images')
-        .select('*')
-        .order('title', { ascending: true });
-
-      if (error) throw error;
-      setProgramImages(data || []);
-    } catch (err: any) {
-      console.error('Error fetching program images:', err);
-    } finally {
-      setLoadingProgramImages(false);
-    }
-  };
-
   useEffect(() => {
     fetchHorses();
     fetchGallery();
     fetchUnreadCount();
     fetchVolunteerContent();
-    fetchProgramImages();
   }, []);
 
 
@@ -663,6 +641,44 @@ export default function AdminPage() {
     }
   };
 
+  // Derived counts for the Overview dashboard and nav badges
+  const availableHorses = horses.filter(h => h.status === 'available').length;
+  const hiddenHorses = horses.filter(h => !h.show_in_listing).length;
+  const liveGalleryItems = galleryItems.filter(i => i.show_in_gallery).length;
+  const hiddenGalleryItems = galleryItems.filter(i => !i.show_in_gallery).length;
+  const hiddenVolunteerSections = volunteerContent.filter(i => !i.is_visible).length;
+  const needsAttentionCount =
+    (unreadInquiriesCount > 0 ? 1 : 0) +
+    (hiddenHorses > 0 ? 1 : 0) +
+    (hiddenGalleryItems > 0 ? 1 : 0) +
+    (hiddenVolunteerSections > 0 ? 1 : 0);
+
+  // Sidebar navigation button (desktop)
+  const NavButton = ({ tab, icon, label, badge }: { tab: AdminTab; icon: React.ReactNode; label: string; badge?: number }) => (
+    <button
+      onClick={() => setActiveTab(tab)}
+      className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+        activeTab === tab
+          ? 'bg-red-700 text-white'
+          : 'text-stone-400 hover:bg-stone-800 hover:text-stone-100'
+      }`}
+    >
+      {icon}
+      <span className="flex-1 text-left">{label}</span>
+      {badge !== undefined && badge > 0 && (
+        <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+          activeTab === tab ? 'bg-black/30 text-white' : 'bg-red-600 text-white'
+        }`}>
+          {badge > 99 ? '99+' : badge}
+        </span>
+      )}
+    </button>
+  );
+
+  const navGroupLabel = (text: string) => (
+    <p className="px-3 pb-1 pt-4 text-[11px] font-bold uppercase tracking-widest text-stone-600">{text}</p>
+  );
+
   // Show loading state while checking authentication
   if (authLoading) {
     return (
@@ -704,180 +720,337 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black overflow-y-auto">
-      {/* Header */}
-      <div className="sticky top-0 bg-stone-900 border-b border-stone-700 z-20">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="p-2 hover:bg-stone-800 rounded-lg transition-colors flex items-center gap-2 text-stone-400 hover:text-stone-200"
-            >
-              <ArrowLeft size={20} />
-              <span className="hidden sm:inline">Back to Site</span>
-            </Link>
-            <h1 className="text-xl font-bold text-stone-100">Admin Panel</h1>
+    <div className="min-h-screen bg-black text-stone-200 md:flex">
+      {/* Desktop Sidebar */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-stone-800 bg-stone-950 md:flex">
+        <div className="border-b border-stone-800 px-5 py-5">
+          <div className="text-xl font-black tracking-wide text-stone-100">
+            DE<span className="text-red-600">CODE</span>
           </div>
-          <div className="flex items-center gap-2">
-            {/* Inquiries Button */}
-            <button
-              onClick={() => setShowInquiries(true)}
-              className="relative p-2 hover:bg-stone-800 text-stone-400 hover:text-stone-200 rounded-lg transition-colors"
-              title="View Inquiries"
-            >
-              <MessageSquare size={20} />
-              {unreadInquiriesCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-600 text-white text-xs font-bold rounded-full flex items-center justify-center">
-                  {unreadInquiriesCount > 9 ? '9+' : unreadInquiriesCount}
-                </span>
-              )}
-            </button>
-            
-            {/* Settings Dropdown */}
-            <div className="relative">
+          <div className="mt-0.5 text-xs text-stone-500">Horsemanship &middot; Admin</div>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto px-3 py-4">
+          <NavButton tab="overview" icon={<LayoutDashboard size={18} />} label="Overview" />
+          {navGroupLabel('Content')}
+          <NavButton tab="horses" icon={<Tag size={18} />} label="Horses" badge={horses.length} />
+          <NavButton tab="gallery" icon={<Image size={18} />} label="Gallery" badge={galleryItems.length} />
+          {navGroupLabel('Programs & Dates')}
+          <NavButton tab="programs" icon={<Sparkles size={18} />} label="Programs" />
+          <NavButton tab="calendar" icon={<Calendar size={18} />} label="Calendar" />
+          {navGroupLabel('People')}
+          <NavButton tab="volunteers" icon={<Users size={18} />} label="Volunteers" />
+          <button
+            onClick={() => setShowInquiries(true)}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-100"
+          >
+            <MessageSquare size={18} />
+            <span className="flex-1 text-left">Inquiries</span>
+            {unreadInquiriesCount > 0 && (
+              <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
+                {unreadInquiriesCount > 99 ? '99+' : unreadInquiriesCount}
+              </span>
+            )}
+          </button>
+        </nav>
+
+        <div className="space-y-1 border-t border-stone-800 p-3">
+          <button
+            onClick={() => setShowPasswordChange(true)}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-100"
+          >
+            <Key size={18} />
+            <span className="flex-1 text-left">Change Password</span>
+          </button>
+          <Link
+            href="/"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-100"
+          >
+            <ArrowLeft size={18} />
+            <span className="flex-1 text-left">Back to Site</span>
+          </Link>
+          <button
+            onClick={handleLogout}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-400 transition-colors hover:bg-stone-800"
+          >
+            <LogOut size={18} />
+            <span className="flex-1 text-left">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main column */}
+      <main className="min-w-0 flex-1">
+        {/* Mobile Header */}
+        <div className="sticky top-0 z-30 border-b border-stone-800 bg-stone-950/95 backdrop-blur md:hidden">
+          <div className="flex items-center justify-between px-4 py-3">
+            <div>
+              <div className="text-lg font-black leading-none tracking-wide text-stone-100">
+                DE<span className="text-red-600">CODE</span>
+              </div>
+              <div className="mt-1 text-[11px] leading-none text-stone-500">Horsemanship &middot; Admin</div>
+            </div>
+            <div className="flex items-center gap-1">
               <button
-                onClick={() => setShowSettingsMenu(!showSettingsMenu)}
-                className="p-2 hover:bg-stone-800 text-stone-400 hover:text-stone-200 rounded-lg transition-colors"
-                title="Settings"
+                onClick={() => setShowInquiries(true)}
+                className="relative rounded-lg p-2.5 text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-200"
+                title="View Inquiries"
               >
-                <Settings size={20} />
+                <MessageSquare size={20} />
+                {unreadInquiriesCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-[11px] font-bold text-white">
+                    {unreadInquiriesCount > 9 ? '9+' : unreadInquiriesCount}
+                  </span>
+                )}
               </button>
-              
-              {showSettingsMenu && (
-                <>
-                  {/* Backdrop to close menu */}
-                  <div 
-                    className="fixed inset-0 z-10" 
-                    onClick={() => setShowSettingsMenu(false)}
-                  />
-                  
-                  {/* Dropdown Menu */}
-                  <div className="absolute right-0 mt-2 w-56 bg-stone-800 border border-stone-700 rounded-lg shadow-xl z-20 overflow-hidden">
+              <div className="relative">
+                <button
+                  onClick={() => setShowSettingsMenu(!showSettingsMenu)}
+                  className="rounded-lg p-2.5 text-stone-400 transition-colors hover:bg-stone-800 hover:text-stone-200"
+                  title="Settings"
+                >
+                  <Settings size={20} />
+                </button>
+                {showSettingsMenu && (
+                  <>
+                    <div className="fixed inset-0 z-10" onClick={() => setShowSettingsMenu(false)} />
+                    <div className="absolute right-0 z-20 mt-2 w-56 overflow-hidden rounded-lg border border-stone-700 bg-stone-800 shadow-xl">
+                      <button
+                        onClick={() => { setShowPasswordChange(true); setShowSettingsMenu(false); }}
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-stone-200 transition-colors hover:bg-stone-700"
+                      >
+                        <Key size={18} className="text-stone-400" />
+                        Change Password
+                      </button>
+                      <div className="border-t border-stone-700" />
+                      <Link
+                        href="/"
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-stone-200 transition-colors hover:bg-stone-700"
+                      >
+                        <ArrowLeft size={18} className="text-stone-400" />
+                        Back to Site
+                      </Link>
+                      <div className="border-t border-stone-700" />
+                      <button
+                        onClick={() => { handleLogout(); setShowSettingsMenu(false); }}
+                        className="flex w-full items-center gap-3 px-4 py-3 text-left text-red-400 transition-colors hover:bg-stone-700"
+                      >
+                        <LogOut size={18} />
+                        Logout
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Page Content */}
+        <div className="mx-auto w-full max-w-6xl px-4 py-6 pb-28 md:px-8 md:pb-10">
+        {/* Overview Tab Content */}
+        {activeTab === 'overview' && (
+          <>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-stone-100">Overview</h2>
+              <p className="text-sm text-stone-500">
+                {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} &middot; Here&rsquo;s what&rsquo;s happening at the farm.
+              </p>
+            </div>
+
+            {/* Stat Cards */}
+            <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              <button
+                onClick={() => setShowInquiries(true)}
+                className="rounded-xl border border-stone-800 bg-stone-900/50 p-4 text-left transition-colors hover:border-red-800"
+              >
+                <div className="mb-2 flex items-center gap-2 text-stone-500">
+                  <MessageSquare size={16} />
+                  <span className="text-sm">Unread inquiries</span>
+                </div>
+                <div className="text-3xl font-bold text-red-500">{unreadInquiriesCount}</div>
+                <div className="mt-1 text-sm text-stone-500">Tap to open the inbox</div>
+              </button>
+              <button
+                onClick={() => setActiveTab('horses')}
+                className="rounded-xl border border-stone-800 bg-stone-900/50 p-4 text-left transition-colors hover:border-stone-600"
+              >
+                <div className="mb-2 flex items-center gap-2 text-stone-500">
+                  <Tag size={16} />
+                  <span className="text-sm">Horses available</span>
+                </div>
+                <div className="text-3xl font-bold text-green-500">{availableHorses}</div>
+                <div className="mt-1 text-sm text-stone-500">of {horses.length} in the panel</div>
+              </button>
+              <button
+                onClick={() => setActiveTab('gallery')}
+                className="rounded-xl border border-stone-800 bg-stone-900/50 p-4 text-left transition-colors hover:border-stone-600"
+              >
+                <div className="mb-2 flex items-center gap-2 text-stone-500">
+                  <Image size={16} />
+                  <span className="text-sm">Gallery items live</span>
+                </div>
+                <div className="text-3xl font-bold text-stone-100">{liveGalleryItems}</div>
+                <div className="mt-1 text-sm text-stone-500">of {galleryItems.length} total</div>
+              </button>
+              <button
+                onClick={() => setActiveTab('volunteers')}
+                className="rounded-xl border border-stone-800 bg-stone-900/50 p-4 text-left transition-colors hover:border-stone-600"
+              >
+                <div className="mb-2 flex items-center gap-2 text-stone-500">
+                  <FileText size={16} />
+                  <span className="text-sm">Volunteer sections</span>
+                </div>
+                <div className="text-3xl font-bold text-stone-100">
+                  {volunteerContent.filter(i => i.is_visible).length}
+                  <span className="text-lg text-stone-500"> / {volunteerContent.length}</span>
+                </div>
+                <div className="mt-1 text-sm text-stone-500">visible in the portal</div>
+              </button>
+            </div>
+
+            {/* Needs Attention */}
+            <div className="mb-6 rounded-xl border border-stone-800 bg-stone-900/50 p-4">
+              <h3 className="mb-3 font-semibold text-stone-100">Needs attention</h3>
+              {needsAttentionCount === 0 ? (
+                <p className="text-sm text-stone-400">All clear — no unread inquiries and nothing hidden.</p>
+              ) : (
+                <div className="space-y-2">
+                  {unreadInquiriesCount > 0 && (
                     <button
-                      onClick={() => {
-                        setShowPasswordChange(true);
-                        setShowSettingsMenu(false);
-                      }}
-                      className="w-full px-4 py-3 text-left text-stone-200 hover:bg-stone-700 transition-colors flex items-center gap-3"
+                      onClick={() => setShowInquiries(true)}
+                      className="flex w-full items-center justify-between rounded-lg bg-stone-800/60 px-4 py-3 text-left transition-colors hover:bg-stone-800"
                     >
-                      <Key size={18} className="text-stone-400" />
-                      Change Password
+                      <span className="text-sm text-stone-200">
+                        <strong className="text-red-400">{unreadInquiriesCount}</strong> unread {unreadInquiriesCount === 1 ? 'inquiry' : 'inquiries'}
+                      </span>
+                      <span className="text-sm font-medium text-red-400">Open inbox</span>
                     </button>
-                    <div className="border-t border-stone-700" />
+                  )}
+                  {hiddenHorses > 0 && (
                     <button
-                      onClick={() => {
-                        handleLogout();
-                        setShowSettingsMenu(false);
-                      }}
-                      className="w-full px-4 py-3 text-left text-red-400 hover:bg-stone-700 transition-colors flex items-center gap-3"
+                      onClick={() => setActiveTab('horses')}
+                      className="flex w-full items-center justify-between rounded-lg bg-stone-800/60 px-4 py-3 text-left transition-colors hover:bg-stone-800"
                     >
-                      <LogOut size={18} />
-                      Logout
+                      <span className="text-sm text-stone-200">
+                        <strong className="text-yellow-400">{hiddenHorses}</strong> {hiddenHorses === 1 ? 'horse' : 'horses'} hidden from the listing
+                      </span>
+                      <span className="text-sm font-medium text-stone-300">Review</span>
                     </button>
-                  </div>
-                </>
+                  )}
+                  {hiddenGalleryItems > 0 && (
+                    <button
+                      onClick={() => setActiveTab('gallery')}
+                      className="flex w-full items-center justify-between rounded-lg bg-stone-800/60 px-4 py-3 text-left transition-colors hover:bg-stone-800"
+                    >
+                      <span className="text-sm text-stone-200">
+                        <strong className="text-yellow-400">{hiddenGalleryItems}</strong> gallery {hiddenGalleryItems === 1 ? 'item' : 'items'} hidden
+                      </span>
+                      <span className="text-sm font-medium text-stone-300">Review</span>
+                    </button>
+                  )}
+                  {hiddenVolunteerSections > 0 && (
+                    <button
+                      onClick={() => setActiveTab('volunteers')}
+                      className="flex w-full items-center justify-between rounded-lg bg-stone-800/60 px-4 py-3 text-left transition-colors hover:bg-stone-800"
+                    >
+                      <span className="text-sm text-stone-200">
+                        <strong className="text-yellow-400">{hiddenVolunteerSections}</strong> volunteer {hiddenVolunteerSections === 1 ? 'section' : 'sections'} hidden
+                      </span>
+                      <span className="text-sm font-medium text-stone-300">Review</span>
+                    </button>
+                  )}
+                </div>
               )}
             </div>
-            
-            {activeTab === 'horses' && (
-              <button
-                onClick={() => { setEditingHorse(null); setShowForm(true); }}
-                className="px-4 py-2 bg-red-700 hover:bg-red-600 text-white font-semibold rounded-lg transition-colors flex items-center gap-2"
-              >
-                <Plus size={20} />
-                <span className="hidden sm:inline">Add Horse</span>
-              </button>
-            )}
-            {activeTab === 'gallery' && (
-              <button
-                onClick={() => { setEditingGalleryItem(null); setShowGalleryForm(true); }}
-                className="px-4 py-2 bg-red-700 hover:bg-red-600 text-white font-semibold rounded-lg transition-colors flex items-center gap-2"
-              >
-                <Plus size={20} />
-                <span className="hidden sm:inline">Add to Gallery</span>
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-6">
-        {/* Tabs */}
-        <div className="flex gap-2 mb-6">
-          <button
-            onClick={() => setActiveTab('horses')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
-              activeTab === 'horses'
-                ? 'bg-red-700 text-white'
-                : 'bg-stone-800 text-stone-400 hover:bg-stone-700 hover:text-stone-200'
-            }`}
-          >
-            <span>Horses</span>
-            <span className="px-2 py-0.5 bg-black/20 rounded text-sm">{horses.length}</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('gallery')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
-              activeTab === 'gallery'
-                ? 'bg-red-700 text-white'
-                : 'bg-stone-800 text-stone-400 hover:bg-stone-700 hover:text-stone-200'
-            }`}
-          >
-            <Image size={18} />
-            <span>Gallery</span>
-            <span className="px-2 py-0.5 bg-black/20 rounded text-sm">{galleryItems.length}</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('volunteers')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
-              activeTab === 'volunteers'
-                ? 'bg-green-700 text-white'
-                : 'bg-stone-800 text-stone-400 hover:bg-stone-700 hover:text-stone-200'
-            }`}
-          >
-            <Users size={18} />
-            <span>Volunteers</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('eal')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
-              activeTab === 'eal'
-                ? 'bg-purple-700 text-white'
-                : 'bg-stone-800 text-stone-400 hover:bg-stone-700 hover:text-stone-200'
-            }`}
-          >
-            <Sparkles size={18} />
-            <span>Program Images</span>
-            <span className="px-2 py-0.5 bg-black/20 rounded text-sm">{programImages.filter(i => i.image_url).length}/{programImages.length}</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('programs')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
-              activeTab === 'programs'
-                ? 'bg-blue-700 text-white'
-                : 'bg-stone-800 text-stone-400 hover:bg-stone-700 hover:text-stone-200'
-            }`}
-          >
-            <Calendar size={18} />
-            <span>Programs</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('calendar')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
-              activeTab === 'calendar'
-                ? 'bg-indigo-700 text-white'
-                : 'bg-stone-800 text-stone-400 hover:bg-stone-700 hover:text-stone-200'
-            }`}
-          >
-            <Calendar size={18} />
-            <span>Calendar</span>
-          </button>
-        </div>
+            {/* Quick Actions */}
+            <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              <button
+                onClick={() => { setActiveTab('horses'); setEditingHorse(null); setShowForm(true); }}
+                className="flex items-center justify-center gap-2 rounded-xl bg-red-700 px-4 py-3.5 font-semibold text-white transition-colors hover:bg-red-600"
+              >
+                <Plus size={18} /> Add Horse
+              </button>
+              <button
+                onClick={() => { setActiveTab('gallery'); setEditingGalleryItem(null); setShowGalleryForm(true); }}
+                className="flex items-center justify-center gap-2 rounded-xl bg-stone-800 px-4 py-3.5 font-semibold text-stone-100 transition-colors hover:bg-stone-700"
+              >
+                <Plus size={18} /> Add to Gallery
+              </button>
+              <button
+                onClick={() => setActiveTab('calendar')}
+                className="flex items-center justify-center gap-2 rounded-xl bg-stone-800 px-4 py-3.5 font-semibold text-stone-100 transition-colors hover:bg-stone-700"
+              >
+                <Calendar size={18} /> View Calendar
+              </button>
+              <button
+                onClick={() => { setActiveTab('volunteers'); setShowFieldAssignments(true); }}
+                className="flex items-center justify-center gap-2 rounded-xl bg-stone-800 px-4 py-3.5 font-semibold text-stone-100 transition-colors hover:bg-stone-700"
+              >
+                <Fence size={18} /> Field Assignments
+              </button>
+            </div>
+
+            {/* Horses at a glance */}
+            <div className="rounded-xl border border-stone-800 bg-stone-900/50 p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="font-semibold text-stone-100">Horses at a glance</h3>
+                <button onClick={() => setActiveTab('horses')} className="text-sm font-medium text-red-400 hover:text-red-300">
+                  See all
+                </button>
+              </div>
+              {loading ? (
+                <div className="flex items-center justify-center py-8">
+                  <Loader2 className="animate-spin text-red-500" size={28} />
+                </div>
+              ) : horses.length === 0 ? (
+                <p className="text-sm text-stone-500">No horses added yet.</p>
+              ) : (
+                <div className="divide-y divide-stone-800">
+                  {horses.slice(0, 5).map((horse) => (
+                    <button
+                      key={horse.id}
+                      onClick={() => setActiveTab('horses')}
+                      className="flex w-full items-center gap-3 py-3 text-left"
+                    >
+                      <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-stone-800">
+                        {horse.photos && horse.photos.length > 0 ? (
+                          <img src={horse.photos[0]} alt={horse.name} className="h-full w-full object-cover" />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-[10px] text-stone-600">No Photo</div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate font-medium text-stone-100">{horse.name}</div>
+                        <div className="truncate text-sm text-stone-500">{horse.breed} &middot; {formatPrice(horse.price)}</div>
+                      </div>
+                      <span className={`rounded px-2 py-1 text-xs capitalize ${getStatusBadge(horse.status)}`}>
+                        {horse.status}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </>
+        )}
 
         {/* Horses Tab Content */}
         {activeTab === 'horses' && (
           <>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-bold text-stone-100">Horses</h2>
+                <p className="text-sm text-stone-500">Horses in the panel and on the public listing.</p>
+              </div>
+              <button
+                onClick={() => { setEditingHorse(null); setShowForm(true); }}
+                className="flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-red-600"
+              >
+                <Plus size={18} /> Add Horse
+              </button>
+            </div>
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-stone-900/50 border border-stone-800 rounded-lg p-4">
@@ -1072,6 +1245,18 @@ export default function AdminPage() {
         {/* Gallery Tab Content */}
         {activeTab === 'gallery' && (
           <>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-bold text-stone-100">Gallery</h2>
+                <p className="text-sm text-stone-500">Photos and videos on the public gallery. Drag to reorder.</p>
+              </div>
+              <button
+                onClick={() => { setEditingGalleryItem(null); setShowGalleryForm(true); }}
+                className="flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 font-semibold text-white transition-colors hover:bg-red-600"
+              >
+                <Plus size={18} /> Add to Gallery
+              </button>
+            </div>
             {/* Gallery Stats */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
               <div className="bg-stone-900/50 border border-stone-800 rounded-lg p-4">
@@ -1214,6 +1399,10 @@ export default function AdminPage() {
         {/* Volunteers Tab Content */}
         {activeTab === 'volunteers' && (
           <>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-stone-100">Volunteers</h2>
+              <p className="text-sm text-stone-500">Volunteer portal sections and field assignments.</p>
+            </div>
             {/* Volunteer Stats */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
               <div className="bg-stone-900/50 border border-stone-800 rounded-lg p-4">
@@ -1331,127 +1520,126 @@ export default function AdminPage() {
           </>
         )}
 
-        {/* Program Images Tab Content */}
-        {activeTab === 'eal' && (
-          <>
-            {/* Program Images Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-stone-900/50 border border-stone-800 rounded-lg p-4">
-                <div className="text-2xl font-bold text-stone-100">{programImages.length}</div>
-                <div className="text-stone-500 text-sm">Total Slots</div>
-              </div>
-              <div className="bg-stone-900/50 border border-stone-800 rounded-lg p-4">
-                <div className="text-2xl font-bold text-green-500">
-                  {programImages.filter(i => i.image_url).length}
-                </div>
-                <div className="text-stone-500 text-sm">Uploaded</div>
-              </div>
-              <div className="bg-stone-900/50 border border-stone-800 rounded-lg p-4">
-                <div className="text-2xl font-bold text-yellow-500">
-                  {programImages.filter(i => !i.image_url).length}
-                </div>
-                <div className="text-stone-500 text-sm">Missing</div>
-              </div>
-            </div>
-
-            {/* Info Box and Add Button */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-6">
-              <div className="flex-1 bg-purple-900/20 border border-purple-800/50 rounded-lg p-4">
-                <p className="text-purple-400 text-sm">
-                  <strong>Program Images:</strong> These images are used throughout the experience pages (About, Mustangs, Corporate, etc.). Upload images to replace the placeholder content.
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  setEditingProgramImage({
-                    id: '',
-                    image_key: '',
-                    title: '',
-                    description: null,
-                    image_url: null,
-                    focal_x: 50,
-                    focal_y: 50,
-                    is_visible: true,
-                    created_at: '',
-                    updated_at: '',
-                  });
-                  setShowProgramImageForm(true);
-                }}
-                className="px-4 py-3 bg-purple-700 hover:bg-purple-600 text-white rounded-lg font-medium flex items-center gap-2 whitespace-nowrap"
-              >
-                <Plus size={18} />
-                Add New Image
-              </button>
-            </div>
-
-            {/* Program Images Grid */}
-            {loadingProgramImages ? (
-              <div className="flex items-center justify-center py-20">
-                <Loader2 className="animate-spin text-purple-500" size={40} />
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {programImages.map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-stone-900/50 border border-stone-800 rounded-lg overflow-hidden"
-                  >
-                    <div className="aspect-[4/3] bg-stone-800 relative">
-                      {item.image_url ? (
-                        <img
-                          src={item.image_url}
-                          alt={item.title}
-                          className="w-full h-full object-cover"
-                          style={{ objectPosition: `${item.focal_x ?? 50}% ${item.focal_y ?? 50}%` }}
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-stone-600">
-                          <div className="text-center">
-                            <Image size={32} className="mx-auto mb-2 opacity-50" />
-                            <span className="text-sm">No image</span>
-                          </div>
-                        </div>
-                      )}
-                      {!item.is_visible && (
-                        <div className="absolute top-2 left-2 px-2 py-1 bg-yellow-600 text-yellow-100 text-xs rounded">
-                          Hidden
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-4">
-                      <h3 className="font-semibold text-stone-100 mb-1">{item.title}</h3>
-                      <p className="text-xs text-stone-500 mb-3">{item.image_key}</p>
-                      {item.description && (
-                        <p className="text-sm text-stone-400 mb-3">{item.description}</p>
-                      )}
-                      <button
-                        onClick={() => {
-                          setEditingProgramImage(item);
-                          setShowProgramImageForm(true);
-                        }}
-                        className="w-full px-4 py-2 bg-stone-800 hover:bg-stone-700 text-stone-300 rounded-lg transition-colors flex items-center justify-center gap-2"
-                      >
-                        <Edit2 size={16} />
-                        {item.image_url ? 'Edit' : 'Upload Image'}
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </>
-        )}
-
         {/* Programs Tab Content (unified: Groundwork, Dust & Leather, Summer Camp, Workshops) */}
         {activeTab === 'programs' && (
-          <UnifiedProgramsTab />
+          <>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-stone-100">Programs</h2>
+              <p className="text-sm text-stone-500">Session dates, registrations, and programs &amp; pricing.</p>
+            </div>
+            <UnifiedProgramsTab />
+          </>
         )}
 
         {/* Calendar Tab Content */}
         {activeTab === 'calendar' && (
-          <ProgramCalendar />
+          <>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-stone-100">Calendar</h2>
+              <p className="text-sm text-stone-500">Every program date in one place.</p>
+            </div>
+            <ProgramCalendar />
+          </>
         )}
-      </div>
+        </div>
+      </main>
+
+      {/* Mobile Bottom Nav */}
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-800 bg-stone-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+        <div className="grid grid-cols-5">
+          <button
+            onClick={() => setActiveTab('overview')}
+            className={`flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${activeTab === 'overview' ? 'text-red-500' : 'text-stone-400'}`}
+          >
+            <LayoutDashboard size={20} /> Overview
+          </button>
+          <button
+            onClick={() => setActiveTab('horses')}
+            className={`flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${activeTab === 'horses' ? 'text-red-500' : 'text-stone-400'}`}
+          >
+            <Tag size={20} /> Horses
+          </button>
+          <button
+            onClick={() => setActiveTab('programs')}
+            className={`flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${activeTab === 'programs' ? 'text-red-500' : 'text-stone-400'}`}
+          >
+            <Calendar size={20} /> Programs
+          </button>
+          <button
+            onClick={() => setShowInquiries(true)}
+            className="relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-stone-400"
+          >
+            <span className="relative">
+              <MessageSquare size={20} />
+              {unreadInquiriesCount > 0 && (
+                <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+                  {unreadInquiriesCount > 9 ? '9+' : unreadInquiriesCount}
+                </span>
+              )}
+            </span>
+            Inquiries
+          </button>
+          <button
+            onClick={() => setShowMoreSheet(true)}
+            className={`flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium ${['gallery', 'volunteers', 'calendar'].includes(activeTab) ? 'text-red-500' : 'text-stone-400'}`}
+          >
+            <MoreHorizontal size={20} /> More
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile More Sheet */}
+      {showMoreSheet && (
+        <div className="fixed inset-0 z-40 md:hidden">
+          <div className="absolute inset-0 bg-black/70" onClick={() => setShowMoreSheet(false)} />
+          <div className="absolute inset-x-0 bottom-0 rounded-t-2xl border-t border-stone-700 bg-stone-900 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="mb-2 flex items-center justify-between">
+              <h3 className="font-semibold text-stone-100">More</h3>
+              <button
+                onClick={() => setShowMoreSheet(false)}
+                className="rounded-lg p-2 text-stone-400 hover:bg-stone-800"
+                title="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            {([
+              { tab: 'gallery' as AdminTab, icon: <Image size={18} />, label: 'Gallery' },
+              { tab: 'volunteers' as AdminTab, icon: <Users size={18} />, label: 'Volunteers' },
+              { tab: 'calendar' as AdminTab, icon: <Calendar size={18} />, label: 'Calendar' },
+            ]).map((item) => (
+              <button
+                key={item.tab}
+                onClick={() => { setActiveTab(item.tab); setShowMoreSheet(false); }}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium ${
+                  activeTab === item.tab ? 'bg-red-700 text-white' : 'text-stone-200 hover:bg-stone-800'
+                }`}
+              >
+                {item.icon} {item.label}
+              </button>
+            ))}
+            <div className="my-2 border-t border-stone-700" />
+            <button
+              onClick={() => { setShowMoreSheet(false); setShowPasswordChange(true); }}
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-stone-200 hover:bg-stone-800"
+            >
+              <Key size={18} /> Settings &middot; Change Password
+            </button>
+            <Link
+              href="/"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-stone-200 hover:bg-stone-800"
+            >
+              <ArrowLeft size={18} /> Back to Site
+            </Link>
+            <button
+              onClick={() => { setShowMoreSheet(false); handleLogout(); }}
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-red-400 hover:bg-stone-800"
+            >
+              <LogOut size={18} /> Logout
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Horse Form Modal */}
       {showForm && (
@@ -1548,14 +1736,6 @@ export default function AdminPage() {
         <FieldAssignmentsEditor onClose={() => setShowFieldAssignments(false)} />
       )}
 
-      {/* Program Image Form Modal */}
-      {showProgramImageForm && editingProgramImage && (
-        <ProgramImageForm
-          image={editingProgramImage}
-          onClose={() => { setShowProgramImageForm(false); setEditingProgramImage(null); }}
-          onSave={fetchProgramImages}
-        />
-      )}
     </div>
   );
 }
