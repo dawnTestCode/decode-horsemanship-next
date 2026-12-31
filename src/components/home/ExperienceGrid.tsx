@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ExperienceCard, ExperienceGroup } from '@/config/experiences';
-import { useProgramImages } from '@/hooks/useProgramImages';
 
 interface ExperienceGridProps {
   cards: ExperienceCard[];
@@ -24,8 +23,7 @@ const groupMeta: { key: ExperienceGroup; heading: string; note?: string }[] = [
 ];
 
 function CardMedia({ card }: { card: ExperienceCard }) {
-  const { getImageUrl, getImageStyle } = useProgramImages();
-  const url = card.image?.src ?? (card.imageKey ? getImageUrl(card.imageKey) : null);
+  const url = card.image?.src ?? null;
 
   return (
     <div className="relative aspect-[16/10] bg-stone-900 overflow-hidden">
@@ -35,13 +33,7 @@ function CardMedia({ card }: { card: ExperienceCard }) {
           alt={card.image?.alt ?? ''}
           loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
-          style={
-            card.image
-              ? { objectPosition: card.image.objectPosition ?? 'center' }
-              : card.imageKey
-                ? getImageStyle(card.imageKey)
-                : undefined
-          }
+          style={{ objectPosition: card.image?.objectPosition ?? 'center' }}
         />
       ) : (
         <div className="absolute inset-0 flex items-end p-5 bg-gradient-to-br from-stone-900 via-stone-950 to-red-950">
