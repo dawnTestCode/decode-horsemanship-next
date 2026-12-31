@@ -1,13 +1,8 @@
-'use client';
-
 import Link from 'next/link';
 import { Wind, Heart, Eye, ArrowRight, Clock, Phone } from 'lucide-react';
-import { useProgramImages } from '@/hooks/useProgramImages';
 import { siteConfig } from '@/config/siteConfig';
 
 export default function MustangPage() {
-  const { getImageUrl, getImageStyle } = useProgramImages();
-
   return (
     <div className="bg-cream-50 font-sans antialiased leading-relaxed">
       {/* Hero Section */}
@@ -81,18 +76,14 @@ export default function MustangPage() {
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-white rounded-xl overflow-hidden border border-cream-300">
               <div className="aspect-[4/3] bg-cream-100">
-                {getImageUrl("glitch") ? (
-                  <img
-                    src={getImageUrl("glitch")!}
-                    alt="Glitch"
-                    className="w-full h-full object-cover"
-                    style={getImageStyle("glitch")}
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-stone-400">
-                    <span className="text-sm">Glitch Photo</span>
-                  </div>
-                )}
+                {/* Static copy of the former eal_images glitch photo;
+                    object-position carries over its focal point (51% 17%). */}
+                <img
+                  src="/images/program/glitch.jpeg"
+                  alt="Glitch"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: '51% 17%' }}
+                />
               </div>
               <div className="p-6">
                 <h3 className="font-headline text-xl font-semibold text-stone-900 mb-3">
@@ -114,8 +105,7 @@ export default function MustangPage() {
             <div className="bg-white rounded-xl overflow-hidden border border-cream-300">
               <div className="aspect-[4/3] bg-cream-100">
                 {/* Dub's card uses the static redesign portrait — the same
-                    file as the /experiences Meet Glitch & Dub card — rather
-                    than the eal_images row, which still holds her old photo. */}
+                    file as the /experiences Meet Glitch & Dub card. */}
                 <img
                   src="/images/redesign/dub-portrait.jpg"
                   alt="Dub, a grey mustang mare, in a rope halter."

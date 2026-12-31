@@ -1,12 +1,7 @@
-'use client';
-
 import Link from 'next/link';
 import { Award, Heart, Briefcase, GraduationCap, ArrowRight } from 'lucide-react';
-import { useProgramImages } from '@/hooks/useProgramImages';
 
 export default function AboutDawnPage() {
-  const { getImageUrl, getImageStyle } = useProgramImages();
-
   return (
     <div className="bg-cream-50">
       {/* Hero Section */}
@@ -30,18 +25,14 @@ export default function AboutDawnPage() {
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div className="relative rounded-2xl border border-cream-300 bg-white p-2.5 shadow-lg">
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-cream-100">
-                {getImageUrl("dawn_portrait") ? (
-                  <img
-                    src={getImageUrl("dawn_portrait")!}
-                    alt="Dawn"
-                    className="w-full h-full object-cover"
-                    style={getImageStyle("dawn_portrait")}
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-stone-500">
-                    <span className="text-sm">Photo Coming Soon</span>
-                  </div>
-                )}
+                {/* Static copy of the former eal_images dawn_portrait photo;
+                    object-position carries over its focal point (53% 15%). */}
+                <img
+                  src="/images/program/dawn_portrait.jpeg"
+                  alt="Dawn"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: '53% 15%' }}
+                />
               </div>
             </div>
             <div>

@@ -17,9 +17,7 @@ export type ExperienceCard = {
   featured?: boolean;
   // Audience grouping for the redesigned grids (homepage + /experiences).
   group?: ExperienceGroup;
-  // Key into the program-images store (eal_images) for the card photo, when one exists.
-  imageKey?: string;
-  // Static photo (public/) that takes precedence over the program-images store.
+  // Static photo (public/) for the card.
   image?: { src: string; objectPosition?: string; alt?: string };
   // Shown instead of a CTA for offers that are not bookable yet.
   badge?: string;
@@ -105,7 +103,6 @@ export const experienceCards: ExperienceCard[] = [
     ctaLabel: 'See No Reins',
     status: 'published',
     group: 'women',
-    imageKey: 'retreat_photo',
     image: { src: '/images/redesign/glitch-two-women.jpg', objectPosition: 'center 25%' },
   },
   {
@@ -177,7 +174,6 @@ export const experienceCards: ExperienceCard[] = [
     ctaLabel: 'See Mustang Immersion',
     status: 'published',
     group: 'everyone',
-    imageKey: 'dub',
     image: {
       src: '/images/redesign/mustang-round-pen.jpg',
       objectPosition: 'center 40%',
